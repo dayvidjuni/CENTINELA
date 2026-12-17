@@ -4,18 +4,20 @@ import { api } from '../api'
 import { bytes, duracion, ESTADO_DISP, num, tasaBytes, tasaPaq } from '../format'
 import { restante, useDatos, useVivo } from '../live'
 import { Cargando, ErrorCaja, Insignia, Panel } from '../components/ui'
-import { Topologia, type Seleccion } from '../topology/Topologia'
+import { type Seleccion } from '../topology/Topologia'
+import { SelectorVista, useVistaTopologia, VistaTopologia } from '../topology/VistaTopologia'
 
 export function TopologiaPagina() {
   const topo = useDatos(() => api('/topologia'), [], 3000)
   const disp = useDatos(() => api('/dispositivos'), [], 5000)
   const [sel, setSel] = useState<Seleccion | null>(null)
+  const [vista, setVista] = useVistaTopologia()
   if (topo.error && !topo.datos) return <ErrorCaja mensaje={topo.error} />
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) clamp(280px, 22vw, 340px)', gap: 14, height: 'calc(100vh - 110px)', minHeight: 540 }}>
       <Panel titulo="Red SDN del laboratorio" cuerpo={false} style={{ display: 'flex', flexDirection: 'column' }}
-        acciones={<span className="tenue" style={{ fontSize: 12.5 }}>3 máquinas virtuales · servicios agrupados en cada una</span>}>
-        <div style={{ flex: 1, position: 'relative' }}>{topo.datos ? <Topologia datos={topo.datos} onSeleccion={setSel} /> : <Cargando />}</div>
+        acciones={<><span className="tenue" style={{ fontSize: 12.5 }}>3 máquinas virtuales · servicios agrupados en cada una</span><SelectorVista vista={vista} onCambio={setVista} /></>}>
+        <div style={{ flex: 1, position: 'relative' }}>{topo.datos ? <VistaTopologia vista={vista} datos={topo.datos} onSeleccion={setSel} /> : <Cargando />}</div>
       </Panel>
       <div className="pila" style={{ overflowY: 'auto' }}>
         {sel ? <TopoDetalle sel={sel} dispositivos={disp.datos?.dispositivos} onCerrar={() => setSel(null)} />

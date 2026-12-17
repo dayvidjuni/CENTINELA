@@ -5,7 +5,8 @@ import { fechaHora, hace, hora, ms, num, SEV_CLASE, SEV_TXT } from '../format'
 import { useDatos, useTic, useVivo } from '../live'
 import { Barras, SerieTemporal } from '../components/Graficas'
 import { Cargando, ErrorCaja, Insignia, Panel, Vacio } from '../components/ui'
-import { Topologia, type Seleccion } from '../topology/Topologia'
+import { type Seleccion } from '../topology/Topologia'
+import { SelectorVista, useVistaTopologia, VistaTopologia } from '../topology/VistaTopologia'
 import { TopoDetalle } from './TopologiaPagina'
 
 function Variacion({ v, invertir = false, unidad = '' }: { v: number | null | undefined; invertir?: boolean; unidad?: string }) {
@@ -26,6 +27,7 @@ export function Resumen({ sesion }: { sesion: Sesion }) {
   const disp = useDatos(() => api('/dispositivos'), [], 5000)
   const met = useDatos(() => api('/metricas?rango=24h'), [], 30000)
   const [sel, setSel] = useState<Seleccion | null>(null)
+  const [vista, setVista] = useVistaTopologia()
   if (est.error && !est.datos) return <ErrorCaja mensaje={est.error} />
   if (!est.datos) return <Cargando />
   const e = est.datos, k = e.indicadores
@@ -39,7 +41,8 @@ export function Resumen({ sesion }: { sesion: Sesion }) {
       </div>
       <span className="tenue" style={{ fontSize: 13 }} title="Momento de la última lectura de la infraestructura">
         <Clock size={13} style={{ verticalAlign: -2 }} /> Datos actualizados {hace(e.datos_desde ? e.datos_desde * 1000 : null, Date.now() + vivo.desfaseMs)}</span>
-      <a className="btn primario" href="#/demo" style={{ marginLeft: 'auto' }}><PlayCircle size={16} />Modo demostración</a>
+      <a className="btn" href="#/demo" style={{ marginLeft: 'auto' }}><PlayCircle size={16} />Demostración</a>
+      <a className="btn primario" href="#/exposicion"><PlayCircle size={16} />Modo exposición</a>
     </div>
 
     <div className="kpis">
@@ -72,9 +75,9 @@ export function Resumen({ sesion }: { sesion: Sesion }) {
     </div>
 
     <div className="rejilla-resumen">
-      <Panel titulo="Topología en tiempo real" cuerpo={false} acciones={<a className="btn peq" href="#/topologia">Abrir vista completa</a>} style={{ display: 'flex', flexDirection: 'column' }}>
+      <Panel titulo="Topología en tiempo real" cuerpo={false} acciones={<><SelectorVista vista={vista} onCambio={setVista} /><a className="btn peq" href="#/topologia">Vista completa</a></>} style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ height: 'clamp(340px, calc(100vh - 400px), 600px)', position: 'relative' }}>
-          {topo.datos ? <Topologia datos={topo.datos} onSeleccion={setSel} compacto /> : <Cargando texto="Construyendo la topología…" />}
+          {topo.datos ? <VistaTopologia vista={vista} datos={topo.datos} onSeleccion={setSel} compacto /> : <Cargando texto="Construyendo la topología…" />}
           {sel && <div className="topo-detalle"><TopoDetalle sel={sel} dispositivos={disp.datos?.dispositivos} onCerrar={() => setSel(null)} /></div>}
         </div>
       </Panel>

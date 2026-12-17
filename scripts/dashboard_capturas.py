@@ -76,13 +76,14 @@ class Marionette:
 
 
 VISTAS = {
-    "resumen": ("#/resumen", "document.querySelectorAll('.kpi .valor').length === 4 && document.querySelector('.topo canvas')"),
-    "topologia": ("#/topologia", "document.querySelector('.topo canvas')"),
+    "resumen": ("#/resumen", "document.querySelectorAll('.kpi .valor').length === 4 && (document.querySelector('.topo canvas') || document.querySelector('.iso-svg .iso-obj'))"),
+    "topologia": ("#/topologia", "document.querySelector('.topo canvas') || document.querySelector('.iso-svg .iso-obj')"),
     "dispositivos": ("#/dispositivos", "document.querySelectorAll('.tabla tbody tr').length >= 3"),
     "alertas": ("#/alertas", "document.querySelectorAll('.tabla tbody tr').length > 0"),
     "cuarentenas": ("#/cuarentenas", "document.querySelector('.kpis')"),
     "metricas": ("#/metricas", "document.querySelectorAll('.panel').length > 8"),
     "historial": ("#/historial", "document.querySelector('.tabla') || document.querySelector('.vacio')"),
+    "exposicion": ("#/exposicion", "document.querySelector('.expo .iso-svg .iso-obj') && document.querySelectorAll('.expo-kpi strong').length === 4"),
     "detalle": (None, "document.querySelector('.cajon .linea li')"),
     "demo": ("#/demo", "document.querySelector('.escenarios')"),
     "reportes": ("#/reportes", "document.querySelectorAll('.panel').length >= 5"),
@@ -97,8 +98,11 @@ def main():
     ap.add_argument("--usuario", default="admin")
     ap.add_argument("--espera", type=float, default=2.5)
     ap.add_argument("--full", action="store_true")
+    ap.add_argument("--vista", choices=["isometrica", "clasica"], default="isometrica")
+    ap.add_argument("--salida", default=str(OUT))
     a = ap.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
+    out = Path(a.salida)
+    out.mkdir(parents=True, exist_ok=True)
     w, h = (int(x) for x in a.res.split("x"))
     pw = (ROOT / "infrastructure" / "secrets" / f"dashboard_{a.usuario}.password").read_text().strip()
     prof = tempfile.mkdtemp(prefix="ffcent-")
@@ -113,12 +117,14 @@ def main():
         iw, ih = m.js("return [window.innerWidth, window.innerHeight]")
         m.cmd("WebDriver:SetWindowRect", {"width": w + (w - iw), "height": h + (h - ih)})
         m.cmd("WebDriver:Navigate", {"url": URL})
+        m.js("localStorage.setItem('centinela.vista', arguments[0])", a.vista)
+        m.cmd("WebDriver:Navigate", {"url": URL})
         m.wait("return !!document.querySelector('.acceso form, .app')")
         vistas = a.vistas.split(",")
         pre = f"{a.prefijo}{w}x{h}_"
         if "login" in vistas and m.js("return !!document.querySelector('.acceso')"):
             time.sleep(1)
-            m.shot(OUT / f"{pre}01_login.png")
+            m.shot(out / f"{pre}01_login.png")
         if m.js("return !!document.querySelector('.acceso')"):
             m.js("""const s = (sel, v) => { const el = document.querySelector(sel);
                       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v);
@@ -136,7 +142,7 @@ def main():
             m.js(f"location.hash = '{ruta}'")
             m.wait(f"return !!({cond})", 30)
             time.sleep(a.espera)
-            m.shot(OUT / f"{pre}{i:02d}_{v}.png", full=a.full)
+            m.shot(out / f"{pre}{i:02d}_{v}.png", full=a.full)
         m.cmd("WebDriver:DeleteSession")
     finally:
         ff.terminate()

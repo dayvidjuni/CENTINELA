@@ -38,3 +38,19 @@ Al recuperarse: transición breve en verde, evento en el panel y notificación.
 Zoom (rueda o botones) · desplazamiento · centrar · pantalla completa · clic en nodo o enlace para
 ver detalles (IPs, MAC, CPU/RAM, tráfico, contadores, descartes) · leyenda en el panel lateral.
 Accesible desde Resumen (vista compacta) y Topología (vista completa).
+
+## Vista isométrica 2.5D (por defecto)
+
+Dibujos vectoriales originales (sin imágenes externas): estación del anfitrión KVM, puesto de estudiante
+(Lab-Cliente), rack universitario + cilindro MySQL (Lab-Victima), servidor central con módulos OS-Ken,
+procesador de alertas y Suricata, y switch OVS con 8 puertos y LED (Lab-Centinela). Cada VM es una plataforma
+con borde verde (disponible), rojo (cuarentena) o gris discontinuo (sin conexión).
+
+- **Partículas**: solo en enlaces con tráfico real; sentido según `rx_pps`/`tx_pps` del puerto OpenFlow;
+  frecuencia `min(7, 0,7 + 2,4·log10(1+pps))` partículas/s. Sin tráfico (≤ 0,05 paq/s) el enlace queda quieto.
+  LEDs de puerto con 3 niveles de actividad.
+- **Cuarentena**: equipo rojo, candado con temporizador circular (hora de expiración del backend), enlace
+  experimental cortado (✕) y rótulo «tráfico experimental bloqueado · gestión activa»; la red de gestión
+  sigue dibujada. Al expirar: transición verde «✓ Conectividad restaurada».
+- Zoom (rueda/botones), desplazamiento (arrastrar), capas, pantalla completa y detalle al hacer clic.
+- `prefers-reduced-motion` desactiva las animaciones.

@@ -1,18 +1,17 @@
-# Resumen pruebas fase 10 (dashboard) — 2026-12-16T12:40:55-05:00
+# Resumen pruebas fase 10 (dashboard) — 2026-12-16T22:59:36-05:00
 PASA  | 1 Compilación offline reproducible | npm ci --offline + tsc + vite build sin Internet; 0 referencias a CDN o fuentes remotas
-PASA  | 2 Capturas de todas las vistas | 33/33 capturas en evidence/phase10/screenshots/
 PASA  | 3.1 Error de acceso comprensible | Usuario o contraseña incorrectos
-PASA  | 3.2 Acceso y resumen con datos reales | indicadores: ['3/ 3 equipos', '54alertas · última hora', '0activas · ahora', '133ms']; conexión «En vivo» por WebSocket
+PASA  | 3.2 Acceso y resumen con datos reales | indicadores: ['3/ 3 equipos', '24alertas · última hora', '0activas · ahora', '127ms']; conexión «En vivo» por WebSocket
 PASA  | 3.3 Topología real (3 VMs, servicios agrupados) | 3 VMs y 7 nodos de servicio/anfitrión: lab-centinela, ovs, osken, suricata, alertas, lab-victima, portal, mysql, lab-cliente, anfitrion
 PASA  | 3.4 Navegación con teclado y menú plegable | Alt+5 → #/cuarentenas; menú plegado=True
-PASA  | 3.5 Cuarentena visible y persistente al recargar | cuenta 30 s → 24 s tras recargar (no se reinicia ni se amplía); aviso en barra superior
-PASA  | 3.6 Topología refleja la cuarentena | Lab-Cliente · 10.10.0.20 · EN CUARENTENA · 24 s
+PASA  | 3.5 Cuarentena visible y persistente al recargar | cuenta 30 s → 25 s tras recargar (no se reinicia ni se amplía); aviso en barra superior
+PASA  | 3.6 Topología refleja la cuarentena | Lab-Cliente · 10.10.0.20 · EN CUARENTENA · 25 s
 PASA  | 3.7 Dashboard disponible durante la cuarentena | acceso por la red de administración, independiente de Lab-Cliente
 PASA  | 3.8 Recuperación automática reflejada | Lab-Cliente · 10.10.0.20 · Disponible
 PASA  | 3.9 Reconexión automática del tiempo real | estados observados: ['En vivo', 'Sondeo HTTP'] · recuperado en 0.9 s sin volver a iniciar sesión
 PASA  | 3.10 Exportación e imprimible | descargas 200/200; vista imprimible con 50 filas
 PASA  | 3.11 Rol observador sin acciones administrativas | botones de escenarios deshabilitados; la API también lo rechaza (403)
-PASA  | 4 Demo paso a paso: mediciones independientes de las pausas | completada 12/12 pasos; interrupción 30632.7 ms (configurada 30 s); recuperación 324.8 ms; con 4 pausas de 8 s
+PASA  | 4 Demo paso a paso: mediciones independientes de las pausas | completada 12/12 pasos; interrupción 30884.8 ms (configurada 30 s); recuperación 922.6 ms; con 4 pausas de 8 s
 PASA  | 5 Sin demostraciones simultáneas | un segundo escenario durante la demo → HTTP 409
 PASA  | 6 Funciona sin Internet | panel servido desde Lab-Centinela; fuentes, iconos y gráficas locales
-Total: 16 pasan, 0 fallan
+Total: 15 pasan, 0 fallan

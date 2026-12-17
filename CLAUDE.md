@@ -140,6 +140,14 @@ Git excluye imágenes, discos, cachés, credenciales, venvs y archivos pesados (
 - Demostraciones del dashboard en el servidor (`demo.py`), con monitor independiente: las pausas no afectan
   a las mediciones. Monitor de recuperación de la API para todas las cuarentenas.
 
+## 8d. Mejoras visuales (rama `mejoras-visuales`, estable en `main`/tag `estable-fase11`)
+
+- `./centinela.sh iniciar|estado|abrir|demo|detener|credenciales` (control central idempotente).
+- Topología isométrica `frontend/src/topology/Isometrica.tsx` (por defecto) + selector `VistaTopologia.tsx`;
+  la clásica Cytoscape expone `window.__centinelaTopologia` (usado por `dashboard_verificar.py`, que fija la clásica).
+- Modo exposición `#/exposicion` (`pages/Exposicion.tsx`). Capturas: `scripts/exposicion_capturas.py`.
+- Guía: `docs/GUIA_EXPOSICION.md`.
+
 ## 9. Restricción de Internet (desde 2026-12-16)
 
 El usuario trabaja con datos móviles: **no** `apt update`, **no** descargas, **no** NAT, **no**
@@ -163,6 +171,8 @@ imprescindible, informar nombre, motivo y tamaño antes de descargarlo.
 - Medir tiempos con monitores independientes, nunca con el momento en que el expositor pulsa Enter.
 - `sudo chmod dir/*` desde un usuario sin permisos falla (el glob se expande antes): usar `sudo find -exec`.
 - FastAPI sin Swagger UI (CDN): OpenAPI en `/api/v1/openapi.json` con sesión.
+- `format.hora(n)` interpreta un número como segundos epoch: pasar `new Date(ms)` para relojes.
+- `.expo` (z-index 20) crea contexto de apilamiento: los avisos (z 60) quedan encima de sus modales.
 
 ## 11. Scripts clave
 

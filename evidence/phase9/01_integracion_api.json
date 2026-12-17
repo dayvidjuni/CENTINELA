@@ -42,17 +42,17 @@
   {
     "prueba": "9 Paginación, filtros y orden",
     "resultado": "PASA",
-    "detalle": "total 127, 43 páginas de 3; filtros severidad/tipo/orden correctos"
+    "detalle": "total 160, 54 páginas de 3; filtros severidad/tipo/orden correctos"
   },
   {
     "prueba": "10 Datos reales de las 3 VMs, controlador y flujos",
     "resultado": "PASA",
-    "detalle": "lab-centinela: CPU 3.3 %, RAM 16.9 %; lab-victima: CPU 0.8 %, RAM 37.3 %; lab-cliente: CPU 2.8 %, RAM 15.1 %"
+    "detalle": "lab-centinela: CPU 2.8 %, RAM 18.9 %; lab-victima: CPU 1.5 %, RAM 36.7 %; lab-cliente: CPU 7.5 %, RAM 14.9 %"
   },
   {
     "prueba": "11 Reportes CSV/JSON con metadatos",
     "resultado": "PASA",
-    "detalle": "CSV 77540 bytes; JSON 50 registros"
+    "detalle": "CSV 97589 bytes; JSON 50 registros"
   },
   {
     "prueba": "12 Documentación OpenAPI por módulos",
@@ -62,7 +62,7 @@
   {
     "prueba": "13 Registro de auditoría",
     "resultado": "PASA",
-    "detalle": "acciones registradas: demostracion_fin, demostracion_inicio, login, logout, reporte_exportar"
+    "detalle": "acciones registradas: demostracion_cancelar, demostracion_fin, demostracion_inicio, login, logout, reporte_exportar"
   },
   {
     "prueba": "14 Sin contraseñas ni tokens en las respuestas",

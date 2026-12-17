@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Activity, BarChart3, Bell, ClipboardList, FileDown, LayoutDashboard, Lock, LogOut, Network, PanelLeftClose,
-  PanelLeftOpen, PlayCircle, Server, ShieldAlert, Wifi, WifiOff } from 'lucide-react'
+  PanelLeftOpen, PlayCircle, Presentation, Server, ShieldAlert, Wifi, WifiOff } from 'lucide-react'
 import { api, ApiError, setCsrf, type Sesion } from './api'
 import { fechaLarga, hace, hora, ms } from './format'
 import { useConexionVivo, useTic, VivoCtx, type Vivo } from './live'
@@ -15,6 +15,7 @@ import { Metricas } from './pages/Metricas'
 import { Historial } from './pages/Historial'
 import { Demostracion } from './pages/Demostracion'
 import { Reportes, Imprimible } from './pages/Reportes'
+import { Exposicion } from './pages/Exposicion'
 
 export const RUTAS: { id: string; titulo: string; icono: ReactNode; contexto: string }[] = [
   { id: 'resumen', titulo: 'Resumen', icono: <LayoutDashboard size={18} />, contexto: 'Estado general del laboratorio' },
@@ -24,7 +25,8 @@ export const RUTAS: { id: string; titulo: string; icono: ReactNode; contexto: st
   { id: 'cuarentenas', titulo: 'Cuarentenas', icono: <Lock size={18} />, contexto: 'Aislamiento temporal OpenFlow' },
   { id: 'metricas', titulo: 'Métricas', icono: <BarChart3 size={18} />, contexto: 'Rendimiento y disponibilidad' },
   { id: 'historial', titulo: 'Historial', icono: <ClipboardList size={18} />, contexto: 'Eventos, auditoría y demostraciones' },
-  { id: 'demo', titulo: 'Demostración', icono: <PlayCircle size={18} />, contexto: 'Modo exposición' },
+  { id: 'demo', titulo: 'Demostración', icono: <PlayCircle size={18} />, contexto: 'Escenarios paso a paso' },
+  { id: 'exposicion', titulo: 'Modo exposición', icono: <Presentation size={18} />, contexto: 'Pantalla completa para proyectar' },
   { id: 'reportes', titulo: 'Reportes', icono: <FileDown size={18} />, contexto: 'Exportación de datos' },
 ]
 
@@ -109,6 +111,7 @@ function Aplicacion({ sesion, onSalir }: { sesion: Sesion; onSalir: () => void }
   useEffect(() => { localStorage.setItem('centinela.plegado', plegado ? '1' : '0') }, [plegado])
   const salir = async () => { try { await api('/auth/logout', { method: 'POST' }) } finally { onSalir() } }
   const imprimir = ruta.startsWith('imprimir')
+  if (ruta === 'exposicion') return <VivoCtx.Provider value={vivo}><Exposicion sesion={sesion} /></VivoCtx.Provider>
   const info = RUTAS.find(r => r.id === ruta) ?? RUTAS[0]
 
   return (

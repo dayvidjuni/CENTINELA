@@ -27,7 +27,18 @@ métricas, y se administra con una **API REST** y un **panel web** que funcionan
 Todo el tráfico experimental entre Víctima y Cliente atraviesa el `br-exp` de Lab-Centinela, donde
 OS-Ken decide los flujos y Suricata lo inspecciona. La red experimental no tiene salida física.
 
-## Inicio rápido
+## Uso diario (exposición)
+
+```bash
+./centinela.sh iniciar --abrir   # enciende y verifica todo, abre el dashboard
+./centinela.sh credenciales      # usuario/contraseña del dashboard
+./centinela.sh demo              # demostración en terminal (o «Modo exposición» en el dashboard)
+./centinela.sh detener           # apagado ordenado
+```
+
+Guía para el día de la exposición: [`docs/GUIA_EXPOSICION.md`](docs/GUIA_EXPOSICION.md).
+
+## Inicio rápido (construcción desde cero)
 
 ```bash
 scripts/download_assets.sh          # descargas reanudables y verificadas (solo con Internet)

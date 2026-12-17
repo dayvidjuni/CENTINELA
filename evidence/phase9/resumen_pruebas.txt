@@ -1,5 +1,5 @@
-# Resumen pruebas fase 9 (API REST) — 2026-12-16T12:36:40-05:00
-PASA  | 0 Pruebas unitarias del backend | 9 passed in 0.33s
+# Resumen pruebas fase 9 (API REST) — 2026-12-16T23:00:04-05:00
+PASA  | 0 Pruebas unitarias del backend | 9 passed in 0.38s
 PASA  | 1 Todas las rutas exigen sesión | 15 rutas → 401 sin sesión
 PASA  | 2 Contraseña incorrecta | HTTP 401: Usuario o contraseña incorrectos
 PASA  | 3 Origen no permitido en login | HTTP 403
@@ -8,15 +8,15 @@ PASA  | 5 Inicio de sesión y cookie segura | cookie HttpOnly; SameSite=Strict; 
 PASA  | 6 Protección CSRF y de origen | sin token 403, token falso 403, origen ajeno 403
 PASA  | 7 Permisos por rol | observador: lectura 200, demo 403, restaurar 403
 PASA  | 8 Validación y solo acciones predefinidas | códigos [422, 422, 422, 422, 422, 422, 200] (el campo extra 'destino' se ignora: el destino es fijo)
-PASA  | 9 Paginación, filtros y orden | total 127, 43 páginas de 3; filtros severidad/tipo/orden correctos
-PASA  | 10 Datos reales de las 3 VMs, controlador y flujos | lab-centinela: CPU 3.3 %, RAM 16.9 %; lab-victima: CPU 0.8 %, RAM 37.3 %; lab-cliente: CPU 2.8 %, RAM 15.1 %
-PASA  | 11 Reportes CSV/JSON con metadatos | CSV 77540 bytes; JSON 50 registros
+PASA  | 9 Paginación, filtros y orden | total 160, 54 páginas de 3; filtros severidad/tipo/orden correctos
+PASA  | 10 Datos reales de las 3 VMs, controlador y flujos | lab-centinela: CPU 2.8 %, RAM 18.9 %; lab-victima: CPU 1.5 %, RAM 36.7 %; lab-cliente: CPU 7.5 %, RAM 14.9 %
+PASA  | 11 Reportes CSV/JSON con metadatos | CSV 97589 bytes; JSON 50 registros
 PASA  | 12 Documentación OpenAPI por módulos | 22 rutas, 15 módulos: Alertas, Autenticación, Controlador, Cuarentenas, Demostraciones, Dispositivos, Estado general, Flujos OpenFlow, Historial, Métricas, Políticas, Puertos, Reportes, Topología, Tráfico
-PASA  | 13 Registro de auditoría | acciones registradas: demostracion_fin, demostracion_inicio, login, logout, reporte_exportar
+PASA  | 13 Registro de auditoría | acciones registradas: demostracion_cancelar, demostracion_fin, demostracion_inicio, login, logout, reporte_exportar
 PASA  | 14 Sin contraseñas ni tokens en las respuestas | 0 apariciones
 PASA  | 15 WebSocket autenticado | mensaje 'vivo' con hora del servidor; sin cookie: InvalidStatus; origen ajeno: InvalidStatus
 PASA  | 16 Cierre de sesión | sesión invalidada
 PASA  | 17 API e interfaces privadas solo locales | 8090/8080/6653 escuchan en 127.0.0.1; 0 conexiones posibles desde anfitrión, Cliente o Víctima; agente cerrado al anfitrión
-PASA  | 18 La API no puede modificar la base del procesador | lectura 127 escritura rechazada: attempt to write a readonly database 
+PASA  | 18 La API no puede modificar la base del procesador | lectura 160 escritura rechazada: attempt to write a readonly database 
 PASA  | 19 Funciona sin Internet | red de gestión aislada; Lab-Centinela sin salida
 Total: 20 pasan, 0 fallan

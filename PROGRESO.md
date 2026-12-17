@@ -96,3 +96,20 @@ servidor; capturas reales en 3 resoluciones con 10 defectos visuales corregidos.
 ### Fase 11 · Métricas ✅ (11/11)
 Histórico de 22 series cada 5 s (48 h), sin tasas negativas, tiempos de respuesta y de recuperación
 medidos, disponibilidad de servicios; p95 de la API 55 ms.
+
+## 2026-12-16 — Mejora visual y preparación de la exposición (rama `mejoras-visuales`)
+
+- **Respaldo**: commit estable `b444af7` en `main`, etiqueta `estable-fase11`, bundle + tar + dist en
+  `~/Escritorio/centinela-respaldos/`. Sin push remoto.
+- **Topología isométrica 2.5D** propia (SVG/React) con partículas proporcionales a contadores reales,
+  LEDs, cuarentena con candado y temporizador del backend, transición de recuperación; vista clásica conservada.
+- **Modo exposición** con 8 etapas confirmadas por el backend, reproducción explicativa señalizada y
+  pantalla de resultados medidos.
+- **`./centinela.sh`** iniciar/estado/abrir/demo/detener/credenciales/ayuda: arranque en frío verificado (23 s),
+  apagado ordenado (7 s), idempotente.
+- Revisión visual a 1366×768 y 1920×1080 (`evidence/visual_final/`): corregidos solapamiento de etiquetas de VM,
+  lista de etapas cortada a 1366, reloj erróneo del modo exposición (número interpretado como segundos),
+  insignia de comprobaciones, rótulo de cuarentena desbordado, avisos tapando los botones de resultados y
+  resultados antiguos reapareciendo al abrir la pantalla.
+- Pruebas: F9 20/20 · F10 15/15 · F11 11/11 · offline 24 OK · demostraciones reales completas 12/12 (dashboard)
+  y 17/17 (terminal) · vista clásica verificada (`dashboard_verificar.py` la usa).

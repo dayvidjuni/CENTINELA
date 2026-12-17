@@ -48,6 +48,9 @@ def main():
         m.cmd("WebDriver:NewSession", {"capabilities": {}})
         m.cmd("WebDriver:SetWindowRect", {"width": 1600, "height": 900})
         m.cmd("WebDriver:Navigate", {"url": URL})
+        # Esta verificación usa la vista clásica (Cytoscape), que además es la vista de respaldo
+        m.js("localStorage.setItem('centinela.vista', 'clasica')")
+        m.cmd("WebDriver:Navigate", {"url": URL})
         m.wait("return !!document.querySelector('.acceso form')")
         entrar(m, "admin", "incorrecta")
         m.wait("return !!document.querySelector('.acceso .error-caja')")

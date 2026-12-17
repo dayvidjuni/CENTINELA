@@ -1,7 +1,7 @@
-# 2026-12-16T12:36:20-05:00
-LISTEN 0      2048       127.0.0.1:8090      0.0.0.0:*    users:(("uvicorn",pid=1443,fd=18))                                                                                        
-LISTEN 0      50         127.0.0.1:8080      0.0.0.0:*    users:(("osken-manager",pid=1066,fd=4))                                                                                   
-LISTEN 0      50         127.0.0.1:6653      0.0.0.0:*    users:(("osken-manager",pid=1066,fd=5))                                                                                   
+# 2026-12-16T22:59:43-05:00
+LISTEN 0      50         127.0.0.1:8080      0.0.0.0:*    users:(("osken-manager",pid=1040,fd=4))                                                                                        
+LISTEN 0      2048       127.0.0.1:8090      0.0.0.0:*    users:(("uvicorn",pid=10199,fd=18))                                                                                            
+LISTEN 0      50         127.0.0.1:6653      0.0.0.0:*    users:(("osken-manager",pid=1040,fd=5))                                                                                        
 ## Anfitrión → 192.168.150.10:8090 (directo, sin túnel)
 rc=1
 ## lab-cliente → Lab-Centinela :8090/:8080/:6653

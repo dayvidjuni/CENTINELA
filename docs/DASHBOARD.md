@@ -58,3 +58,19 @@ capturas y corregidos: topología demasiado pequeña, bucle del puerto LOCAL, en
 administración que atravesaban Lab-Centinela, etiqueta del cliente en cuarentena sobre el candado,
 controles de capas solapados con el grafo, leyenda sobre un nodo, tasas «—» al arrancar
 (ahora «calculando…»), columna de acciones demasiado alta, eje Y partido y columnas cortadas a 1366 px.
+
+## Mejoras visuales (rama `mejoras-visuales`)
+
+- **Topología isométrica 2.5D** (SVG/React propio, `frontend/src/topology/Isometrica.tsx`): vista por
+  defecto en *Resumen* y *Topología*; la clásica (Cytoscape) sigue disponible con el selector
+  *Isométrica / Clásica* (se guarda en `localStorage` `centinela.vista`). Detalle en
+  `docs/TOPOLOGIA_INTERACTIVA.md`.
+- **Modo exposición** (`#/exposicion`, `frontend/src/pages/Exposicion.tsx`): pantalla completa sin menú,
+  indicadores grandes, topología isométrica protagonista, 8 etapas (Red operativa → Resultados) que se marcan
+  solo cuando el servidor confirma cada paso, componente responsable resaltado, cronología con horas reales.
+  «Explicar» reproduce la última demostración registrada (señalizada como REPRODUCCIÓN EXPLICATIVA; no
+  actúa sobre el sistema). Al terminar una demostración real, pantalla de resultados con los tiempos medidos
+  (`demo.tiempos`): detección, procesamiento, aplicación OpenFlow, respuesta total, duración efectiva,
+  recuperación, administración disponible, portal recuperado, comprobaciones superadas.
+- Capturas revisadas a 1366×768 y 1920×1080 en `evidence/visual_final/` (`scripts/exposicion_capturas.py`
+  lanza una demostración real y captura cuarentena, recuperación y resultados).

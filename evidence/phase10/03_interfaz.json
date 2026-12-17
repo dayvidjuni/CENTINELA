@@ -7,7 +7,7 @@
   {
     "prueba": "2 Acceso y resumen con datos reales",
     "resultado": "PASA",
-    "detalle": "indicadores: ['3/ 3 equipos', '54alertas · última hora', '0activas · ahora', '133ms']; conexión «En vivo» por WebSocket"
+    "detalle": "indicadores: ['3/ 3 equipos', '24alertas · última hora', '0activas · ahora', '127ms']; conexión «En vivo» por WebSocket"
   },
   {
     "prueba": "3 Topología real (3 VMs, servicios agrupados)",
@@ -22,12 +22,12 @@
   {
     "prueba": "5 Cuarentena visible y persistente al recargar",
     "resultado": "PASA",
-    "detalle": "cuenta 30 s → 24 s tras recargar (no se reinicia ni se amplía); aviso en barra superior"
+    "detalle": "cuenta 30 s → 25 s tras recargar (no se reinicia ni se amplía); aviso en barra superior"
   },
   {
     "prueba": "6 Topología refleja la cuarentena",
     "resultado": "PASA",
-    "detalle": "Lab-Cliente · 10.10.0.20 · EN CUARENTENA · 24 s"
+    "detalle": "Lab-Cliente · 10.10.0.20 · EN CUARENTENA · 25 s"
   },
   {
     "prueba": "7 Dashboard disponible durante la cuarentena",

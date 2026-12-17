@@ -1,4 +1,4 @@
-lectura 127
+lectura 160
 escritura rechazada: attempt to write a readonly database
 token agente legible por la API (esperado)
 ls: cannot open directory '/root': Permission denied

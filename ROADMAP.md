@@ -15,5 +15,9 @@
 | 10 | Dashboard | React offline: topología cytoscape, gráficas, eventos en tiempo real (WebSocket) | `scripts/test_fase10.sh` + capturas | ✅ completada (2026-12-16) |
 | 11 | Métricas y registros | contadores OpenFlow, psutil, registro persistente | `scripts/test_fase11.sh` | ✅ completada (2026-12-16) |
 | 12 | Pruebas de integración | escenario completo automatizado | informe en `evidence/` | pendiente |
-| 13 | Automatización | `lab_start`, `lab_stop`, `demo.sh` | demo reproducible sin Internet | pendiente |
+| 13 | Automatización | `./centinela.sh iniciar/estado/abrir/demo/detener` | arranque en frío verificado (23 s) | 🟡 adelantada: `centinela.sh` hecho (2026-12-16) |
 | 14 | Documentación | manual, arquitectura, evidencias | revisión final | pendiente |
+
+**Mejora visual (2026-12-16, rama `mejoras-visuales`):** topología isométrica 2.5D, modo exposición con
+narrativa de 8 etapas y pantalla de resultados medidos, `centinela.sh`. Versión estable previa: etiqueta
+`estable-fase11` (ver `docs/GUIA_EXPOSICION.md`).

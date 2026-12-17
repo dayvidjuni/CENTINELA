@@ -6,10 +6,14 @@
 
 ## Abrir CENTINELA
 ```bash
-scripts/dashboard.sh start          # → http://127.0.0.1:8090/
-scripts/dashboard.sh credenciales   # admin (acciones) / observador (solo lectura)
-scripts/portal_tunnel.sh start      # portal académico → http://127.0.0.1:8088/
+./centinela.sh iniciar --abrir      # enciende + verifica todo → http://127.0.0.1:8090/ y portal :8088
+./centinela.sh credenciales         # admin (acciones) / observador (solo lectura)
+./centinela.sh detener              # apagado ordenado
 ```
+Guía de exposición: `docs/GUIA_EXPOSICION.md`.
+
+**Rama actual:** `mejoras-visuales` (topología isométrica, modo exposición, `centinela.sh`).
+**Versión estable previa:** rama `main` / etiqueta `estable-fase11` + respaldos en `~/Escritorio/centinela-respaldos/`.
 
 | Equipo | Servicios (todos activos y habilitados) |
 |---|---|
@@ -21,7 +25,8 @@ Sin cuarentenas activas; duración configurada 30 s.
 
 ## Pruebas (última ejecución)
 F3 11/11 · F4 9/9 · F5 23/23 · F6 11/11 · F7 11/11 · F8 16/16 · **F9 20/20 · F10 16/16 · F11 11/11** ·
-unitarias 9 (API) + 26 (controlador) + 23 (procesador) + 5 (portal). Detalle: `docs/PRUEBAS_FASES_9_10_11.md`.
+tras mejoras visuales: F9 20/20 · F10 15/15 (sin capturas) · F11 11/11 · offline 24/0 · arranque en frío 23 s ·
+demo completa 17/17 ·  + 26 (controlador) + 23 (procesador) + 5 (portal). Detalle: `docs/PRUEBAS_FASES_9_10_11.md`.
 
 ## Pendiente que requiere al usuario
 - Nada.
