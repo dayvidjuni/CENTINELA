@@ -1,13 +1,13 @@
-# Resumen pruebas fase 11 (métricas) — 2026-12-16T23:01:32-05:00
-PASA  | 1 Intervalos 5 min, 15 min, 1 h y 24 h | respuestas en 15.6 / 65.5 / 73.3 / 39.4 ms
+# Resumen pruebas fase 11 (métricas) — 2026-12-16T23:36:25-05:00
+PASA  | 1 Intervalos 5 min, 15 min, 1 h y 24 h | respuestas en 21.5 / 66.1 / 74.4 / 47.4 ms
 PASA  | 2 Series reales registradas | 22 series con datos (puertos, CPU/RAM/tráfico de 3 VMs, Suricata, packet-in)
-PASA  | 3 Sin tasas negativas (también tras reiniciar contadores) | 28770 tasas en 24 h, 0 negativas; la serie de Suricata continúa tras su reinicio
-PASA  | 4 CPU y RAM de las tres VMs | {"h.lab-centinela.cpu":0.85,"h.lab-centinela.mem":18.9,"h.lab-victima.cpu":0.65,"h.lab-victima.mem":37.6,"h.lab-cliente.cpu":0.0,"h.lab-cliente.mem":14.0}
+PASA  | 3 Sin tasas negativas (también tras reiniciar contadores) | 37710 tasas en 24 h, 0 negativas; la serie de Suricata continúa tras su reinicio
+PASA  | 4 CPU y RAM de las tres VMs | {"h.lab-centinela.cpu":1.05,"h.lab-centinela.mem":18.5,"h.lab-victima.cpu":0.75,"h.lab-victima.mem":36.3,"h.lab-cliente.cpu":0.0,"h.lab-cliente.mem":15.2}
 PASA  | 5 Disponibilidad de servicios | 16 servicios/equipos con % de disponibilidad medido
-PASA  | 6 Alertas por severidad coherentes | {"alta":9,"baja":9,"media":8} = 26 alertas en /alertas
-PASA  | 7 Tiempos de respuesta y recuperación medidos | respuesta n=9, recuperación n=9 ([714,573,449,439,450,626,710,444,861] ms)
-PASA  | 8 Medido vs. no disponible diferenciados | 21 cuarentenas con recuperación medida; 29 anteriores al monitor se muestran «no medida» (sin inventar)
-PASA  | 9 Retención (48 h) aplicada | 61339 muestras; la más antigua dentro de 48 h; tamaño 5.4M
-PASA  | 10 Rendimiento de la API | p95 máximo 53.7 ms (vía túnel SSH); API 143 MB de RAM; {"/estado":47.1,"/topologia":1.8,"/dispositivos":1.3,"/alertas?por_pagina=25":3.6,"/cuarentenas":53.3}
+PASA  | 6 Alertas por severidad coherentes | {"alta":46,"baja":17,"media":15} = 78 alertas en /alertas
+PASA  | 7 Tiempos de respuesta y recuperación medidos | respuesta n=46, recuperación n=46 ([714,573,449,439,450,626,710,444,861,516,807,608,523,796,673,642,644,572,796,784,520,733,448,746,719,644,732,720,570,624,464,481,579,840,703,672,789,605,494,751,779,423,586,489,617,767] ms)
+PASA  | 8 Medido vs. no disponible diferenciados | 49 cuarentenas con recuperación medida; 1 anteriores al monitor se muestran «no medida» (sin inventar)
+PASA  | 9 Retención (48 h) aplicada | 80263 muestras; la más antigua dentro de 48 h; tamaño 7.3M
+PASA  | 10 Rendimiento de la API | p95 máximo 55.2 ms (vía túnel SSH); API 132 MB de RAM; {"/estado":51.0,"/topologia":3.6,"/dispositivos":1.6,"/alertas?por_pagina=25":3.4,"/cuarentenas":52.7}
 PASA  | 11 Sin Internet | métricas calculadas en el laboratorio
 Total: 11 pasan, 0 fallan

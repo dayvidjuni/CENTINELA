@@ -133,7 +133,7 @@ export function Exposicion({ sesion }: { sesion: Sesion }) {
       </section>
 
       <main className="expo-main">
-        <div className="expo-topo"><Isometrica datos={topo.datos} resaltar={foco} reproduccion={!!rep} compacto={false} /></div>
+        <div className="expo-topo"><Isometrica datos={topo.datos} resaltar={foco} reproduccion={!!rep} compacto={false} grande /></div>
         <aside className="expo-lateral">
           <h2>{rep ? 'Explicación paso a paso' : enCurso ? 'Demostración en curso' : 'Cómo responde CENTINELA'}</h2>
           <ol className="expo-etapas">

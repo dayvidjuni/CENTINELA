@@ -162,8 +162,9 @@ const ESCENA = {
 }
 const VB = { x: -480, y: -430, w: 1190, h: 1050 }
 
-export function Isometrica({ datos, onSeleccion, resaltar = [], compacto = false, reproduccion = false }:
-  { datos: any; onSeleccion?: (s: Seleccion | null) => void; resaltar?: string[]; compacto?: boolean; reproduccion?: boolean }) {
+export function Isometrica({ datos, onSeleccion, resaltar = [], compacto = false, reproduccion = false, grande = false }:
+  { datos: any; onSeleccion?: (s: Seleccion | null) => void; resaltar?: string[]; compacto?: boolean; reproduccion?: boolean; grande?: boolean }) {
+  const fs = grande ? 1.32 : 1.12   // escala de rótulos y etiquetas (mayor en el modo exposición)
   const vivo = useVivo()
   useTic(1000)
   const marco = useRef<HTMLDivElement>(null)
@@ -274,7 +275,8 @@ export function Isometrica({ datos, onSeleccion, resaltar = [], compacto = false
     if (d) onSeleccion?.({ tipo, datos: tipo === 'nodo' ? { ...d, id } : d })
   }
   const foco = resaltar.length > 0
-  const cls = (id: string) => `iso-obj ${foco && resaltar.includes(id) ? 'resaltado' : ''} ${sel === id ? 'sel' : ''}`
+  const SERVIDORES = ['lab-centinela', 'lab-victima', 'portal', 'mysql']   // siguen bien visibles cuando no están en foco
+  const cls = (id: string) => `iso-obj ${foco && resaltar.includes(id) ? 'resaltado' : ''} ${SERVIDORES.includes(id) ? 'servidor' : ''} ${sel === id ? 'sel' : ''}`
   const obj = (id: string, children: ReactNode, tipo: 'nodo' | 'enlace' = 'nodo') => (
     <g className={cls(id)} onClick={ev => { ev.stopPropagation(); elegir(id, tipo) }} role="button" tabIndex={0} aria-label={nodo(id)?.titulo ?? id}
       onKeyDown={ev => ev.key === 'Enter' && elegir(id, tipo)}>{children}</g>)
@@ -287,7 +289,7 @@ export function Isometrica({ datos, onSeleccion, resaltar = [], compacto = false
     const col = est === 'cuarentena' ? '#C73E3E' : est === 'disponible' || est === 'active' ? '#27815B' : '#8A8F87'
     const txt = est === 'cuarentena' ? 'EN CUARENTENA' : est === 'disponible' ? 'Disponible' : est === 'active' ? 'activo' : est === 'sin_conexion' ? 'Sin conexión' : est ? est : ''
     return (
-      <g transform={`translate(${sx},${sy})`} className="iso-etiqueta" pointerEvents="none">
+      <g transform={`translate(${sx},${sy}) scale(${fs})`} className="iso-etiqueta" pointerEvents="none">
         <rect x={-ancho / 2} y={-14} width={ancho} height={linea ? (txt ? 64 : 46) : 36} rx={7} fill="#FFFFFF" stroke="#E2E4DE" />
         <text y={3} textAnchor="middle" className="iso-et-titulo">{titulo}</text>
         {linea && <text y={20} textAnchor="middle" className="iso-et-linea">{linea}</text>}
@@ -301,7 +303,7 @@ export function Isometrica({ datos, onSeleccion, resaltar = [], compacto = false
     const [sx, sy] = iso(p)
     const w = texto.length * 7.4 + 30
     return (
-      <g transform={`translate(${sx},${sy})`} pointerEvents="none" className="iso-rotulo">
+      <g transform={`translate(${sx},${sy}) scale(${fs})`} pointerEvents="none" className="iso-rotulo">
         <rect x={-w / 2} y={-12} width={w} height={24} rx={12} fill="#FFFFFF" stroke="#E2E4DE" />
         <circle cx={-w / 2 + 12} cy={0} r={4} fill={estado === 'active' ? '#27815B' : '#C73E3E'} />
         <text x={-w / 2 + 22} y={4.5} className="iso-rot-texto">{texto}</text>
@@ -389,7 +391,7 @@ export function Isometrica({ datos, onSeleccion, resaltar = [], compacto = false
 
           {/* Cuarentena: candado + temporizador circular sincronizado con el backend */}
           {qCli && (
-            <g transform={`translate(${lx},${ly})`} className="iso-candado">
+            <g transform={`translate(${lx},${ly}) scale(${fs})`} className="iso-candado">
               <circle r={44} fill="#FFFFFF" stroke="#F1D6D6" strokeWidth={7} />
               <circle r={44} fill="none" stroke="#C73E3E" strokeWidth={7} strokeLinecap="round"
                 strokeDasharray={2 * Math.PI * 44} strokeDashoffset={2 * Math.PI * 44 * (1 - rq / qCli.duration_s)}
@@ -397,7 +399,7 @@ export function Isometrica({ datos, onSeleccion, resaltar = [], compacto = false
               <rect x={-14} y={-8} width={28} height={22} rx={4} fill="#C73E3E" />
               <path d="M-9 -8V-15a9 9 0 0 1 18 0V-8" fill="none" stroke="#C73E3E" strokeWidth={4.5} />
               <text y={33} textAnchor="middle" className="iso-cuenta">{Math.ceil(rq)} s</text>
-              <g transform="translate(0,70)">
+              <g transform="translate(-60,-92)">
                 <rect x={-178} y={-16} width={356} height={50} rx={8} fill="#FFFFFF" stroke="#E8C1C1" />
                 <text y={2} textAnchor="middle" className="iso-et-titulo" fill="#A83333">Lab-Cliente EN CUARENTENA</text>
                 <text y={21} textAnchor="middle" className="iso-et-linea">tráfico experimental bloqueado · gestión activa</text>
@@ -413,7 +415,7 @@ export function Isometrica({ datos, onSeleccion, resaltar = [], compacto = false
             const v = (e as any)?.pps ?? 0
             if (v <= 0.05 || ((e as any)?.bloqueado)) return null
             const [sx, sy] = iso(p as P3)
-            return <g key={i} transform={`translate(${sx + 10},${sy - 16})`} pointerEvents="none">
+            return <g key={i} transform={`translate(${sx + 10},${sy - 16}) scale(${fs})`} pointerEvents="none">
               <rect x={-4} y={-13} width={tasaPaq(v).length * 7.2 + 8} height={20} rx={5} fill="#FFFFFF" opacity={0.92} />
               <text className="iso-tasa">{tasaPaq(v)}</text></g>
           })}

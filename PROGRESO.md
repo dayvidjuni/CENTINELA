@@ -113,3 +113,17 @@ medidos, disponibilidad de servicios; p95 de la API 55 ms.
   resultados antiguos reapareciendo al abrir la pantalla.
 - Pruebas: F9 20/20 · F10 15/15 · F11 11/11 · offline 24 OK · demostraciones reales completas 12/12 (dashboard)
   y 17/17 (terminal) · vista clásica verificada (`dashboard_verificar.py` la usa).
+
+## 2026-12-16 — Fase 12 (pruebas de integración) y validación de la fase 13 ✅
+
+- **Experimento** `fase12-20261216-232258`: 20 cuarentenas secuenciales de 15 s (marcador benigno) → 20/20;
+  detección 117,5 ms, respuesta total 135,7 ms (P95 251), OpenFlow 4,5 ms, duración efectiva 15,62 s
+  (granularidad de 1 s de OVS/controlador), recuperación 185,8 ms (P95 408); gestión y portal disponibles 100 %;
+  CPU de Lab-Centinela 2 %, RAM 706 MiB. Navegación ordinaria 20/20 (160 peticiones), 0 alertas, 0 aislamientos.
+  Estadística (media, mediana, mín, máx, desv., P95) y 5 gráficas SVG/PNG generadas offline.
+- **Incidencia**: el primer intento reveló un 409 al lanzar una demo justo tras otra (la API usaba estado en
+  caché del controlador). Corregido en `demo.py`; intento conservado aparte y experimento repetido completo.
+- **Automatización**: `scripts/validar_automatizacion.sh` 10/10 (apagado 6,4 s, arranque en frío 20,6 s,
+  idempotencia, dashboard, portal, demo 17/17, recuperación, sin Internet).
+- **Visual**: etiquetas mayores en el modo exposición, avisos sin tapar indicadores, servidores visibles en cuarentena.
+- Regresión F9 20/20 · F10 15/15 · F11 11/11. Duración restaurada a 30 s.

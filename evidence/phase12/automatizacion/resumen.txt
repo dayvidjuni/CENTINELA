@@ -1,0 +1,12 @@
+# Validación de automatización (centinela.sh) — 2026-12-16T23:30:59-05:00
+PASA  | 1 Apagado ordenado (Cliente → Víctima → Centinela, sin forzar) | 6.4 s · Lab-Centinela=shut off Lab-Cliente=shut off Lab-Victima=shut off 
+PASA  | 1b Sin apagado forzado | solo virsh shutdown (ACPI)
+PASA  | 2 Arranque desde las VMs apagadas | 20.6 s · 29 comprobaciones ✔, 0 ✘ (log 02_iniciar.log)
+PASA  | 3 iniciar es idempotente (segunda ejecución) | 5.9 s sin cambios ni errores
+PASA  | 4 Dashboard accesible (túnel de gestión) | http://127.0.0.1:8090/ → HTTP 200 · salud {"estado":"ok","version":"1.0.0"}
+PASA  | 5 Portal académico accesible (vía Lab-Cliente, red experimental) | http://127.0.0.1:8088/ → HTTP 200 · {"status":"ok","servicio":"Portal Académico","version":"1.0.0","base_datos":"ok","latencia_db_ms":0.7,"uptime_s":15,"hora_servidor":"2026-12-16T23:31:33"}
+PASA  | 6 Dashboard renderizado en el navegador (Firefox sin ventana) | 2 capturas en evidence/phase12/automatizacion/
+PASA  | 7 Demostración completa (./centinela.sh demo) | 38.4 s · completada con éxito (17 comprobaciones)
+PASA  | 8 Recuperación automática sin intervención | Activas: 0 · portal desde Lab-Cliente HTTP 200
+PASA  | 9 Funcionamiento sin Internet | Resumen: 24 OK, 0 avisos, 0 fallos · red de gestión: Red centinela-mgmt: offline
+Total: 10 pasan, 0 fallan

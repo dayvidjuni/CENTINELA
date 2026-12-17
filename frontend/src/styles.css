@@ -288,7 +288,8 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .iso-obj { cursor: pointer; transition: opacity .35s ease, filter .35s ease; }
 .iso-obj:focus { outline: none; }
 .iso-obj:hover, .iso-obj.sel { filter: drop-shadow(0 0 6px rgba(217, 96, 40, .55)); }
-.con-foco .iso-obj:not(.resaltado), .con-foco .iso-enlace:not(.resaltado) { opacity: .28; }
+.con-foco .iso-obj:not(.resaltado), .con-foco .iso-enlace:not(.resaltado) { opacity: .5; }
+.con-foco .iso-obj.servidor:not(.resaltado) { opacity: .85; }
 .con-foco .iso-obj.resaltado { filter: url(#iso-brillo); }
 .iso-led-vivo { animation: iso-led 1.6s ease-in-out infinite; }
 .iso-led-1 { animation-duration: 1.4s; } .iso-led-2 { animation-duration: .8s; } .iso-led-3 { animation-duration: .4s; }
@@ -376,5 +377,5 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   .expo-etapa { padding: 4px 8px; gap: 10px; grid-template-columns: 30px 1fr; } .expo-etapa .n { width: 28px; height: 28px; font-size: 14px; }
   .expo-etapa h3 { margin-top: 4px; }
 }
-body:has(.expo) .toasts { top: 84px; bottom: auto; }
+body:has(.expo) .toasts { top: auto; bottom: 76px; left: 34px; right: auto; }   /* sobre la topología, sin tapar indicadores */
 body:has(.expo-resultados) .toasts { display: none; }

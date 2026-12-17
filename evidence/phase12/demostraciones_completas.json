@@ -1,0 +1,3382 @@
+[
+ {
+  "id": "8732c31413c5",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:23:01.370+00:00",
+  "fin_utc": "2026-12-17T04:23:18.145+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:23:01.370+00:00",
+    "fin_utc": "2026-12-17T04:23:01.447+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:23:01.448+00:00",
+    "fin_utc": "2026-12-17T04:23:01.466+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:23:02.268+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:23:01.467+00:00",
+    "fin_utc": "2026-12-17T04:23:02.284+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "2f4f6014ddb44c16b2bb363202e93c66",
+     "deteccion_ms": 196.32,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:23:02.284+00:00",
+    "fin_utc": "2026-12-17T04:23:02.689+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 323824657763, OpenFlow en 4.92 ms)",
+    "datos": {
+     "procesamiento_ms": 14.921,
+     "evento_a_politica_ms": 202.753
+    },
+    "inicio_utc": "2026-12-17T04:23:02.691+00:00",
+    "fin_utc": "2026-12-17T04:23:02.691+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 4.92 ms",
+    "datos": {
+     "cuarentena_id": "323824657763",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:23:17.480+00:00",
+     "aplicada_utc": "2026-12-17T04:23:02.485+00:00",
+     "apply_ms": 4.92
+    },
+    "inicio_utc": "2026-12-17T04:23:02.692+00:00",
+    "fin_utc": "2026-12-17T04:23:02.698+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:23:02.678+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:23:02.698+00:00",
+    "fin_utc": "2026-12-17T04:23:02.920+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:23:17.932+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:23:02.920+00:00",
+    "fin_utc": "2026-12-17T04:23:18.144+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 33 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:23:17.965+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:23:18.144+00:00",
+    "fin_utc": "2026-12-17T04:23:18.144+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 196.32,
+     "procesamiento_ms": 14.921,
+     "evento_a_politica_ms": 202.753,
+     "aplicacion_openflow_ms": 4.92,
+     "orden_a_politica_ms": 216.9,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15447.0,
+     "interrupcion_efectiva_ms": 15286.4,
+     "recuperacion_efectiva_ms": 33.4,
+     "sondeos_monitor": 48,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:23:18.145+00:00",
+    "fin_utc": "2026-12-17T04:23:18.145+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 196.32,
+   "procesamiento_ms": 14.921,
+   "evento_a_politica_ms": 202.753,
+   "aplicacion_openflow_ms": 4.92,
+   "orden_a_politica_ms": 216.9,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15447.0,
+   "interrupcion_efectiva_ms": 15286.4,
+   "recuperacion_efectiva_ms": 33.4,
+   "sondeos_monitor": 48,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "8cc3c2316f0f",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:23:19.171+00:00",
+  "fin_utc": "2026-12-17T04:23:36.315+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:23:19.172+00:00",
+    "fin_utc": "2026-12-17T04:23:19.206+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:23:19.207+00:00",
+    "fin_utc": "2026-12-17T04:23:19.216+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:23:20.016+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:23:19.216+00:00",
+    "fin_utc": "2026-12-17T04:23:20.034+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "e3942f7e09de4f12b8f0d667dca7a775",
+     "deteccion_ms": 38.641,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:23:20.034+00:00",
+    "fin_utc": "2026-12-17T04:23:20.241+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena cc642ca5c3ab, OpenFlow en 4.65 ms)",
+    "datos": {
+     "procesamiento_ms": 9.264,
+     "evento_a_politica_ms": 45.216
+    },
+    "inicio_utc": "2026-12-17T04:23:20.241+00:00",
+    "fin_utc": "2026-12-17T04:23:20.242+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 4.65 ms",
+    "datos": {
+     "cuarentena_id": "cc642ca5c3ab",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:23:35.072+00:00",
+     "aplicada_utc": "2026-12-17T04:23:20.076+00:00",
+     "apply_ms": 4.65
+    },
+    "inicio_utc": "2026-12-17T04:23:20.242+00:00",
+    "fin_utc": "2026-12-17T04:23:20.248+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:23:20.298+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:23:20.249+00:00",
+    "fin_utc": "2026-12-17T04:23:20.570+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:23:35.956+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:23:20.570+00:00",
+    "fin_utc": "2026-12-17T04:23:36.312+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 71 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:23:36.027+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:23:36.313+00:00",
+    "fin_utc": "2026-12-17T04:23:36.313+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 38.641,
+     "procesamiento_ms": 9.264,
+     "evento_a_politica_ms": 45.216,
+     "aplicacion_openflow_ms": 4.65,
+     "orden_a_politica_ms": 59.1,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15880.0,
+     "interrupcion_efectiva_ms": 15728.5,
+     "recuperacion_efectiva_ms": 71.0,
+     "sondeos_monitor": 49,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:23:36.313+00:00",
+    "fin_utc": "2026-12-17T04:23:36.314+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 38.641,
+   "procesamiento_ms": 9.264,
+   "evento_a_politica_ms": 45.216,
+   "aplicacion_openflow_ms": 4.65,
+   "orden_a_politica_ms": 59.1,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15880.0,
+   "interrupcion_efectiva_ms": 15728.5,
+   "recuperacion_efectiva_ms": 71.0,
+   "sondeos_monitor": 49,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "ca62e60df9ee",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:23:36.976+00:00",
+  "fin_utc": "2026-12-17T04:23:53.167+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:23:36.976+00:00",
+    "fin_utc": "2026-12-17T04:23:37.047+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:23:37.048+00:00",
+    "fin_utc": "2026-12-17T04:23:37.058+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:23:37.858+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:23:37.058+00:00",
+    "fin_utc": "2026-12-17T04:23:37.877+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "093ae08d1dce4d01b08c5981e45e18fb",
+     "deteccion_ms": 60.113,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:23:37.877+00:00",
+    "fin_utc": "2026-12-17T04:23:38.081+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 103efce573bb, OpenFlow en 2.3 ms)",
+    "datos": {
+     "procesamiento_ms": 5.195,
+     "evento_a_politica_ms": 62.678
+    },
+    "inicio_utc": "2026-12-17T04:23:38.082+00:00",
+    "fin_utc": "2026-12-17T04:23:38.083+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 2.3 ms",
+    "datos": {
+     "cuarentena_id": "103efce573bb",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:23:52.935+00:00",
+     "aplicada_utc": "2026-12-17T04:23:37.937+00:00",
+     "apply_ms": 2.3
+    },
+    "inicio_utc": "2026-12-17T04:23:38.083+00:00",
+    "fin_utc": "2026-12-17T04:23:38.088+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:23:38.138+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:23:38.088+00:00",
+    "fin_utc": "2026-12-17T04:23:38.417+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:23:52.980+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:23:38.417+00:00",
+    "fin_utc": "2026-12-17T04:23:53.165+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 16 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:23:52.996+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:23:53.165+00:00",
+    "fin_utc": "2026-12-17T04:23:53.166+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 60.113,
+     "procesamiento_ms": 5.195,
+     "evento_a_politica_ms": 62.678,
+     "aplicacion_openflow_ms": 2.3,
+     "orden_a_politica_ms": 78.6,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15043.0,
+     "interrupcion_efectiva_ms": 14857.7,
+     "recuperacion_efectiva_ms": 16.3,
+     "sondeos_monitor": 46,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:23:53.166+00:00",
+    "fin_utc": "2026-12-17T04:23:53.166+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 60.113,
+   "procesamiento_ms": 5.195,
+   "evento_a_politica_ms": 62.678,
+   "aplicacion_openflow_ms": 2.3,
+   "orden_a_politica_ms": 78.6,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15043.0,
+   "interrupcion_efectiva_ms": 14857.7,
+   "recuperacion_efectiva_ms": 16.3,
+   "sondeos_monitor": 46,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "445f6c6305e2",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:23:53.767+00:00",
+  "fin_utc": "2026-12-17T04:24:10.366+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:23:53.768+00:00",
+    "fin_utc": "2026-12-17T04:23:53.842+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:23:53.843+00:00",
+    "fin_utc": "2026-12-17T04:23:53.856+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:23:54.657+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:23:53.856+00:00",
+    "fin_utc": "2026-12-17T04:23:54.664+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "6f29e9a4eb014370b47ef46b8664197a",
+     "deteccion_ms": 110.546,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:23:54.664+00:00",
+    "fin_utc": "2026-12-17T04:23:54.866+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 507cb0a80c15, OpenFlow en 4.25 ms)",
+    "datos": {
+     "procesamiento_ms": 10.735,
+     "evento_a_politica_ms": 115.802
+    },
+    "inicio_utc": "2026-12-17T04:23:54.969+00:00",
+    "fin_utc": "2026-12-17T04:23:54.969+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 4.25 ms",
+    "datos": {
+     "cuarentena_id": "507cb0a80c15",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:24:09.775+00:00",
+     "aplicada_utc": "2026-12-17T04:23:54.779+00:00",
+     "apply_ms": 4.25
+    },
+    "inicio_utc": "2026-12-17T04:23:54.969+00:00",
+    "fin_utc": "2026-12-17T04:23:54.974+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:23:55.125+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:23:54.975+00:00",
+    "fin_utc": "2026-12-17T04:23:55.390+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:24:09.996+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:23:55.390+00:00",
+    "fin_utc": "2026-12-17T04:24:10.063+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 286 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:24:10.282+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:24:10.063+00:00",
+    "fin_utc": "2026-12-17T04:24:10.364+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 110.546,
+     "procesamiento_ms": 10.735,
+     "evento_a_politica_ms": 115.802,
+     "aplicacion_openflow_ms": 4.25,
+     "orden_a_politica_ms": 121.2,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15217.0,
+     "interrupcion_efectiva_ms": 15156.1,
+     "recuperacion_efectiva_ms": 286.1,
+     "sondeos_monitor": 47,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:24:10.365+00:00",
+    "fin_utc": "2026-12-17T04:24:10.365+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 110.546,
+   "procesamiento_ms": 10.735,
+   "evento_a_politica_ms": 115.802,
+   "aplicacion_openflow_ms": 4.25,
+   "orden_a_politica_ms": 121.2,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15217.0,
+   "interrupcion_efectiva_ms": 15156.1,
+   "recuperacion_efectiva_ms": 286.1,
+   "sondeos_monitor": 47,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "a581b39bce38",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:24:11.212+00:00",
+  "fin_utc": "2026-12-17T04:24:28.387+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:24:11.213+00:00",
+    "fin_utc": "2026-12-17T04:24:11.287+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:24:11.288+00:00",
+    "fin_utc": "2026-12-17T04:24:11.303+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:24:12.104+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:24:11.303+00:00",
+    "fin_utc": "2026-12-17T04:24:12.118+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "a4733c866639401c84b31fa72455ad6a",
+     "deteccion_ms": 249.87,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:24:12.119+00:00",
+    "fin_utc": "2026-12-17T04:24:12.526+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 9d5e05fa5c33, OpenFlow en 3.02 ms)",
+    "datos": {
+     "procesamiento_ms": 6.603,
+     "evento_a_politica_ms": 253.624
+    },
+    "inicio_utc": "2026-12-17T04:24:12.527+00:00",
+    "fin_utc": "2026-12-17T04:24:12.527+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 3.02 ms",
+    "datos": {
+     "cuarentena_id": "9d5e05fa5c33",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:24:27.367+00:00",
+     "aplicada_utc": "2026-12-17T04:24:12.370+00:00",
+     "apply_ms": 3.02
+    },
+    "inicio_utc": "2026-12-17T04:24:12.528+00:00",
+    "fin_utc": "2026-12-17T04:24:12.534+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:24:12.613+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:24:12.534+00:00",
+    "fin_utc": "2026-12-17T04:24:12.855+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:24:28.017+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:24:12.855+00:00",
+    "fin_utc": "2026-12-17T04:24:28.081+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 297 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:24:28.313+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:24:28.082+00:00",
+    "fin_utc": "2026-12-17T04:24:28.384+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 249.87,
+     "procesamiento_ms": 6.603,
+     "evento_a_politica_ms": 253.624,
+     "aplicacion_openflow_ms": 3.02,
+     "orden_a_politica_ms": 266.0,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15647.0,
+     "interrupcion_efectiva_ms": 15700.0,
+     "recuperacion_efectiva_ms": 296.8,
+     "sondeos_monitor": 49,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:24:28.385+00:00",
+    "fin_utc": "2026-12-17T04:24:28.386+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 249.87,
+   "procesamiento_ms": 6.603,
+   "evento_a_politica_ms": 253.624,
+   "aplicacion_openflow_ms": 3.02,
+   "orden_a_politica_ms": 266.0,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15647.0,
+   "interrupcion_efectiva_ms": 15700.0,
+   "recuperacion_efectiva_ms": 296.8,
+   "sondeos_monitor": 49,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "b76ecf09e596",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:24:28.979+00:00",
+  "fin_utc": "2026-12-17T04:24:45.462+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:24:28.979+00:00",
+    "fin_utc": "2026-12-17T04:24:29.052+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:24:29.053+00:00",
+    "fin_utc": "2026-12-17T04:24:29.068+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:24:29.869+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:24:29.068+00:00",
+    "fin_utc": "2026-12-17T04:24:29.882+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "f836203a3f644f10b11eb3ab2287e8a4",
+     "deteccion_ms": 65.698,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:24:29.883+00:00",
+    "fin_utc": "2026-12-17T04:24:30.088+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 5872dfe34e96, OpenFlow en 5.54 ms)",
+    "datos": {
+     "procesamiento_ms": 12.162,
+     "evento_a_politica_ms": 73.099
+    },
+    "inicio_utc": "2026-12-17T04:24:30.088+00:00",
+    "fin_utc": "2026-12-17T04:24:30.089+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 5.54 ms",
+    "datos": {
+     "cuarentena_id": "5872dfe34e96",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:24:44.949+00:00",
+     "aplicada_utc": "2026-12-17T04:24:29.954+00:00",
+     "apply_ms": 5.54
+    },
+    "inicio_utc": "2026-12-17T04:24:30.089+00:00",
+    "fin_utc": "2026-12-17T04:24:30.095+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:24:30.181+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:24:30.095+00:00",
+    "fin_utc": "2026-12-17T04:24:30.421+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:24:45.036+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:24:30.421+00:00",
+    "fin_utc": "2026-12-17T04:24:45.256+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 407 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:24:45.443+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:24:45.257+00:00",
+    "fin_utc": "2026-12-17T04:24:45.459+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 65.698,
+     "procesamiento_ms": 12.162,
+     "evento_a_politica_ms": 73.099,
+     "aplicacion_openflow_ms": 5.54,
+     "orden_a_politica_ms": 84.0,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15082.0,
+     "interrupcion_efectiva_ms": 15262.1,
+     "recuperacion_efectiva_ms": 407.5,
+     "sondeos_monitor": 46,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:24:45.460+00:00",
+    "fin_utc": "2026-12-17T04:24:45.461+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 65.698,
+   "procesamiento_ms": 12.162,
+   "evento_a_politica_ms": 73.099,
+   "aplicacion_openflow_ms": 5.54,
+   "orden_a_politica_ms": 84.0,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15082.0,
+   "interrupcion_efectiva_ms": 15262.1,
+   "recuperacion_efectiva_ms": 407.5,
+   "sondeos_monitor": 46,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "71bd6c5a14a9",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:24:46.212+00:00",
+  "fin_utc": "2026-12-17T04:25:03.529+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:24:46.213+00:00",
+    "fin_utc": "2026-12-17T04:24:46.284+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:24:46.285+00:00",
+    "fin_utc": "2026-12-17T04:24:46.302+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:24:47.103+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:24:46.302+00:00",
+    "fin_utc": "2026-12-17T04:24:47.121+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "51212e36895f4a67968a82da735e5709",
+     "deteccion_ms": 176.971,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:24:47.121+00:00",
+    "fin_utc": "2026-12-17T04:24:47.326+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 735da1317376, OpenFlow en 3.45 ms)",
+    "datos": {
+     "procesamiento_ms": 8.639,
+     "evento_a_politica_ms": 182.017
+    },
+    "inicio_utc": "2026-12-17T04:24:47.327+00:00",
+    "fin_utc": "2026-12-17T04:24:47.328+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 3.45 ms",
+    "datos": {
+     "cuarentena_id": "735da1317376",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:25:02.297+00:00",
+     "aplicada_utc": "2026-12-17T04:24:47.300+00:00",
+     "apply_ms": 3.45
+    },
+    "inicio_utc": "2026-12-17T04:24:47.328+00:00",
+    "fin_utc": "2026-12-17T04:24:47.334+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:24:47.523+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:24:47.335+00:00",
+    "fin_utc": "2026-12-17T04:24:47.754+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:25:03.057+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:24:47.755+00:00",
+    "fin_utc": "2026-12-17T04:25:03.526+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 155 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:25:03.211+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:03.527+00:00",
+    "fin_utc": "2026-12-17T04:25:03.527+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 176.971,
+     "procesamiento_ms": 8.639,
+     "evento_a_politica_ms": 182.017,
+     "aplicacion_openflow_ms": 3.45,
+     "orden_a_politica_ms": 196.0,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15757.0,
+     "interrupcion_efectiva_ms": 15688.4,
+     "recuperacion_efectiva_ms": 154.7,
+     "sondeos_monitor": 50,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:25:03.528+00:00",
+    "fin_utc": "2026-12-17T04:25:03.528+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 176.971,
+   "procesamiento_ms": 8.639,
+   "evento_a_politica_ms": 182.017,
+   "aplicacion_openflow_ms": 3.45,
+   "orden_a_politica_ms": 196.0,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15757.0,
+   "interrupcion_efectiva_ms": 15688.4,
+   "recuperacion_efectiva_ms": 154.7,
+   "sondeos_monitor": 50,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "bc14e9d0c00b",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:25:04.559+00:00",
+  "fin_utc": "2026-12-17T04:25:21.410+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:25:04.559+00:00",
+    "fin_utc": "2026-12-17T04:25:04.632+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:25:04.633+00:00",
+    "fin_utc": "2026-12-17T04:25:04.648+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:25:05.449+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:04.648+00:00",
+    "fin_utc": "2026-12-17T04:25:05.466+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "4e889a9d32e84240aaa6d3d00676fa90",
+     "deteccion_ms": 165.864,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:25:05.466+00:00",
+    "fin_utc": "2026-12-17T04:25:05.670+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 833983358bfc, OpenFlow en 6.15 ms)",
+    "datos": {
+     "procesamiento_ms": 13.014,
+     "evento_a_politica_ms": 174.462
+    },
+    "inicio_utc": "2026-12-17T04:25:05.671+00:00",
+    "fin_utc": "2026-12-17T04:25:05.672+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 6.15 ms",
+    "datos": {
+     "cuarentena_id": "833983358bfc",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:25:20.632+00:00",
+     "aplicada_utc": "2026-12-17T04:25:05.638+00:00",
+     "apply_ms": 6.15
+    },
+    "inicio_utc": "2026-12-17T04:25:05.672+00:00",
+    "fin_utc": "2026-12-17T04:25:05.677+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:25:05.865+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:25:05.677+00:00",
+    "fin_utc": "2026-12-17T04:25:06.101+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:25:21.083+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:06.101+00:00",
+    "fin_utc": "2026-12-17T04:25:21.407+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 81 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:25:21.164+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:21.408+00:00",
+    "fin_utc": "2026-12-17T04:25:21.408+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 165.864,
+     "procesamiento_ms": 13.014,
+     "evento_a_politica_ms": 174.462,
+     "aplicacion_openflow_ms": 6.15,
+     "orden_a_politica_ms": 189.0,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15445.0,
+     "interrupcion_efectiva_ms": 15298.2,
+     "recuperacion_efectiva_ms": 81.2,
+     "sondeos_monitor": 48,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:25:21.408+00:00",
+    "fin_utc": "2026-12-17T04:25:21.409+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 165.864,
+   "procesamiento_ms": 13.014,
+   "evento_a_politica_ms": 174.462,
+   "aplicacion_openflow_ms": 6.15,
+   "orden_a_politica_ms": 189.0,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15445.0,
+   "interrupcion_efectiva_ms": 15298.2,
+   "recuperacion_efectiva_ms": 81.2,
+   "sondeos_monitor": 48,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "8f6211a2e311",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:25:22.548+00:00",
+  "fin_utc": "2026-12-17T04:25:39.448+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:25:22.549+00:00",
+    "fin_utc": "2026-12-17T04:25:22.627+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:25:22.627+00:00",
+    "fin_utc": "2026-12-17T04:25:22.650+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:25:23.451+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:22.650+00:00",
+    "fin_utc": "2026-12-17T04:25:23.461+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "65205594845e451ab3de44e1440fcb8c",
+     "deteccion_ms": 28.744,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:25:23.462+00:00",
+    "fin_utc": "2026-12-17T04:25:23.664+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 9cc2bb86b5ef, OpenFlow en 4.41 ms)",
+    "datos": {
+     "procesamiento_ms": 9.167,
+     "evento_a_politica_ms": 33.702
+    },
+    "inicio_utc": "2026-12-17T04:25:23.665+00:00",
+    "fin_utc": "2026-12-17T04:25:23.666+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 4.41 ms",
+    "datos": {
+     "cuarentena_id": "9cc2bb86b5ef",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:25:38.490+00:00",
+     "aplicada_utc": "2026-12-17T04:25:23.494+00:00",
+     "apply_ms": 4.41
+    },
+    "inicio_utc": "2026-12-17T04:25:23.666+00:00",
+    "fin_utc": "2026-12-17T04:25:23.671+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:25:23.724+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:25:23.672+00:00",
+    "fin_utc": "2026-12-17T04:25:23.992+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:25:39.105+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:23.992+00:00",
+    "fin_utc": "2026-12-17T04:25:39.346+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 317 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:25:39.422+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:39.347+00:00",
+    "fin_utc": "2026-12-17T04:25:39.447+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 28.744,
+     "procesamiento_ms": 9.167,
+     "evento_a_politica_ms": 33.702,
+     "aplicacion_openflow_ms": 4.41,
+     "orden_a_politica_ms": 42.5,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15611.0,
+     "interrupcion_efectiva_ms": 15697.3,
+     "recuperacion_efectiva_ms": 317.1,
+     "sondeos_monitor": 47,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:25:39.448+00:00",
+    "fin_utc": "2026-12-17T04:25:39.448+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 28.744,
+   "procesamiento_ms": 9.167,
+   "evento_a_politica_ms": 33.702,
+   "aplicacion_openflow_ms": 4.41,
+   "orden_a_politica_ms": 42.5,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15611.0,
+   "interrupcion_efectiva_ms": 15697.3,
+   "recuperacion_efectiva_ms": 317.1,
+   "sondeos_monitor": 47,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "169e5647ca22",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:25:40.338+00:00",
+  "fin_utc": "2026-12-17T04:25:57.562+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:25:40.339+00:00",
+    "fin_utc": "2026-12-17T04:25:40.419+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:25:40.419+00:00",
+    "fin_utc": "2026-12-17T04:25:40.447+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:25:41.248+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:40.447+00:00",
+    "fin_utc": "2026-12-17T04:25:41.262+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "089f410f126a45cd90b6558f9a69c85e",
+     "deteccion_ms": 72.634,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:25:41.263+00:00",
+    "fin_utc": "2026-12-17T04:25:41.464+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 9d3cdcf7ef14, OpenFlow en 3.91 ms)",
+    "datos": {
+     "procesamiento_ms": 8.29,
+     "evento_a_politica_ms": 77.11
+    },
+    "inicio_utc": "2026-12-17T04:25:41.464+00:00",
+    "fin_utc": "2026-12-17T04:25:41.464+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 3.91 ms",
+    "datos": {
+     "cuarentena_id": "9d3cdcf7ef14",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:25:56.332+00:00",
+     "aplicada_utc": "2026-12-17T04:25:41.336+00:00",
+     "apply_ms": 3.91
+    },
+    "inicio_utc": "2026-12-17T04:25:41.464+00:00",
+    "fin_utc": "2026-12-17T04:25:41.466+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:25:41.526+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:25:41.467+00:00",
+    "fin_utc": "2026-12-17T04:25:41.783+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:25:57.125+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:41.783+00:00",
+    "fin_utc": "2026-12-17T04:25:57.559+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 30 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:25:57.154+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:57.559+00:00",
+    "fin_utc": "2026-12-17T04:25:57.560+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 72.634,
+     "procesamiento_ms": 8.29,
+     "evento_a_politica_ms": 77.11,
+     "aplicacion_openflow_ms": 3.91,
+     "orden_a_politica_ms": 87.8,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15789.0,
+     "interrupcion_efectiva_ms": 15628.5,
+     "recuperacion_efectiva_ms": 29.9,
+     "sondeos_monitor": 50,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:25:57.560+00:00",
+    "fin_utc": "2026-12-17T04:25:57.561+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 72.634,
+   "procesamiento_ms": 8.29,
+   "evento_a_politica_ms": 77.11,
+   "aplicacion_openflow_ms": 3.91,
+   "orden_a_politica_ms": 87.8,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15789.0,
+   "interrupcion_efectiva_ms": 15628.5,
+   "recuperacion_efectiva_ms": 29.9,
+   "sondeos_monitor": 50,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "f953a6cb1d86",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:25:58.145+00:00",
+  "fin_utc": "2026-12-17T04:26:15.519+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:25:58.145+00:00",
+    "fin_utc": "2026-12-17T04:25:58.217+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:25:58.218+00:00",
+    "fin_utc": "2026-12-17T04:25:58.233+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:25:59.034+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:58.233+00:00",
+    "fin_utc": "2026-12-17T04:25:59.052+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "e475bdc9c9a14f8098bdfb1ce49d0694",
+     "deteccion_ms": 132.396,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:25:59.052+00:00",
+    "fin_utc": "2026-12-17T04:25:59.256+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena d1dfdc910b5b, OpenFlow en 4.35 ms)",
+    "datos": {
+     "procesamiento_ms": 9.635,
+     "evento_a_politica_ms": 138.095
+    },
+    "inicio_utc": "2026-12-17T04:25:59.257+00:00",
+    "fin_utc": "2026-12-17T04:25:59.257+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 4.35 ms",
+    "datos": {
+     "cuarentena_id": "d1dfdc910b5b",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:26:14.184+00:00",
+     "aplicada_utc": "2026-12-17T04:25:59.188+00:00",
+     "apply_ms": 4.35
+    },
+    "inicio_utc": "2026-12-17T04:25:59.258+00:00",
+    "fin_utc": "2026-12-17T04:25:59.264+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:25:59.449+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:25:59.264+00:00",
+    "fin_utc": "2026-12-17T04:25:59.684+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:26:15.147+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:25:59.684+00:00",
+    "fin_utc": "2026-12-17T04:26:15.516+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 39 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:26:15.185+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:26:15.516+00:00",
+    "fin_utc": "2026-12-17T04:26:15.517+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 132.396,
+     "procesamiento_ms": 9.635,
+     "evento_a_politica_ms": 138.095,
+     "aplicacion_openflow_ms": 4.35,
+     "orden_a_politica_ms": 153.3,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15959.0,
+     "interrupcion_efectiva_ms": 15736.3,
+     "recuperacion_efectiva_ms": 38.9,
+     "sondeos_monitor": 50,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:26:15.517+00:00",
+    "fin_utc": "2026-12-17T04:26:15.518+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 132.396,
+   "procesamiento_ms": 9.635,
+   "evento_a_politica_ms": 138.095,
+   "aplicacion_openflow_ms": 4.35,
+   "orden_a_politica_ms": 153.3,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15959.0,
+   "interrupcion_efectiva_ms": 15736.3,
+   "recuperacion_efectiva_ms": 38.9,
+   "sondeos_monitor": 50,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "7984b846caab",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:26:16.471+00:00",
+  "fin_utc": "2026-12-17T04:26:33.541+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:26:16.471+00:00",
+    "fin_utc": "2026-12-17T04:26:16.540+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:26:16.540+00:00",
+    "fin_utc": "2026-12-17T04:26:16.554+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:26:17.355+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:26:16.555+00:00",
+    "fin_utc": "2026-12-17T04:26:17.371+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "ca6a4bcf50144998a7d15cd01c0d2bf9",
+     "deteccion_ms": 175.696,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:26:17.372+00:00",
+    "fin_utc": "2026-12-17T04:26:17.576+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 0347b553cd85, OpenFlow en 6.44 ms)",
+    "datos": {
+     "procesamiento_ms": 14.39,
+     "evento_a_politica_ms": 184.838
+    },
+    "inicio_utc": "2026-12-17T04:26:17.576+00:00",
+    "fin_utc": "2026-12-17T04:26:17.577+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 6.44 ms",
+    "datos": {
+     "cuarentena_id": "0347b553cd85",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:26:32.547+00:00",
+     "aplicada_utc": "2026-12-17T04:26:17.554+00:00",
+     "apply_ms": 6.44
+    },
+    "inicio_utc": "2026-12-17T04:26:17.577+00:00",
+    "fin_utc": "2026-12-17T04:26:17.583+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:26:17.774+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:26:17.583+00:00",
+    "fin_utc": "2026-12-17T04:26:18.016+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:26:33.170+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:26:18.016+00:00",
+    "fin_utc": "2026-12-17T04:26:33.337+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 345 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:26:33.514+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:26:33.337+00:00",
+    "fin_utc": "2026-12-17T04:26:33.540+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 175.696,
+     "procesamiento_ms": 14.39,
+     "evento_a_politica_ms": 184.838,
+     "aplicacion_openflow_ms": 6.44,
+     "orden_a_politica_ms": 198.7,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15616.0,
+     "interrupcion_efectiva_ms": 15739.9,
+     "recuperacion_efectiva_ms": 344.7,
+     "sondeos_monitor": 48,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:26:33.540+00:00",
+    "fin_utc": "2026-12-17T04:26:33.541+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 175.696,
+   "procesamiento_ms": 14.39,
+   "evento_a_politica_ms": 184.838,
+   "aplicacion_openflow_ms": 6.44,
+   "orden_a_politica_ms": 198.7,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15616.0,
+   "interrupcion_efectiva_ms": 15739.9,
+   "recuperacion_efectiva_ms": 344.7,
+   "sondeos_monitor": 48,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "7d65dc6f5a1e",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:26:34.458+00:00",
+  "fin_utc": "2026-12-17T04:26:51.437+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:26:34.459+00:00",
+    "fin_utc": "2026-12-17T04:26:34.540+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:26:34.541+00:00",
+    "fin_utc": "2026-12-17T04:26:34.561+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:26:35.362+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:26:34.562+00:00",
+    "fin_utc": "2026-12-17T04:26:35.374+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "826ac103d8d94f2a87617472ace8ca51",
+     "deteccion_ms": 24.371,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:26:35.374+00:00",
+    "fin_utc": "2026-12-17T04:26:35.578+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena cf94f1692d59, OpenFlow en 4.54 ms)",
+    "datos": {
+     "procesamiento_ms": 8.44,
+     "evento_a_politica_ms": 30.073
+    },
+    "inicio_utc": "2026-12-17T04:26:35.579+00:00",
+    "fin_utc": "2026-12-17T04:26:35.579+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 4.54 ms",
+    "datos": {
+     "cuarentena_id": "cf94f1692d59",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:26:50.397+00:00",
+     "aplicada_utc": "2026-12-17T04:26:35.402+00:00",
+     "apply_ms": 4.54
+    },
+    "inicio_utc": "2026-12-17T04:26:35.579+00:00",
+    "fin_utc": "2026-12-17T04:26:35.586+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:26:35.652+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:26:35.587+00:00",
+    "fin_utc": "2026-12-17T04:26:35.911+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:26:51.193+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:26:35.911+00:00",
+    "fin_utc": "2026-12-17T04:26:51.232+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 168 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:26:51.360+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:26:51.233+00:00",
+    "fin_utc": "2026-12-17T04:26:51.433+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 24.371,
+     "procesamiento_ms": 8.44,
+     "evento_a_politica_ms": 30.073,
+     "aplicacion_openflow_ms": 4.54,
+     "orden_a_politica_ms": 39.4,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15791.0,
+     "interrupcion_efectiva_ms": 15708.6,
+     "recuperacion_efectiva_ms": 167.9,
+     "sondeos_monitor": 47,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:26:51.434+00:00",
+    "fin_utc": "2026-12-17T04:26:51.435+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 24.371,
+   "procesamiento_ms": 8.44,
+   "evento_a_politica_ms": 30.073,
+   "aplicacion_openflow_ms": 4.54,
+   "orden_a_politica_ms": 39.4,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15791.0,
+   "interrupcion_efectiva_ms": 15708.6,
+   "recuperacion_efectiva_ms": 167.9,
+   "sondeos_monitor": 47,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "949c58253f68",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:26:52.296+00:00",
+  "fin_utc": "2026-12-17T04:27:09.568+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:26:52.296+00:00",
+    "fin_utc": "2026-12-17T04:26:52.370+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:26:52.371+00:00",
+    "fin_utc": "2026-12-17T04:26:52.388+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:26:53.189+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:26:52.389+00:00",
+    "fin_utc": "2026-12-17T04:26:53.197+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "5a9d002ea95e4ac181138141b8d9b547",
+     "deteccion_ms": 57.313,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:26:53.198+00:00",
+    "fin_utc": "2026-12-17T04:26:53.401+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 78642b28bef0, OpenFlow en 5.65 ms)",
+    "datos": {
+     "procesamiento_ms": 11.617,
+     "evento_a_politica_ms": 64.73
+    },
+    "inicio_utc": "2026-12-17T04:26:53.402+00:00",
+    "fin_utc": "2026-12-17T04:26:53.402+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 5.65 ms",
+    "datos": {
+     "cuarentena_id": "78642b28bef0",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:27:08.255+00:00",
+     "aplicada_utc": "2026-12-17T04:26:53.261+00:00",
+     "apply_ms": 5.65
+    },
+    "inicio_utc": "2026-12-17T04:26:53.403+00:00",
+    "fin_utc": "2026-12-17T04:26:53.409+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:26:53.448+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:26:53.410+00:00",
+    "fin_utc": "2026-12-17T04:26:53.628+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:27:09.213+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:26:53.629+00:00",
+    "fin_utc": "2026-12-17T04:27:09.364+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 280 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:27:09.493+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:27:09.365+00:00",
+    "fin_utc": "2026-12-17T04:27:09.565+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 57.313,
+     "procesamiento_ms": 11.617,
+     "evento_a_politica_ms": 64.73,
+     "aplicacion_openflow_ms": 5.65,
+     "orden_a_politica_ms": 71.4,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15952.0,
+     "interrupcion_efectiva_ms": 16045.3,
+     "recuperacion_efectiva_ms": 280.4,
+     "sondeos_monitor": 48,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:27:09.566+00:00",
+    "fin_utc": "2026-12-17T04:27:09.567+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 57.313,
+   "procesamiento_ms": 11.617,
+   "evento_a_politica_ms": 64.73,
+   "aplicacion_openflow_ms": 5.65,
+   "orden_a_politica_ms": 71.4,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15952.0,
+   "interrupcion_efectiva_ms": 16045.3,
+   "recuperacion_efectiva_ms": 280.4,
+   "sondeos_monitor": 48,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "47dea1bf5637",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:27:10.552+00:00",
+  "fin_utc": "2026-12-17T04:27:27.681+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:27:10.552+00:00",
+    "fin_utc": "2026-12-17T04:27:10.624+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:27:10.625+00:00",
+    "fin_utc": "2026-12-17T04:27:10.643+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:27:11.444+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:27:10.643+00:00",
+    "fin_utc": "2026-12-17T04:27:11.460+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "e095123a9ec448b9b3223fcd34048cf3",
+     "deteccion_ms": 127.629,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:27:11.461+00:00",
+    "fin_utc": "2026-12-17T04:27:11.665+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena fe9717c450d4, OpenFlow en 4.43 ms)",
+    "datos": {
+     "procesamiento_ms": 9.158,
+     "evento_a_politica_ms": 132.999
+    },
+    "inicio_utc": "2026-12-17T04:27:11.666+00:00",
+    "fin_utc": "2026-12-17T04:27:11.666+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 4.43 ms",
+    "datos": {
+     "cuarentena_id": "fe9717c450d4",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:27:26.588+00:00",
+     "aplicada_utc": "2026-12-17T04:27:11.592+00:00",
+     "apply_ms": 4.43
+    },
+    "inicio_utc": "2026-12-17T04:27:11.667+00:00",
+    "fin_utc": "2026-12-17T04:27:11.672+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:27:11.845+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:27:11.672+00:00",
+    "fin_utc": "2026-12-17T04:27:12.097+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:27:27.237+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:27:12.098+00:00",
+    "fin_utc": "2026-12-17T04:27:27.376+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 337 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:27:27.574+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:27:27.376+00:00",
+    "fin_utc": "2026-12-17T04:27:27.679+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 127.629,
+     "procesamiento_ms": 9.158,
+     "evento_a_politica_ms": 132.999,
+     "aplicacion_openflow_ms": 4.43,
+     "orden_a_politica_ms": 147.8,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15645.0,
+     "interrupcion_efectiva_ms": 15728.8,
+     "recuperacion_efectiva_ms": 337.1,
+     "sondeos_monitor": 48,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:27:27.679+00:00",
+    "fin_utc": "2026-12-17T04:27:27.680+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 127.629,
+   "procesamiento_ms": 9.158,
+   "evento_a_politica_ms": 132.999,
+   "aplicacion_openflow_ms": 4.43,
+   "orden_a_politica_ms": 147.8,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15645.0,
+   "interrupcion_efectiva_ms": 15728.8,
+   "recuperacion_efectiva_ms": 337.1,
+   "sondeos_monitor": 48,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "c8f24223c360",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:27:28.361+00:00",
+  "fin_utc": "2026-12-17T04:27:45.728+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:27:28.361+00:00",
+    "fin_utc": "2026-12-17T04:27:28.436+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:27:28.437+00:00",
+    "fin_utc": "2026-12-17T04:27:28.455+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:27:29.256+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:27:28.456+00:00",
+    "fin_utc": "2026-12-17T04:27:29.272+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "e88e26fc84544b21ad452aabe819724c",
+     "deteccion_ms": 182.598,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:27:29.272+00:00",
+    "fin_utc": "2026-12-17T04:27:29.475+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 016da644793c, OpenFlow en 5.86 ms)",
+    "datos": {
+     "procesamiento_ms": 11.462,
+     "evento_a_politica_ms": 189.502
+    },
+    "inicio_utc": "2026-12-17T04:27:29.476+00:00",
+    "fin_utc": "2026-12-17T04:27:29.476+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 5.86 ms",
+    "datos": {
+     "cuarentena_id": "016da644793c",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:27:44.455+00:00",
+     "aplicada_utc": "2026-12-17T04:27:29.460+00:00",
+     "apply_ms": 5.86
+    },
+    "inicio_utc": "2026-12-17T04:27:29.476+00:00",
+    "fin_utc": "2026-12-17T04:27:29.481+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:27:29.698+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:27:29.481+00:00",
+    "fin_utc": "2026-12-17T04:27:29.908+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:27:45.263+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:27:29.908+00:00",
+    "fin_utc": "2026-12-17T04:27:45.726+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 132 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:27:45.395+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:27:45.726+00:00",
+    "fin_utc": "2026-12-17T04:27:45.727+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 182.598,
+     "procesamiento_ms": 11.462,
+     "evento_a_politica_ms": 189.502,
+     "aplicacion_openflow_ms": 5.86,
+     "orden_a_politica_ms": 203.5,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15803.0,
+     "interrupcion_efectiva_ms": 15696.8,
+     "recuperacion_efectiva_ms": 132.2,
+     "sondeos_monitor": 50,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:27:45.727+00:00",
+    "fin_utc": "2026-12-17T04:27:45.728+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 182.598,
+   "procesamiento_ms": 11.462,
+   "evento_a_politica_ms": 189.502,
+   "aplicacion_openflow_ms": 5.86,
+   "orden_a_politica_ms": 203.5,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15803.0,
+   "interrupcion_efectiva_ms": 15696.8,
+   "recuperacion_efectiva_ms": 132.2,
+   "sondeos_monitor": 50,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "0edca0bd765c",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:27:46.829+00:00",
+  "fin_utc": "2026-12-17T04:28:03.776+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:27:46.830+00:00",
+    "fin_utc": "2026-12-17T04:27:46.898+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:27:46.899+00:00",
+    "fin_utc": "2026-12-17T04:27:46.917+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:27:47.717+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:27:46.917+00:00",
+    "fin_utc": "2026-12-17T04:27:47.734+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "2ce5c8e4f963489583aca6608c26f130",
+     "deteccion_ms": 89.185,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:27:47.734+00:00",
+    "fin_utc": "2026-12-17T04:27:47.938+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 02e3a0b54ac0, OpenFlow en 2.14 ms)",
+    "datos": {
+     "procesamiento_ms": 4.768,
+     "evento_a_politica_ms": 91.029
+    },
+    "inicio_utc": "2026-12-17T04:27:47.938+00:00",
+    "fin_utc": "2026-12-17T04:27:47.939+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 2.14 ms",
+    "datos": {
+     "cuarentena_id": "02e3a0b54ac0",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:28:02.821+00:00",
+     "aplicada_utc": "2026-12-17T04:27:47.823+00:00",
+     "apply_ms": 2.14
+    },
+    "inicio_utc": "2026-12-17T04:27:47.939+00:00",
+    "fin_utc": "2026-12-17T04:27:47.944+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:27:48.016+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:27:47.945+00:00",
+    "fin_utc": "2026-12-17T04:27:48.262+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:28:03.292+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:27:48.263+00:00",
+    "fin_utc": "2026-12-17T04:28:03.569+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 412 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:28:03.703+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:28:03.570+00:00",
+    "fin_utc": "2026-12-17T04:28:03.772+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 89.185,
+     "procesamiento_ms": 4.768,
+     "evento_a_politica_ms": 91.029,
+     "aplicacion_openflow_ms": 2.14,
+     "orden_a_politica_ms": 105.5,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15469.0,
+     "interrupcion_efectiva_ms": 15687.8,
+     "recuperacion_efectiva_ms": 411.9,
+     "sondeos_monitor": 47,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:28:03.774+00:00",
+    "fin_utc": "2026-12-17T04:28:03.775+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 89.185,
+   "procesamiento_ms": 4.768,
+   "evento_a_politica_ms": 91.029,
+   "aplicacion_openflow_ms": 2.14,
+   "orden_a_politica_ms": 105.5,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15469.0,
+   "interrupcion_efectiva_ms": 15687.8,
+   "recuperacion_efectiva_ms": 411.9,
+   "sondeos_monitor": 47,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "77bd970144b1",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:28:04.623+00:00",
+  "fin_utc": "2026-12-17T04:28:21.734+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:28:04.623+00:00",
+    "fin_utc": "2026-12-17T04:28:04.695+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:28:04.696+00:00",
+    "fin_utc": "2026-12-17T04:28:04.710+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:28:05.510+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:28:04.710+00:00",
+    "fin_utc": "2026-12-17T04:28:05.528+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "9e544871d7714aebb41aff2f2599c36c",
+     "deteccion_ms": 127.613,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:28:05.528+00:00",
+    "fin_utc": "2026-12-17T04:28:05.730+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena 5833c9d7b820, OpenFlow en 7.51 ms)",
+    "datos": {
+     "procesamiento_ms": 13.713,
+     "evento_a_politica_ms": 137.557
+    },
+    "inicio_utc": "2026-12-17T04:28:05.731+00:00",
+    "fin_utc": "2026-12-17T04:28:05.731+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 7.51 ms",
+    "datos": {
+     "cuarentena_id": "5833c9d7b820",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:28:20.655+00:00",
+     "aplicada_utc": "2026-12-17T04:28:05.663+00:00",
+     "apply_ms": 7.51
+    },
+    "inicio_utc": "2026-12-17T04:28:05.732+00:00",
+    "fin_utc": "2026-12-17T04:28:05.738+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:28:05.812+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:28:05.738+00:00",
+    "fin_utc": "2026-12-17T04:28:06.061+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:28:21.313+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:28:06.062+00:00",
+    "fin_utc": "2026-12-17T04:28:21.732+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 47 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:28:21.360+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:28:21.733+00:00",
+    "fin_utc": "2026-12-17T04:28:21.733+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 127.613,
+     "procesamiento_ms": 13.713,
+     "evento_a_politica_ms": 137.557,
+     "aplicacion_openflow_ms": 7.51,
+     "orden_a_politica_ms": 152.6,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15650.0,
+     "interrupcion_efectiva_ms": 15548.1,
+     "recuperacion_efectiva_ms": 47.5,
+     "sondeos_monitor": 50,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:28:21.733+00:00",
+    "fin_utc": "2026-12-17T04:28:21.733+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 127.613,
+   "procesamiento_ms": 13.713,
+   "evento_a_politica_ms": 137.557,
+   "aplicacion_openflow_ms": 7.51,
+   "orden_a_politica_ms": 152.6,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15650.0,
+   "interrupcion_efectiva_ms": 15548.1,
+   "recuperacion_efectiva_ms": 47.5,
+   "sondeos_monitor": 50,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "b5f3a893a13a",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:28:22.339+00:00",
+  "fin_utc": "2026-12-17T04:28:39.715+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:28:22.340+00:00",
+    "fin_utc": "2026-12-17T04:28:22.433+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:28:22.434+00:00",
+    "fin_utc": "2026-12-17T04:28:22.446+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:28:23.247+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:28:22.447+00:00",
+    "fin_utc": "2026-12-17T04:28:23.265+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "06fdda3742ca4967a0e9f328ac28f3d6",
+     "deteccion_ms": 229.056,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:28:23.265+00:00",
+    "fin_utc": "2026-12-17T04:28:23.672+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena a74fe81645a9, OpenFlow en 3.77 ms)",
+    "datos": {
+     "procesamiento_ms": 8.952,
+     "evento_a_politica_ms": 234.865
+    },
+    "inicio_utc": "2026-12-17T04:28:23.673+00:00",
+    "fin_utc": "2026-12-17T04:28:23.673+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 3.77 ms",
+    "datos": {
+     "cuarentena_id": "a74fe81645a9",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:28:38.494+00:00",
+     "aplicada_utc": "2026-12-17T04:28:23.498+00:00",
+     "apply_ms": 3.77
+    },
+    "inicio_utc": "2026-12-17T04:28:23.673+00:00",
+    "fin_utc": "2026-12-17T04:28:23.719+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:28:23.653+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:28:23.720+00:00",
+    "fin_utc": "2026-12-17T04:28:23.843+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:28:39.338+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:28:23.844+00:00",
+    "fin_utc": "2026-12-17T04:28:39.712+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 59 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:28:39.397+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:28:39.713+00:00",
+    "fin_utc": "2026-12-17T04:28:39.713+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 229.056,
+     "procesamiento_ms": 8.952,
+     "evento_a_politica_ms": 234.865,
+     "aplicacion_openflow_ms": 3.77,
+     "orden_a_politica_ms": 250.2,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15840.0,
+     "interrupcion_efectiva_ms": 15743.9,
+     "recuperacion_efectiva_ms": 59.5,
+     "sondeos_monitor": 50,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:28:39.714+00:00",
+    "fin_utc": "2026-12-17T04:28:39.714+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 229.056,
+   "procesamiento_ms": 8.952,
+   "evento_a_politica_ms": 234.865,
+   "aplicacion_openflow_ms": 3.77,
+   "orden_a_politica_ms": 250.2,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15840.0,
+   "interrupcion_efectiva_ms": 15743.9,
+   "recuperacion_efectiva_ms": 59.5,
+   "sondeos_monitor": 50,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ },
+ {
+  "id": "5a1249f83634",
+  "escenario": "cuarentena",
+  "modo": "automatico",
+  "usuario": "admin",
+  "inicio_utc": "2026-12-17T04:28:40.654+00:00",
+  "fin_utc": "2026-12-17T04:28:57.832+00:00",
+  "estado": "completada",
+  "esperando": false,
+  "paso_actual": null,
+  "pasos": [
+   {
+    "id": "estado",
+    "titulo": "Estado del laboratorio",
+    "estado": "ok",
+    "detalle": "Servicios activos, switch conectado al controlador y agentes disponibles",
+    "datos": {
+     "servicios": {
+      "openvswitch-switch": "active",
+      "centinela-ovs": "active",
+      "centinela-controller": "active",
+      "centinela-suricata": "active",
+      "centinela-alerts": "active",
+      "centinela-api": "active"
+     },
+     "switch_conectado": true,
+     "agentes": {
+      "lab-victima": true,
+      "lab-cliente": true
+     },
+     "cuarentenas_activas": 0
+    },
+    "inicio_utc": "2026-12-17T04:28:40.655+00:00",
+    "fin_utc": "2026-12-17T04:28:40.732+00:00"
+   },
+   {
+    "id": "portal",
+    "titulo": "Portal académico disponible desde Lab-Cliente",
+    "estado": "ok",
+    "detalle": "Respuesta HTTP 200 desde Lab-Cliente por la red experimental",
+    "datos": {
+     "codigo": 200
+    },
+    "inicio_utc": "2026-12-17T04:28:40.733+00:00",
+    "fin_utc": "2026-12-17T04:28:40.746+00:00"
+   },
+   {
+    "id": "marcador",
+    "titulo": "Evento generado: marcador autorizado de cuarentena",
+    "estado": "ok",
+    "detalle": "Lab-Cliente envió el marcador benigno (HTTP 200)",
+    "datos": {
+     "orden_utc": "2026-12-17T04:28:41.546+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:28:40.746+00:00",
+    "fin_utc": "2026-12-17T04:28:41.558+00:00"
+   },
+   {
+    "id": "deteccion",
+    "titulo": "Detección de Suricata",
+    "estado": "ok",
+    "detalle": "Suricata detectó «CENTINELA LAB CUARENTENA marcador autorizado de demostracion» desde 10.10.0.20 (52:54:00:ce:02:1e)",
+    "datos": {
+     "alerta_id": "beff7b8baa5e4bba9510aea59745e390",
+     "deteccion_ms": 38.652,
+     "ruta": "/centinela-demo/cuarentena"
+    },
+    "inicio_utc": "2026-12-17T04:28:41.559+00:00",
+    "fin_utc": "2026-12-17T04:28:41.761+00:00"
+   },
+   {
+    "id": "politica",
+    "titulo": "Evaluación de política",
+    "estado": "ok",
+    "detalle": "Política «cuarentena» → aplicada: lab-cliente aislado 15s (cuarentena c63b1649dce8, OpenFlow en 2.79 ms)",
+    "datos": {
+     "procesamiento_ms": 6.518,
+     "evento_a_politica_ms": 41.92
+    },
+    "inicio_utc": "2026-12-17T04:28:41.761+00:00",
+    "fin_utc": "2026-12-17T04:28:41.762+00:00"
+   },
+   {
+    "id": "aplicacion",
+    "titulo": "Aplicación de cuarentena (OpenFlow)",
+    "estado": "ok",
+    "detalle": "lab-cliente aislado 15 s · 2 flujos DROP prioridad 200 confirmados por barrera OpenFlow en 2.79 ms",
+    "datos": {
+     "cuarentena_id": "c63b1649dce8",
+     "duracion_s": 15,
+     "expira_utc": "2026-12-17T04:28:56.594+00:00",
+     "aplicada_utc": "2026-12-17T04:28:41.597+00:00",
+     "apply_ms": 2.79
+    },
+    "inicio_utc": "2026-12-17T04:28:41.762+00:00",
+    "fin_utc": "2026-12-17T04:28:41.767+00:00"
+   },
+   {
+    "id": "aislamiento",
+    "titulo": "Aislamiento verificado · administración disponible",
+    "estado": "ok",
+    "detalle": "El portal deja de responder desde Lab-Cliente · administración (SSH/gestión) disponible: sí · Víctima sigue sirviendo al resto (HTTP 200)",
+    "datos": {
+     "primera_falla_utc": "2026-12-17T04:28:41.814+00:00",
+     "admin": true,
+     "victima": 200
+    },
+    "inicio_utc": "2026-12-17T04:28:41.767+00:00",
+    "fin_utc": "2026-12-17T04:28:42.092+00:00"
+   },
+   {
+    "id": "cuenta",
+    "titulo": "Cuenta regresiva",
+    "estado": "ok",
+    "detalle": "La política finalizó (expirada)",
+    "datos": {
+     "fin_utc": "2026-12-17T04:28:57.363+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:28:42.092+00:00",
+    "fin_utc": "2026-12-17T04:28:57.830+00:00"
+   },
+   {
+    "id": "recuperacion",
+    "titulo": "Recuperación automática",
+    "estado": "ok",
+    "detalle": "Conectividad restaurada automáticamente 202 ms después del fin de la política",
+    "datos": {
+     "recuperado_utc": "2026-12-17T04:28:57.564+00:00"
+    },
+    "inicio_utc": "2026-12-17T04:28:57.830+00:00",
+    "fin_utc": "2026-12-17T04:28:57.831+00:00"
+   },
+   {
+    "id": "resultado",
+    "titulo": "Resultado final",
+    "estado": "ok",
+    "detalle": "10/10 pasos confirmados",
+    "datos": {
+     "deteccion_ms": 38.652,
+     "procesamiento_ms": 6.518,
+     "evento_a_politica_ms": 41.92,
+     "aplicacion_openflow_ms": 2.79,
+     "orden_a_politica_ms": 50.5,
+     "duracion_configurada_s": 15,
+     "duracion_efectiva_politica_ms": 15766.0,
+     "interrupcion_efectiva_ms": 15750.5,
+     "recuperacion_efectiva_ms": 201.7,
+     "sondeos_monitor": 49,
+     "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+    },
+    "inicio_utc": "2026-12-17T04:28:57.831+00:00",
+    "fin_utc": "2026-12-17T04:28:57.832+00:00"
+   }
+  ],
+  "tiempos": {
+   "deteccion_ms": 38.652,
+   "procesamiento_ms": 6.518,
+   "evento_a_politica_ms": 41.92,
+   "aplicacion_openflow_ms": 2.79,
+   "orden_a_politica_ms": 50.5,
+   "duracion_configurada_s": 15,
+   "duracion_efectiva_politica_ms": 15766.0,
+   "interrupcion_efectiva_ms": 15750.5,
+   "recuperacion_efectiva_ms": 201.7,
+   "sondeos_monitor": 49,
+   "nota": "Mediciones del monitor independiente; no dependen del ritmo de la presentación"
+  },
+  "resultado": "Todas las comprobaciones superadas"
+ }
+]

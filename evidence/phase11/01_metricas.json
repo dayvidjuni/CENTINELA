@@ -1,19 +1,19 @@
 {
  "rango_5m": {
   "http": 200,
-  "ms": 15.6
+  "ms": 21.5
  },
  "rango_15m": {
   "http": 200,
-  "ms": 65.5
+  "ms": 66.1
  },
  "rango_1h": {
   "http": 200,
-  "ms": 73.3
+  "ms": 74.4
  },
  "rango_24h": {
   "http": 200,
-  "ms": 39.4
+  "ms": 47.4
  },
  "series_con_datos": [
   "ctl.packet_in_ps",
@@ -40,130 +40,130 @@
   "suricata.pps"
  ],
  "paso_s": 7,
- "tasas_registradas_24h": 28770,
+ "tasas_registradas_24h": 37710,
  "tasas_negativas": [],
  "suricata_pps_ultimos": [
   [
-   1797479908,
+   1797482001,
+   1.6
+  ],
+  [
+   1797482036,
    2.633
   ],
   [
-   1797479943,
-   6.4
+   1797482064,
+   2.467
   ],
   [
-   1797479971,
-   4.1
+   1797482092,
+   7.4
   ],
   [
-   1797479999,
-   28.366
+   1797482106,
+   69.256
   ],
   [
-   1797480013,
-   1.904
-  ],
-  [
-   1797480076,
-   1.0
+   1797482169,
+   0.733
   ]
  ],
  "cpu_ram": {
-  "h.lab-centinela.cpu": 0.85,
-  "h.lab-centinela.mem": 18.9,
-  "h.lab-victima.cpu": 0.65,
-  "h.lab-victima.mem": 37.6,
+  "h.lab-centinela.cpu": 1.05,
+  "h.lab-centinela.mem": 18.5,
+  "h.lab-victima.cpu": 0.75,
+  "h.lab-victima.mem": 36.3,
   "h.lab-cliente.cpu": 0.0,
-  "h.lab-cliente.mem": 14.0
+  "h.lab-cliente.mem": 15.2
  },
  "disponibilidad": [
   {
    "serie": "h.lab-centinela.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "h.lab-cliente.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "h.lab-victima.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.centinela-agent@lab-cliente.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.centinela-agent@lab-victima.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.centinela-alerts@lab-centinela.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.centinela-api@lab-centinela.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.centinela-controller@lab-centinela.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.centinela-ovs@lab-centinela.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.centinela-suricata@lab-centinela.up",
-   "pct": 99.4535519125683,
-   "n": 183
+   "pct": 99.43820224719101,
+   "n": 178
   },
   {
    "serie": "s.mysql@lab-victima.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.nginx@lab-victima.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.openvswitch-switch@lab-centinela.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.portal-academico@lab-victima.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.ssh@lab-cliente.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   },
   {
    "serie": "s.ssh@lab-victima.up",
    "pct": 100.0,
-   "n": 183
+   "n": 178
   }
  ],
  "alertas_1h_por_severidad": {
-  "alta": 9,
-  "baja": 9,
-  "media": 8
+  "alta": 46,
+  "baja": 17,
+  "media": 15
  },
- "alertas_1h_api_alertas": 26,
+ "alertas_1h_api_alertas": 78,
  "tiempos_respuesta_1h": [
   55.77,
   255.064,
@@ -173,7 +173,44 @@
   56.475,
   21.601,
   158.261,
-  146.326
+  146.326,
+  17.296,
+  109.053,
+  98.726,
+  10.319,
+  88.293,
+  263.883,
+  67.255,
+  137.06,
+  216.569,
+  60.61,
+  233.516,
+  92.213,
+  113.517,
+  181.921,
+  202.753,
+  45.216,
+  62.678,
+  115.802,
+  253.624,
+  73.099,
+  182.017,
+  174.462,
+  33.702,
+  77.11,
+  138.095,
+  184.838,
+  30.073,
+  64.73,
+  132.999,
+  189.502,
+  91.029,
+  137.557,
+  234.865,
+  41.92,
+  252.487,
+  184.824,
+  162.242
  ],
  "tiempos_recuperacion_1h": [
   714.7,
@@ -184,30 +221,67 @@
   626.0,
   710.0,
   444.4,
-  861.0
+  861.0,
+  516.0,
+  807.7,
+  608.1,
+  523.1,
+  796.6,
+  673.1,
+  642.4,
+  644.6,
+  572.2,
+  796.4,
+  784.1,
+  520.1,
+  733.0,
+  448.7,
+  746.3,
+  719.0,
+  644.0,
+  732.5,
+  720.2,
+  570.7,
+  624.3,
+  464.0,
+  481.8,
+  579.0,
+  840.5,
+  703.0,
+  672.5,
+  789.6,
+  605.5,
+  494.0,
+  751.3,
+  779.1,
+  423.5,
+  586.2,
+  489.8,
+  617.4,
+  767.6
  ],
- "cuarentenas_sin_medicion": 29,
- "cuarentenas_con_medicion": 21,
+ "cuarentenas_sin_medicion": 1,
+ "cuarentenas_con_medicion": 49,
  "latencia_api": {
   "/estado": {
-   "mediana_ms": 47.1,
-   "p95_ms": 50.9
+   "mediana_ms": 51.0,
+   "p95_ms": 52.8
   },
   "/topologia": {
-   "mediana_ms": 1.8,
-   "p95_ms": 3.4
+   "mediana_ms": 3.6,
+   "p95_ms": 4.0
   },
   "/dispositivos": {
-   "mediana_ms": 1.3,
-   "p95_ms": 2.1
+   "mediana_ms": 1.6,
+   "p95_ms": 2.4
   },
   "/alertas?por_pagina=25": {
-   "mediana_ms": 3.6,
+   "mediana_ms": 3.4,
    "p95_ms": 3.8
   },
   "/cuarentenas": {
-   "mediana_ms": 53.3,
-   "p95_ms": 53.7
+   "mediana_ms": 52.7,
+   "p95_ms": 55.2
   }
  }
 }

@@ -1,0 +1,35 @@
+metrica,descripcion,unidad,n,media,mediana,min,max,desv_estandar,p95
+deteccion_ms,Tiempo de detección (paquete → alerta registrada),ms,20,117.496,119.079,24.371,249.87,69.417,230.097
+procesamiento_ms,Tiempo de procesamiento (decisión de la política),ms,20,9.832,9.215,4.768,14.921,2.904,14.417
+aplicacion_openflow_ms,Aplicación OpenFlow (2 flujos DROP + barrera),ms,20,4.504,4.42,2.14,7.51,1.407,6.494
+evento_a_politica_ms,Evento → política aplicada (marca de Suricata),ms,20,123.304,124.4,30.073,253.624,69.884,235.803
+respuesta_total_ms,Tiempo total de respuesta (orden del marcador → cliente aislado),ms,20,135.7,134.5,39.4,266.0,71.465,250.99
+interrupcion_efectiva_ms,Interrupción observada por el monitor,ms,20,15584.46,15697.05,14857.7,16045.3,273.322,15765.24
+duracion_efectiva_ms,Duración efectiva de la cuarentena (política aplicada → fin),ms,20,15620.45,15648.5,15043.0,15959.0,265.866,15952.35
+recuperacion_ms,Tiempo de recuperación (fin de la política → portal accesible),ms,20,185.79,161.3,16.3,411.9,137.35,407.72
+sondeos_monitor,Sondeos del monitor independiente por ejecución,sondeos,20,48.35,48.0,46.0,50.0,1.387,50.0
+centinela_cpu_media_pct,CPU media de Lab-Centinela durante la ejecución,%,20,2.039,2.08,1.72,2.23,0.153,2.221
+centinela_cpu_max_pct,CPU máxima de Lab-Centinela durante la ejecución,%,20,2.675,2.6,2.2,4.2,0.402,2.965
+centinela_ram_media_pct,RAM media usada en Lab-Centinela,%,20,18.031,18.1,17.73,18.18,0.148,18.18
+centinela_ram_media_mib,RAM media usada en Lab-Centinela,MiB,20,706.22,709.3,693.6,710.8,6.103,710.42
+victima_cpu_media_pct,CPU media de Lab-Victima durante la ejecución,%,20,0.623,0.585,0.36,0.9,0.153,0.853
+cliente_cpu_media_pct,CPU media de Lab-Cliente durante la ejecución,%,20,2.111,2.05,1.32,3.82,0.595,2.775
+navegacion_total_ms,Navegación ordinaria completa (8 peticiones),ms,20,82.615,81.05,76.4,99.8,6.072,94.48
+
+indicador,valor
+demostraciones_total,20
+demostraciones_exito,20
+porcentaje_exito_demostraciones,100.0
+porcentaje_admin_disponible,100.0
+porcentaje_victima_200_desde_centinela,100.0
+porcentaje_recuperacion_completa_verificada,100.0
+duracion_configurada_s,[15]
+ejecuciones_fallidas,[]
+navegaciones_total,20
+navegaciones_exito,20
+porcentaje_exito_navegacion,100.0
+aislamientos_incorrectos,0
+alertas_en_navegacion,0
+peticiones_navegacion,160
+peticiones_no_200,0
+exceso_duracion_ms_medio,620.5

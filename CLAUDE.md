@@ -1,7 +1,7 @@
 # CLAUDE.md — Contexto permanente del proyecto CENTINELA
 
 Responder siempre en español. Directorio del proyecto: `~/Escritorio/FINAL ADMIN`.
-Antes de trabajar, leer `ESTADO_ACTUAL.md` y `PROGRESO.md`. Fases 0-11 completadas (2026-12-16). Siguiente: fase 12 (pruebas de integración), solo con orden del usuario.
+Antes de trabajar, leer `ESTADO_ACTUAL.md` y `PROGRESO.md`. Fases 0-13 completadas (2026-12-16). Siguiente: fase 14 (documentación/informe), solo con orden del usuario.
 
 ## 1. Objetivo
 
@@ -173,6 +173,8 @@ imprescindible, informar nombre, motivo y tamaño antes de descargarlo.
 - FastAPI sin Swagger UI (CDN): OpenAPI en `/api/v1/openapi.json` con sesión.
 - `format.hora(n)` interpreta un número como segundos epoch: pasar `new Date(ms)` para relojes.
 - `.expo` (z-index 20) crea contexto de apilamiento: los avisos (z 60) quedan encima de sus modales.
+- Comprobaciones de estado previas a actuar (p. ej. «hay cuarentena activa») deben consultar el controlador
+  en ese momento, no la copia del bucle en vivo de la API (desfase ~1 s → 409 espurio entre demos seguidas).
 
 ## 11. Scripts clave
 
@@ -188,3 +190,5 @@ imprescindible, informar nombre, motivo y tamaño antes de descargarlo.
   `dashboard_capturas.py`, `dashboard_verificar.py`; pruebas `test_fase9.sh`, `test_fase10.sh`, `test_fase11.sh`.
 - Seguridad: `deploy_suricata.sh`, `deploy_alerts.sh`, `security_status.sh`, `alertas.sh`,
   `generar_evento.sh`, `cuarentena.sh estado|restaurar|duracion`, `sync_clocks.sh`, `demo_seguridad.sh`.
+- Fase 12-13: `experimento_fase12.py` (20 cuarentenas + navegación), `analisis_fase12.py` (estadística + gráficas
+  SVG/PNG offline), `validar_automatizacion.sh` (centinela.sh de extremo a extremo), `exposicion_capturas.py`.

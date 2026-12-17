@@ -14,8 +14,8 @@
 | 9 | API REST | FastAPI: topología, flujos, alertas, políticas, métricas | `scripts/test_fase9.sh` | ✅ completada (2026-12-16) |
 | 10 | Dashboard | React offline: topología cytoscape, gráficas, eventos en tiempo real (WebSocket) | `scripts/test_fase10.sh` + capturas | ✅ completada (2026-12-16) |
 | 11 | Métricas y registros | contadores OpenFlow, psutil, registro persistente | `scripts/test_fase11.sh` | ✅ completada (2026-12-16) |
-| 12 | Pruebas de integración | escenario completo automatizado | informe en `evidence/` | pendiente |
-| 13 | Automatización | `./centinela.sh iniciar/estado/abrir/demo/detener` | arranque en frío verificado (23 s) | 🟡 adelantada: `centinela.sh` hecho (2026-12-16) |
+| 12 | Pruebas de integración | 20 cuarentenas de 15 s + 20 navegaciones, estadística y gráficas | `scripts/experimento_fase12.py` (20/20, 0 falsos positivos) | ✅ completada (2026-12-16) |
+| 13 | Automatización | `./centinela.sh iniciar/estado/abrir/demo/detener` | `scripts/validar_automatizacion.sh` (10/10, arranque en frío 20,6 s) | ✅ completada (2026-12-16) |
 | 14 | Documentación | manual, arquitectura, evidencias | revisión final | pendiente |
 
 **Mejora visual (2026-12-16, rama `mejoras-visuales`):** topología isométrica 2.5D, modo exposición con

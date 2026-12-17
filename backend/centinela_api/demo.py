@@ -75,8 +75,14 @@ class DemoRunner:
             raise DemoError("Escenario no permitido")
         if self.lock.locked():
             raise DemoError("Ya hay una demostración en curso")
-        if escenario in ("cuarentena", "completa") and (self.core.quarantines or {}).get("active"):
-            raise DemoError("Hay una cuarentena activa: espere a que termine antes de iniciar otra demostración")
+        if escenario in ("cuarentena", "completa"):
+            # Estado REAL del controlador (no la copia del bucle en vivo, que puede tener ~1 s de retraso
+            # y rechazaba una demostración lanzada justo al terminar la anterior).
+            q = await self.core.ctl("/v1/quarantines")
+            if q is not None:
+                self.core.quarantines = q
+            if (q if q is not None else (self.core.quarantines or {})).get("active"):
+                raise DemoError("Hay una cuarentena activa: espere a que termine antes de iniciar otra demostración")
         self._cancel = False
         self._continue.clear()
         self.monitor = []
