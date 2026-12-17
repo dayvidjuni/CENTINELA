@@ -1,0 +1,57 @@
+[
+  {
+    "prueba": "1 Error de acceso comprensible",
+    "resultado": "PASA",
+    "detalle": "Usuario o contraseña incorrectos"
+  },
+  {
+    "prueba": "2 Acceso y resumen con datos reales",
+    "resultado": "PASA",
+    "detalle": "indicadores: ['3/ 3 equipos', '54alertas · última hora', '0activas · ahora', '133ms']; conexión «En vivo» por WebSocket"
+  },
+  {
+    "prueba": "3 Topología real (3 VMs, servicios agrupados)",
+    "resultado": "PASA",
+    "detalle": "3 VMs y 7 nodos de servicio/anfitrión: lab-centinela, ovs, osken, suricata, alertas, lab-victima, portal, mysql, lab-cliente, anfitrion"
+  },
+  {
+    "prueba": "4 Navegación con teclado y menú plegable",
+    "resultado": "PASA",
+    "detalle": "Alt+5 → #/cuarentenas; menú plegado=True"
+  },
+  {
+    "prueba": "5 Cuarentena visible y persistente al recargar",
+    "resultado": "PASA",
+    "detalle": "cuenta 30 s → 24 s tras recargar (no se reinicia ni se amplía); aviso en barra superior"
+  },
+  {
+    "prueba": "6 Topología refleja la cuarentena",
+    "resultado": "PASA",
+    "detalle": "Lab-Cliente · 10.10.0.20 · EN CUARENTENA · 24 s"
+  },
+  {
+    "prueba": "7 Dashboard disponible durante la cuarentena",
+    "resultado": "PASA",
+    "detalle": "acceso por la red de administración, independiente de Lab-Cliente"
+  },
+  {
+    "prueba": "8 Recuperación automática reflejada",
+    "resultado": "PASA",
+    "detalle": "Lab-Cliente · 10.10.0.20 · Disponible"
+  },
+  {
+    "prueba": "9 Reconexión automática del tiempo real",
+    "resultado": "PASA",
+    "detalle": "estados observados: ['En vivo', 'Sondeo HTTP'] · recuperado en 0.9 s sin volver a iniciar sesión"
+  },
+  {
+    "prueba": "10 Exportación e imprimible",
+    "resultado": "PASA",
+    "detalle": "descargas 200/200; vista imprimible con 50 filas"
+  },
+  {
+    "prueba": "11 Rol observador sin acciones administrativas",
+    "resultado": "PASA",
+    "detalle": "botones de escenarios deshabilitados; la API también lo rechaza (403)"
+  }
+]

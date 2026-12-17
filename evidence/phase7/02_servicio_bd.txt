@@ -1,0 +1,6 @@
+active
+enabled
+-rw-r----- 1 root centinela-api 147456 Dec 16 12:26 /var/lib/centinela/alerts/centinela-seguridad.db
+alertas       auditoria     errores       lector        sensor_stats
+## Lab-Victima (BD académica, MySQL) no contiene datos de seguridad:
+0

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" role="img" aria-label="Escudo de la Universidad de Pinoalto">
+  <path d="M32 2 L60 12 V36 C60 54 47 65 32 70 C17 65 4 54 4 36 V12 Z" fill="#1f4d3a"/>
+  <path d="M32 7 L55 15.5 V36 C55 51 44.5 60.5 32 64.8 C19.5 60.5 9 51 9 36 V15.5 Z" fill="none" stroke="#c9a24a" stroke-width="1.6"/>
+  <path d="M32 18 L42 34 H36.5 L44 45 H20 L27.5 34 H22 Z" fill="#c9a24a"/>
+  <rect x="30.5" y="45" width="3" height="6" fill="#c9a24a"/>
+  <path d="M18 55 C24 51 40 51 46 55" fill="none" stroke="#f6f1e4" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

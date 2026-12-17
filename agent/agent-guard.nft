@@ -1,0 +1,10 @@
+#!/usr/sbin/nft -f
+# El agente (9110) solo acepta conexiones de Lab-Centinela por la red de administración.
+table inet centinela_agent
+delete table inet centinela_agent
+table inet centinela_agent {
+  chain input {
+    type filter hook input priority -10; policy accept;
+    tcp dport 9110 ip saddr != 192.168.150.10 counter drop comment "agente solo desde Lab-Centinela"
+  }
+}

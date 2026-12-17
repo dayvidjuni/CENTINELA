@@ -1,0 +1,31 @@
+[Unit]
+Description=CENTINELA - sensor Suricata pasivo sobre mon0 (espejo de br-exp)
+After=centinela-ovs.service
+Requires=centinela-ovs.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+RuntimeDirectory=suricata-centinela
+# Validación de la configuración y de las reglas antes de arrancar
+ExecStartPre=/usr/bin/suricata -T -c /etc/suricata/centinela.yaml
+ExecStart=/usr/bin/suricata -c /etc/suricata/centinela.yaml --af-packet=mon0 \
+    --pidfile /run/suricata-centinela/suricata.pid
+ExecReload=/bin/kill -USR2 $MAINPID
+Restart=on-failure
+RestartSec=5
+# Control de recursos
+Nice=5
+CPUQuota=150%
+MemoryHigh=900M
+MemoryMax=1200M
+# Endurecimiento compatible con captura af-packet
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+ProtectSystem=full
+ReadWritePaths=/var/log/suricata/centinela /run/suricata-centinela
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+# 2026-12-16T12:32:12-05:00
+SSH disponible
+ 12:32:26 up 0 min,  1 user,  load average: 0.24, 0.05, 0.02
+mysql: active
+portal-academico: active
+nginx: active
+LISTEN 0      151         127.0.0.1:3306       0.0.0.0:*          
+LISTEN 0      511        10.10.0.10:80         0.0.0.0:*          
+LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*          
+## Health desde Lab-Cliente
+{"status":"ok","servicio":"Portal Académico","version":"1.0.0","base_datos":"ok","latencia_db_ms":0.7,"uptime_s":2,"hora_servidor":"2026-12-16T12:32:26"}
+## Login tras el reinicio
+HTTP 200

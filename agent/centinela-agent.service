@@ -1,0 +1,23 @@
+[Unit]
+Description=CENTINELA - agente ligero de metricas y demostracion (red de administracion)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=centinela-agent
+Group=centinela-agent
+ExecStartPre=+/usr/sbin/nft -f /etc/centinela/agent-guard.nft
+ExecStart=/usr/bin/python3 /opt/centinela/agent/centinela_agent.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

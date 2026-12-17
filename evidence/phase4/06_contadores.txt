@@ -1,0 +1,93 @@
+# 2026-12-16T12:31:17-05:00
+Flujo Cliente→Víctima n_packets: antes=35 después=59 (se enviaron 20 pings)
+Puerto 2 (expc0) rx_packets vía API: antes=5822 después=5856
+## API /v1/ports
+{
+  "ports": {
+    "0000000000000001": [
+      {
+        "port": 1,
+        "name": "expv0 (Víctima)",
+        "rx_packets": 3126,
+        "tx_packets": 4393,
+        "rx_bytes": 1096344,
+        "tx_bytes": 718810,
+        "rx_dropped": 0,
+        "tx_dropped": 0,
+        "rx_errors": 0,
+        "tx_errors": 0
+      },
+      {
+        "port": 2,
+        "name": "expc0 (Cliente)",
+        "rx_packets": 5856,
+        "tx_packets": 2736,
+        "rx_bytes": 1040888,
+        "tx_bytes": 1031820,
+        "rx_dropped": 0,
+        "tx_dropped": 0,
+        "rx_errors": 0,
+        "tx_errors": 0
+      },
+      {
+        "port": 10,
+        "name": "mon0 (monitor)",
+        "rx_packets": 9303,
+        "tx_packets": 0,
+        "rx_bytes": 2045682,
+        "tx_bytes": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0,
+        "rx_errors": 0,
+        "tx_errors": 0
+      },
+      {
+        "port": 4294967294,
+        "name": "LOCAL",
+        "rx_packets": 132,
+        "tx_packets": 120,
+        "rx_bytes": 16217,
+        "tx_bytes": 8717,
+        "rx_dropped": 0,
+        "tx_dropped": 0,
+        "rx_errors": 0,
+        "tx_errors": 0
+      }
+    ]
+  }
+}
+## API /v1/status
+{
+  "controller": {
+    "version": "0.4.0",
+    "started_at": "2026-12-16T12:30:55-05:00",
+    "uptime_s": 22,
+    "openflow": "1.3",
+    "counters": {
+      "packet_in": 10,
+      "flows_installed": 7,
+      "flows_removed": 0,
+      "floods": 3,
+      "drops_policy": 0
+    },
+    "policy": {
+      "name": "allow_all+cuarentena",
+      "base": {
+        "name": "allow_all"
+      },
+      "quarantined_macs": []
+    }
+  },
+  "switches": [
+    {
+      "dpid": "0000000000000001",
+      "address": "127.0.0.1:59026",
+      "connected": true,
+      "connected_at": "2026-12-16T12:30:56-05:00",
+      "n_tables": 254,
+      "ofp_version": 4
+    }
+  ],
+  "mac_count": 3,
+  "flow_count": 7
+}

@@ -1,0 +1,32 @@
+# 2026-12-16T12:31:58-05:00
+## GET /api/health → 200
+{
+  "status": "ok",
+  "servicio": "Portal Académico",
+  "version": "1.0.0",
+  "base_datos": "ok",
+  "latencia_db_ms": 0.6,
+  "uptime_s": 5088,
+  "hora_servidor": "2026-12-16T12:31:57"
+}
+## GET / → 200
+<title>Portal Académico · Universidad de Pinoalto</title>
+## Recursos estáticos: css 200, js 200
+## Cabeceras de seguridad
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 16 Dec 2026 17:31:58 GMT
+Content-Type: text/html
+Content-Length: 3369
+Last-Modified: Wed, 16 Dec 2026 15:44:24 GMT
+Connection: keep-alive
+ETag: "6b22b1d8-d29"
+Expires: Wed, 16 Dec 2026 17:31:57 GMT
+Cache-Control: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Accept-Ranges: bytes
+

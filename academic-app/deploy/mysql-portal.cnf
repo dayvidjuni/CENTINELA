@@ -1,0 +1,8 @@
+# /etc/mysql/mysql.conf.d/99-portal.cnf — MySQL restringido a la propia VM
+[mysqld]
+bind-address        = 127.0.0.1
+mysqlx-bind-address = 127.0.0.1
+skip-name-resolve
+local_infile        = 0
+character-set-server = utf8mb4
+collation-server     = utf8mb4_0900_ai_ci

@@ -1,0 +1,1057 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "CENTINELA — API REST",
+  "description": "Plataforma de seguridad y administración SDN del laboratorio CENTINELA. Todas las rutas requieren sesión; las operaciones que cambian estado requieren rol administrador y cabecera X-CSRF-Token.",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/api/v1/auth/login": {
+   "post": {
+    "tags": [
+     "Autenticación"
+    ],
+    "summary": "Iniciar sesión administrativa",
+    "operationId": "login_api_v1_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/sesion": {
+   "get": {
+    "tags": [
+     "Autenticación"
+    ],
+    "summary": "Sesión actual y token CSRF",
+    "operationId": "sesion_api_v1_auth_sesion_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/logout": {
+   "post": {
+    "tags": [
+     "Autenticación"
+    ],
+    "summary": "Cerrar sesión",
+    "operationId": "logout_api_v1_auth_logout_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/estado": {
+   "get": {
+    "tags": [
+     "Estado general"
+    ],
+    "summary": "Resumen del laboratorio e indicadores principales",
+    "operationId": "estado_api_v1_estado_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/topologia": {
+   "get": {
+    "tags": [
+     "Topología"
+    ],
+    "summary": "Topología real: 3 VMs, servicios agrupados y enlaces",
+    "operationId": "topologia_api_v1_topologia_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/dispositivos": {
+   "get": {
+    "tags": [
+     "Dispositivos"
+    ],
+    "summary": "Las tres VMs con métricas reales",
+    "operationId": "dispositivos_api_v1_dispositivos_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/controlador": {
+   "get": {
+    "tags": [
+     "Controlador"
+    ],
+    "summary": "Estado del controlador OS-Ken",
+    "operationId": "controlador_api_v1_controlador_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/flujos": {
+   "get": {
+    "tags": [
+     "Flujos OpenFlow"
+    ],
+    "summary": "Flujos instalados (última consulta de estadísticas)",
+    "operationId": "flujos_api_v1_flujos_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/puertos": {
+   "get": {
+    "tags": [
+     "Puertos"
+    ],
+    "summary": "Puertos del switch con contadores y tasas",
+    "operationId": "puertos_api_v1_puertos_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/trafico": {
+   "get": {
+    "tags": [
+     "Tráfico"
+    ],
+    "summary": "Paquetes y bytes por segundo por puerto (histórico)",
+    "operationId": "trafico_api_v1_trafico_get",
+    "parameters": [
+     {
+      "name": "rango",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "15m",
+       "title": "Rango"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/alertas": {
+   "get": {
+    "tags": [
+     "Alertas"
+    ],
+    "summary": "Alertas con búsqueda, filtros, orden y paginación",
+    "operationId": "alertas_api_v1_alertas_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "name": "severidad",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Severidad"
+      }
+     },
+     {
+      "name": "desde",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Desde"
+      }
+     },
+     {
+      "name": "hasta",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Hasta"
+      }
+     },
+     {
+      "name": "dispositivo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Dispositivo"
+      }
+     },
+     {
+      "name": "tipo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "todas",
+        "demostracion",
+        "otros"
+       ],
+       "type": "string",
+       "default": "todas",
+       "title": "Tipo"
+      }
+     },
+     {
+      "name": "estado",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 20
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Estado"
+      }
+     },
+     {
+      "name": "ordenar",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "fecha",
+        "severidad",
+        "sid",
+        "estado",
+        "origen"
+       ],
+       "type": "string",
+       "default": "fecha",
+       "title": "Ordenar"
+      }
+     },
+     {
+      "name": "dir",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "asc",
+        "desc"
+       ],
+       "type": "string",
+       "default": "desc",
+       "title": "Dir"
+      }
+     },
+     {
+      "name": "pagina",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100000,
+       "minimum": 1,
+       "default": 1,
+       "title": "Pagina"
+      }
+     },
+     {
+      "name": "por_pagina",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 25,
+       "title": "Por Pagina"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/alertas/{aid}": {
+   "get": {
+    "tags": [
+     "Alertas"
+    ],
+    "summary": "Detalle de una alerta con su línea temporal",
+    "operationId": "alerta_api_v1_alertas__aid__get",
+    "parameters": [
+     {
+      "name": "aid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Aid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cuarentenas": {
+   "get": {
+    "tags": [
+     "Cuarentenas"
+    ],
+    "summary": "Cuarentenas activas e historial (tiempo del servidor)",
+    "operationId": "cuarentenas_api_v1_cuarentenas_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cuarentenas/restaurar": {
+   "post": {
+    "tags": [
+     "Cuarentenas"
+    ],
+    "summary": "Restauración manual autorizada (rol admin)",
+    "operationId": "restaurar_api_v1_cuarentenas_restaurar_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RestoreIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/politicas": {
+   "get": {
+    "tags": [
+     "Políticas"
+    ],
+    "summary": "Políticas configuradas (procesador y controlador)",
+    "operationId": "politicas_api_v1_politicas_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/metricas": {
+   "get": {
+    "tags": [
+     "Métricas"
+    ],
+    "summary": "Series históricas reales y agregados del periodo",
+    "operationId": "metricas_api_v1_metricas_get",
+    "parameters": [
+     {
+      "name": "rango",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "15m",
+       "title": "Rango"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/historial": {
+   "get": {
+    "tags": [
+     "Historial"
+    ],
+    "summary": "Eventos del controlador, auditoría, cuarentenas y demostraciones",
+    "operationId": "historial_api_v1_historial_get",
+    "parameters": [
+     {
+      "name": "tipo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "eventos",
+        "auditoria",
+        "cuarentenas",
+        "demostraciones"
+       ],
+       "type": "string",
+       "default": "eventos",
+       "title": "Tipo"
+      }
+     },
+     {
+      "name": "pagina",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Pagina"
+      }
+     },
+     {
+      "name": "por_pagina",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Por Pagina"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/demostraciones/actual": {
+   "get": {
+    "tags": [
+     "Demostraciones"
+    ],
+    "summary": "Demostración en curso o última",
+    "operationId": "demo_actual_api_v1_demostraciones_actual_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/demostraciones": {
+   "post": {
+    "tags": [
+     "Demostraciones"
+    ],
+    "summary": "Iniciar un escenario PREDEFINIDO (rol admin)",
+    "operationId": "demo_iniciar_api_v1_demostraciones_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DemoIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/demostraciones/actual/continuar": {
+   "post": {
+    "tags": [
+     "Demostraciones"
+    ],
+    "summary": "Avanzar en modo paso a paso",
+    "operationId": "demo_continuar_api_v1_demostraciones_actual_continuar_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/demostraciones/actual/cancelar": {
+   "post": {
+    "tags": [
+     "Demostraciones"
+    ],
+    "summary": "Cancelar y restaurar al cliente",
+    "operationId": "demo_cancelar_api_v1_demostraciones_actual_cancelar_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reportes/{tipo}": {
+   "get": {
+    "tags": [
+     "Reportes"
+    ],
+    "summary": "Exportación CSV/JSON (sin datos sensibles)",
+    "operationId": "reporte_api_v1_reportes__tipo__get",
+    "parameters": [
+     {
+      "name": "tipo",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "enum": [
+        "alertas",
+        "cuarentenas",
+        "metricas",
+        "demostraciones",
+        "estado"
+       ],
+       "type": "string",
+       "title": "Tipo"
+      }
+     },
+     {
+      "name": "formato",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "csv",
+        "json"
+       ],
+       "type": "string",
+       "default": "json",
+       "title": "Formato"
+      }
+     },
+     {
+      "name": "rango",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "1h",
+       "title": "Rango"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "name": "severidad",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Severidad"
+      }
+     },
+     {
+      "name": "desde",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Desde"
+      }
+     },
+     {
+      "name": "hasta",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Hasta"
+      }
+     },
+     {
+      "name": "dispositivo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Dispositivo"
+      }
+     },
+     {
+      "name": "tipo_alerta",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "todas",
+        "demostracion",
+        "otros"
+       ],
+       "type": "string",
+       "default": "todas",
+       "title": "Tipo Alerta"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "DemoIn": {
+    "properties": {
+     "escenario": {
+      "type": "string",
+      "enum": [
+       "estado",
+       "info",
+       "advertencia",
+       "cuarentena",
+       "completa"
+      ],
+      "title": "Escenario"
+     },
+     "paso_a_paso": {
+      "type": "boolean",
+      "title": "Paso A Paso",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "escenario"
+    ],
+    "title": "DemoIn"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "LoginIn": {
+    "properties": {
+     "usuario": {
+      "type": "string",
+      "maxLength": 32,
+      "minLength": 3,
+      "pattern": "^[a-z0-9._-]+$",
+      "title": "Usuario"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "usuario",
+     "password"
+    ],
+    "title": "LoginIn"
+   },
+   "RestoreIn": {
+    "properties": {
+     "objetivo": {
+      "type": "string",
+      "const": "lab-cliente",
+      "title": "Objetivo"
+     },
+     "confirmacion": {
+      "type": "boolean",
+      "const": true,
+      "title": "Confirmacion"
+     }
+    },
+    "type": "object",
+    "required": [
+     "objetivo",
+     "confirmacion"
+    ],
+    "title": "RestoreIn"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

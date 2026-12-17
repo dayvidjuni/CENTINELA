@@ -1,0 +1,44 @@
+# 2026-12-16T12:31:01-05:00
+## Cliente → Víctima
+PING 10.10.0.10 (10.10.0.10) 56(84) bytes of data.
+64 bytes from 10.10.0.10: icmp_seq=1 ttl=64 time=4.20 ms
+64 bytes from 10.10.0.10: icmp_seq=2 ttl=64 time=1.49 ms
+64 bytes from 10.10.0.10: icmp_seq=3 ttl=64 time=1.22 ms
+64 bytes from 10.10.0.10: icmp_seq=4 ttl=64 time=1.14 ms
+64 bytes from 10.10.0.10: icmp_seq=5 ttl=64 time=1.01 ms
+64 bytes from 10.10.0.10: icmp_seq=6 ttl=64 time=0.592 ms
+64 bytes from 10.10.0.10: icmp_seq=7 ttl=64 time=0.631 ms
+64 bytes from 10.10.0.10: icmp_seq=8 ttl=64 time=1.45 ms
+64 bytes from 10.10.0.10: icmp_seq=9 ttl=64 time=0.687 ms
+64 bytes from 10.10.0.10: icmp_seq=10 ttl=64 time=0.477 ms
+
+--- 10.10.0.10 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 1820ms
+rtt min/avg/max/mdev = 0.477/1.289/4.197/1.028 ms
+## Víctima → Cliente
+PING 10.10.0.20 (10.10.0.20) 56(84) bytes of data.
+64 bytes from 10.10.0.20: icmp_seq=1 ttl=64 time=1.09 ms
+64 bytes from 10.10.0.20: icmp_seq=2 ttl=64 time=2.30 ms
+64 bytes from 10.10.0.20: icmp_seq=3 ttl=64 time=1.92 ms
+64 bytes from 10.10.0.20: icmp_seq=4 ttl=64 time=2.08 ms
+64 bytes from 10.10.0.20: icmp_seq=5 ttl=64 time=1.59 ms
+64 bytes from 10.10.0.20: icmp_seq=6 ttl=64 time=1.81 ms
+64 bytes from 10.10.0.20: icmp_seq=7 ttl=64 time=2.20 ms
+64 bytes from 10.10.0.20: icmp_seq=8 ttl=64 time=1.29 ms
+64 bytes from 10.10.0.20: icmp_seq=9 ttl=64 time=1.05 ms
+64 bytes from 10.10.0.20: icmp_seq=10 ttl=64 time=0.802 ms
+
+--- 10.10.0.20 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 1807ms
+rtt min/avg/max/mdev = 0.802/1.613/2.304/0.503 ms
+## Cliente → Centinela (10.10.0.1, puerto LOCAL de br-exp)
+PING 10.10.0.1 (10.10.0.1) 56(84) bytes of data.
+64 bytes from 10.10.0.1: icmp_seq=1 ttl=64 time=7.40 ms
+64 bytes from 10.10.0.1: icmp_seq=2 ttl=64 time=1.33 ms
+64 bytes from 10.10.0.1: icmp_seq=3 ttl=64 time=0.935 ms
+
+--- 10.10.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 402ms
+rtt min/avg/max/mdev = 0.935/3.222/7.398/2.957 ms
+## TCP: Cliente → Víctima:80 (Nginx)
+HTTP 200 en 0.001759s

@@ -1,0 +1,17 @@
+# /etc/logrotate.d/centinela-suricata — rotación del sensor CENTINELA
+# delaycompress: el fichero recién rotado (eve.json.1) queda sin comprimir un ciclo para que
+# el procesador de alertas termine de leerlo antes de pasar al nuevo eve.json.
+/var/log/suricata/centinela/*.json /var/log/suricata/centinela/*.log {
+    daily
+    maxsize 50M
+    rotate 7
+    missingok
+    notifempty
+    compress
+    delaycompress
+    create 0640 root root
+    sharedscripts
+    postrotate
+        systemctl kill -s HUP centinela-suricata.service >/dev/null 2>&1 || true
+    endscript
+}

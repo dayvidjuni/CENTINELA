@@ -1,0 +1,52 @@
+# 2026-12-16T12:32:06-05:00
++----------------+-------+
+| tabla          | filas |
++----------------+-------+
+| usuarios       |     5 |
+| estudiantes    |     4 |
+| cursos         |     8 |
+| matriculas     |    18 |
+| calificaciones |    90 |
+| horarios       |    16 |
+| sesiones       |     4 |
++----------------+-------+
+## Contraseñas almacenadas (solo prefijo del hash scrypt)
++--------------+----------------+--------------------------+----------+
+| usuario      | rol            | hash_prefijo             | longitud |
++--------------+----------------+--------------------------+----------+
+| ana.quispe   | estudiante     | scrypt$16384$8$1$UR5l/ec |      130 |
+| luis.mamani  | estudiante     | scrypt$16384$8$1$ZLcz3/K |      130 |
+| carla.rojas  | estudiante     | scrypt$16384$8$1$7WJuoEL |      130 |
+| diego.flores | estudiante     | scrypt$16384$8$1$5X4BFoJ |      130 |
+| admin.portal | administrativo | scrypt$16384$8$1$830goG2 |      130 |
++--------------+----------------+--------------------------+----------+
+## Sesiones: solo se guarda SHA-256 del token
++----+----------+---------------------+---------------------+
+| id | len_hash | creada_en           | expira_en           |
++----+----------+---------------------+---------------------+
+|  3 |       64 | 2026-12-16 10:06:30 | 2026-12-16 18:06:30 |
+|  9 |       64 | 2026-12-16 10:13:04 | 2026-12-16 18:13:04 |
+| 14 |       64 | 2026-12-16 11:07:10 | 2026-12-16 19:07:10 |
+| 15 |       64 | 2026-12-16 11:27:03 | 2026-12-16 19:27:03 |
++----+----------+---------------------+---------------------+
+## Privilegios del usuario de la aplicación
+GRANT USAGE ON *.* TO `portal_app`@`localhost`
+GRANT SELECT ON `portal_academico`.`calificaciones` TO `portal_app`@`localhost`
+GRANT SELECT ON `portal_academico`.`cursos` TO `portal_app`@`localhost`
+GRANT SELECT ON `portal_academico`.`estudiantes` TO `portal_app`@`localhost`
+GRANT SELECT ON `portal_academico`.`horarios` TO `portal_app`@`localhost`
+GRANT SELECT ON `portal_academico`.`matriculas` TO `portal_app`@`localhost`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `portal_academico`.`sesiones` TO `portal_app`@`localhost`
+GRANT SELECT, UPDATE (`ultimo_acceso`) ON `portal_academico`.`usuarios` TO `portal_app`@`localhost`
+## Intento de escritura no autorizada con el usuario de la aplicación
+ERROR 1142 (42000) at line 1: UPDATE command denied to user 'portal_app'@'localhost' for table 'calificaciones'
+rc=1
+ERROR 1142 (42000) at line 1: DROP command denied to user 'portal_app'@'localhost' for table 'horarios'
+rc=1
+## Usuarios MySQL y su origen permitido
++--------------+-----------+-----------------------+
+| user         | host      | plugin                |
++--------------+-----------+-----------------------+
+| portal_admin | localhost | caching_sha2_password |
+| portal_app   | localhost | caching_sha2_password |
++--------------+-----------+-----------------------+

@@ -1,0 +1,5 @@
+## tras reiniciar el controlador
+{"id":"640b92bc801c","target":"lab-cliente","remaining_s":56.1}
+flujos prioridad 200: 2
+portal desde Cliente: 000
+Cuarentena activa de lab-cliente recuperada tras reinicio (58s restantes)

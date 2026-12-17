@@ -1,0 +1,6 @@
+up 0 minutes
+active
+table inet centinela_agent
+lab-centinela: disponible cpu=0.8 uptime=75s
+lab-victima: disponible cpu=0.5 uptime=295s
+lab-cliente: disponible cpu=0.2 uptime=17s

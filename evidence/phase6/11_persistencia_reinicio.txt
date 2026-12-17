@@ -1,0 +1,9 @@
+# 2026-12-16T11:05:01-05:00
+SSH disponible
+ 11:05:17 up 0 min,  1 user,  load average: 0.31, 0.07, 0.02
+centinela-ovs: active
+centinela-controller: active
+centinela-suricata: active
+centinela-alerts: active
+marcador info → HTTP 200 (0.005724s)
+9100001

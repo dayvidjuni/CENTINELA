@@ -1,0 +1,9 @@
+# Subconjunto de ET Open 7.0.3 cargado en modo OBSERVACIÓN (solo registro, nunca cuarentena).
+# Elegido por relevancia para un servidor web académico y para limitar RAM y tiempo de carga.
+emerging-scan.rules
+emerging-web_server.rules
+emerging-attack_response.rules
+emerging-dos.rules
+emerging-exploit.rules
+emerging-sql.rules
+emerging-user_agents.rules

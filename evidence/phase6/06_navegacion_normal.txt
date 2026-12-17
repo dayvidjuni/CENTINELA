@@ -1,0 +1,16 @@
+# 2026-12-16T12:32:39-05:00
+navegación / → HTTP 200
+navegación /static/css/portal.css → HTTP 200
+navegación /static/js/app.js → HTTP 200
+navegación /api/health → HTTP 200
+navegación /api/courses → HTTP 401
+login → 200
+/api/me → 200
+/api/dashboard → 200
+/api/courses → 200
+/api/grades → 200
+/api/schedule → 200
+logout → 200
+## alertas locales desde 2026-12-16T12:32:39:
+0
+## cuarentenas activas: 0

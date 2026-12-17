@@ -1,0 +1,11 @@
+# 2026-12-16T12:32:07-05:00
+## Anfitrión → 192.168.150.20:80 (mgmt)
+000
+rc=7
+## Lab-Centinela → 192.168.150.20:80 (mgmt)
+rc=7
+## Lab-Centinela → 10.10.0.10:80 (experimental)
+HTTP 200
+## Lab-Cliente → 10.10.0.10:3306 y :8000 (MySQL y API interna)
+3306 rc=1
+8000 rc=1

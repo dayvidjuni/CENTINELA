@@ -1,0 +1,9 @@
+Hora (Perú)          SID Sev.   Política     Estado       Origen       Descripción / resultado
+16/12 12:33:11   9100001 baja   informativa  registrada   10.10.0.20   CENTINELA LAB INFO marcador informativo de demostracion
+                                                                        ↳ conectividad mantenida
+16/12 12:33:00   9100001 baja   informativa  registrada   10.10.0.20   CENTINELA LAB INFO marcador informativo de demostracion
+                                                                        ↳ conectividad mantenida
+16/12 12:32:55   9100002 media  advertencia  en_revision  10.10.0.20   CENTINELA LAB ADVERTENCIA marcador de advertencia de demostr
+                                                                        ↳ conectividad mantenida; pendiente de revisión
+## almacenado:
+[{"fecha_evento_utc":"2026-12-16T17:33:11.873+00:00"}]

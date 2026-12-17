@@ -1,0 +1,34 @@
+# /etc/centinela/controller.yaml — configuración del controlador SDN (sin secretos)
+flow_idle_timeout: 120       # s sin tráfico antes de que expire un flujo aprendido
+flow_hard_timeout: 0         # 0 = sin caducidad absoluta
+flow_priority: 10
+cookie: 0xCE4710             # marca de los flujos instalados por CENTINELA
+monitor_ports: [10]          # mon0: destino del espejo, nunca se reenvía su tráfico
+drop_src_macs:               # higiene L2: las taps libvirt del anfitrión (fe:54:00:*) emiten
+  - "fe:54:00:00:00:00/ff:ff:ff:00:00:00"   # tramas IPv6 al levantarse; no pertenecen al laboratorio
+port_names:
+  1: "expv0 (Víctima)"
+  2: "expc0 (Cliente)"
+  10: "mon0 (monitor)"
+stats_interval: 5
+state_file: /var/lib/centinela/controller/state.json
+event_log: /var/log/centinela/controller-events.jsonl
+max_events: 500
+rest_host: 127.0.0.1         # API de estado solo local
+rest_port: 8080
+policy: allow_all            # fases 7-8: aislamiento temporal
+denied_macs: []
+# ---------------------------------------------------------------- fase 8
+# Topología conocida: la identidad de un equipo se valida con su MAC aprendida en su puerto.
+inventory:
+  lab-victima:   {ip: 10.10.0.10, mac: "52:54:00:ce:01:14", port: 1, quarantinable: false}
+  lab-cliente:   {ip: 10.10.0.20, mac: "52:54:00:ce:02:1e", port: 2, quarantinable: true}
+  lab-centinela: {ip: 10.10.0.1,  mac: "52:54:00:ce:0a:01", port: LOCAL, quarantinable: false}
+quarantine:
+  allowed_durations: [15, 30, 60, 120]   # segundos seleccionables
+  default_duration: 30
+  max_duration: 120                      # nunca más de 2 minutos
+  priority: 200                          # por encima de los flujos aprendidos (10)
+  cookie: 0xCE4711                       # distinta de la de reenvío: sobrevive a reinicios del controlador
+  state_file: /var/lib/centinela/controller/quarantines.json
+api_token_file: /etc/centinela/controller-api.token

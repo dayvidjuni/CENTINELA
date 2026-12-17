@@ -1,0 +1,6 @@
+cuarentenas activas tras interrumpir: 0
+portal: 200
+{"end_reason":"manual","duration_s":120}
+
+⚠ Demostración interrumpida: restaurando Lab-Cliente manualmente…
+Restaurado manualmente: lab-cliente (cuarentena 58221ce23db7)

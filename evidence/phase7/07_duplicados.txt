@@ -1,0 +1,1 @@
+Se retrocedió el lector 4000 bytes (relectura forzada). Alertas: 113 → 113. Duplicadas detectadas tras reiniciar: 2

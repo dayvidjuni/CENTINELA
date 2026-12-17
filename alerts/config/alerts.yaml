@@ -1,0 +1,22 @@
+# /etc/centinela/alerts.yaml — procesador de alertas de CENTINELA (sin secretos)
+eve_file: /var/log/suricata/centinela/eve.json
+database: /var/lib/centinela/alerts/centinela-seguridad.db     # separada de la BD académica
+status_file: /var/lib/centinela/alerts/estado.json              # métricas para la futura API
+poll_interval_s: 0.25
+status_interval_s: 5
+max_event_age_s: 120          # un evento más antiguo nunca dispara cuarentena (relecturas tras caídas)
+controller_api: http://127.0.0.1:8080
+controller_token_file: /etc/centinela/controller-api.token
+controller_timeout_s: 3
+display_timezone: America/Lima
+quarantine_duration_s: 30     # 15 | 30 | 60 | 120 (scripts/cuarentena.sh duracion N)
+quarantine_authorized_sids: [9100003]   # ÚNICA regla que puede aislar
+default_policy: observacion   # reglas generales ET Open: solo registro
+rules:
+  9100001: {politica: informativa, severidad: baja,  categoria: "Evento informativo de laboratorio"}
+  9100002: {politica: advertencia, severidad: media, categoria: "Evento de advertencia de laboratorio"}
+  9100003: {politica: cuarentena,  severidad: alta,  categoria: "Demostración de cuarentena"}
+# Identidad esperada de los equipos aislables (el controlador la vuelve a verificar con la MAC
+# aprendida en su puerto experimental). Lab-Victima y Lab-Centinela no aparecen: nunca se aíslan.
+inventory:
+  lab-cliente: {ip: 10.10.0.20, mac: "52:54:00:ce:02:1e"}

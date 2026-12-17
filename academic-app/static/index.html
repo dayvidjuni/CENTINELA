@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Académico · Universidad de Pinoalto</title>
+  <link rel="icon" href="/static/img/escudo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/portal.css">
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <!-- ===================== Inicio de sesión ===================== -->
+  <section id="vista-login" class="login">
+    <div class="login-marca">
+      <img src="/static/img/escudo.svg" alt="" class="login-escudo">
+      <p class="sobretitulo">Universidad de Pinoalto</p>
+      <h1>Portal Académico</h1>
+      <p class="login-lema">Consulta tus cursos, calificaciones y horarios del periodo 2026-II.</p>
+      <p class="login-pie">Institución ficticia con fines de demostración · Proyecto CENTINELA</p>
+    </div>
+    <div class="login-panel">
+      <form id="form-login" class="login-form" novalidate>
+        <h2>Iniciar sesión</h2>
+        <p class="ayuda">Ingresa con tu usuario institucional.</p>
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" autocomplete="username" required maxlength="50"
+               pattern="[a-z0-9._\-]{3,50}" placeholder="nombre.apellido" autofocus>
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password"
+               required maxlength="128">
+        <p id="login-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="boton-primario" id="btn-login">Ingresar</button>
+        <div class="estado-servicio" data-estado-servicio>
+          <span class="punto"></span><span class="texto">Comprobando servicio…</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== Aplicación ===================== -->
+  <div id="vista-app" class="app" hidden>
+    <aside class="lateral" aria-label="Navegación principal">
+      <div class="lateral-marca">
+        <img src="/static/img/escudo.svg" alt="">
+        <div><strong>Pinoalto</strong><span>Portal Académico</span></div>
+      </div>
+      <nav>
+        <a href="#/inicio" data-ruta="inicio">Inicio</a>
+        <a href="#/cursos" data-ruta="cursos">Mis cursos</a>
+        <a href="#/calificaciones" data-ruta="calificaciones">Calificaciones</a>
+        <a href="#/horario" data-ruta="horario">Horario</a>
+        <a href="#/perfil" data-ruta="perfil">Mi perfil</a>
+      </nav>
+      <button id="btn-logout" class="boton-salir" type="button">Cerrar sesión</button>
+    </aside>
+    <div class="principal">
+      <header class="cabecera">
+        <div>
+          <p class="sobretitulo" id="cab-periodo">Periodo 2026-II</p>
+          <h1 id="cab-titulo">Inicio</h1>
+        </div>
+        <div class="cabecera-derecha">
+          <div class="estado-servicio" data-estado-servicio title="Estado del servicio">
+            <span class="punto"></span><span class="texto">Comprobando servicio…</span>
+          </div>
+          <div class="usuario-chip" id="usuario-chip"></div>
+        </div>
+      </header>
+      <main id="contenido" tabindex="-1"></main>
+      <footer class="pie">Universidad de Pinoalto — institución ficticia · Datos de demostración</footer>
+    </div>
+  </div>
+</body>
+</html>

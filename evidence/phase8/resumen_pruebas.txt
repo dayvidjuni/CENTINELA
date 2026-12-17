@@ -1,0 +1,18 @@
+# Resumen pruebas fase 8 (políticas y cuarentena) — 2026-12-16T12:36:15-05:00
+PASA  | 1 Pruebas unitarias del controlador | 26 passed in 0.07s
+PASA  | 2 Cuarentena aplicada por la alerta autorizada | alerta → mitigada; lab-cliente aislado 15s en 3.04 ms
+PASA  | 3 Precedencia sobre el reenvío ordinario | 2 flujos DROP prioridad 200; portal inaccesible desde Cliente
+PASA  | 4 Administración y servicios protegidos intactos | SSH/gestión operativos; Víctima sigue sirviendo
+PASA  | 5 Expiración y restauración automáticas | flujos retirados por el switch; portal accesible 1140 ms después del fin
+PASA  | 6 Evento repetido sin prolongar | 2 alertas → 1 cuarentena (mitigada + agrupada); vencimiento sin cambios
+PASA  | 7 Restauración manual autorizada y auditada | portal de nuevo accesible en 691 ms; queda registrada con el usuario
+PASA  | 8 Nunca se aíslan Víctima, Centinela, anfitrión ni la gestión | 8/8 objetivos protegidos rechazados con 403
+PASA  | 9 Token, duración máxima e identidad | token falso 401; 45/600/0 s → 400; MAC suplantada 422; marcador desde Víctima rechazado
+PASA  | 10 Cuarentena sobrevive al reinicio del controlador | estado recuperado de disco; flujos (cookie propia) intactos; cliente sigue aislado
+PASA  | 11 Reconciliación con el estado del switch | flujos ausentes reinstalados; flujo huérfano eliminado; conectividad restablecida
+PASA  | 12 Recuperación aunque falle el procesador | procesador detenido; la cuarentena expiró en el switch y el portal volvió
+PASA  | 13 Expiración con el controlador caído | el switch retiró la cuarentena solo; al volver, el controlador la registra como expirada
+PASA  | 14 Interrupción de la demo restaura al cliente | SIGTERM en plena cuarentena de 120 s → restauración manual inmediata
+PASA  | 15 Recuperación tras reiniciar Lab-Centinela | servicios activos, alertas persistentes, cuarentena reinstalada con su tiempo restante
+PASA  | 16 Funciona sin Internet | red de gestión aislada, sin NAT
+Total: 16 pasan, 0 fallan

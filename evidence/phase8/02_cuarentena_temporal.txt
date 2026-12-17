@@ -1,0 +1,39 @@
+# 2026-12-16T12:33:25-05:00
+## alerta
+{"id":"ce274c287a074f5ea1dd536b0255c079","sid":9100003,"ip_origen":"10.10.0.20","mac_origen":"52:54:00:ce:02:1e","estado":"mitigada","accion":"cuarentena","resultado":"aplicada: lab-cliente aislado 15s (cuarentena bb9a593dd7b8, OpenFlow en 3.04 ms)","latencia_politica_ms":116.304000000000002}
+## cuarentena
+{
+  "id": "bb9a593dd7b8",
+  "target": "lab-cliente",
+  "ip": "10.10.0.20",
+  "mac": "52:54:00:ce:02:1e",
+  "port": 2,
+  "duration_s": 15,
+  "started_utc": "2026-12-16T17:33:24.901+00:00",
+  "expires_utc": "2026-12-16T17:33:39.901+00:00",
+  "reason": "SID 9100003: CENTINELA LAB CUARENTENA marcador autorizado de demostracion",
+  "alert_id": "ce274c287a074f5ea1dd536b0255c079",
+  "requested_by": "procesador-alertas",
+  "ended_utc": null,
+  "end_reason": null,
+  "apply_ms": 3.04,
+  "extra": {
+    "barrier_confirmed": true,
+    "received_utc": "2026-12-16T17:33:24.901+00:00",
+    "applied_utc": "2026-12-16T17:33:24.904+00:00"
+  },
+  "remaining_s": 14.1
+}
+## flujos (prioridad 200 > 10 de reenvío)
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0xce4710, duration=94.032s, table=0, n_packets=0, n_bytes=0, priority=100,in_port=10 actions=drop
+ cookie=0xce4711, duration=1.105s, table=0, n_packets=10, n_bytes=2699, hard_timeout=15, send_flow_rem priority=200,in_port=2 actions=drop
+ cookie=0xce4711, duration=1.105s, table=0, n_packets=4, n_bytes=516, hard_timeout=15, send_flow_rem priority=200,dl_dst=52:54:00:ce:02:1e actions=drop
+ cookie=0xce4710, duration=94.032s, table=0, n_packets=12, n_bytes=1790, priority=90,dl_src=fe:54:00:00:00:00/ff:ff:ff:00:00:00 actions=drop
+ cookie=0xce4710, duration=91.940s, table=0, n_packets=10, n_bytes=823, idle_timeout=120, send_flow_rem priority=10,in_port=LOCAL,dl_src=52:54:00:ce:0a:01,dl_dst=52:54:00:ce:01:14 actions=output:1
+ cookie=0xce4710, duration=91.938s, table=0, n_packets=7, n_bytes=1145, idle_timeout=120, send_flow_rem priority=10,in_port=1,dl_src=52:54:00:ce:01:14,dl_dst=52:54:00:ce:0a:01 actions=LOCAL
+ cookie=0xce4710, duration=94.032s, table=0, n_packets=16, n_bytes=1104, priority=0 actions=CONTROLLER:65535
+## portal desde Lab-Cliente: 000
+## administración: ssh Lab-Cliente → lab-cliente ; ping gestión Cliente→Centinela: OK
+## anfitrión → Lab-Cliente (SSH gestión): OK
+## Centinela → Víctima (servicio protegido sigue disponible): HTTP 200

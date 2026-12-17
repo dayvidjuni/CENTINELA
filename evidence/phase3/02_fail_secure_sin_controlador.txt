@@ -1,0 +1,101 @@
+# Fase 3 — br-exp sin controlador (fail-mode secure) — 2026-12-16T12:30:42-05:00
+(se detiene centinela-controller durante la prueba)
+## Configuración OVS
+01068d4e-cc6b-4ec9-a5ee-c41d090ac4a7
+    Bridge br-exp
+        Controller "tcp:127.0.0.1:6653"
+        fail_mode: secure
+        Port expv0
+            Interface expv0
+        Port expc0
+            Interface expc0
+        Port br-exp
+            Interface br-exp
+                type: internal
+        Port mon0
+            Interface mon0
+                type: internal
+    ovs_version: "3.3.9"
+failmode=secure
+protocols=[OpenFlow13]
+inband="true"
+ofport_expv0=1
+ofport_expc0=2
+ofport_mon0=10
+mirror_out=mon0
+connected=false
+brip=10.10.0.1/24
+listen6653=0
+## ovs-ofctl -O OpenFlow13 show br-exp
+OFPT_FEATURES_REPLY (OF1.3) (xid=0x2): dpid:0000000000000001
+n_tables:254, n_buffers:0
+capabilities: FLOW_STATS TABLE_STATS PORT_STATS GROUP_STATS QUEUE_STATS
+OFPST_PORT_DESC reply (OF1.3) (xid=0x3):
+ 1(expv0): addr:52:54:00:ce:01:0a
+     config:     0
+     state:      LIVE
+     speed: 0 Mbps now, 0 Mbps max
+ 2(expc0): addr:52:54:00:ce:02:0a
+     config:     0
+     state:      LIVE
+     speed: 0 Mbps now, 0 Mbps max
+ 10(mon0): addr:da:2b:60:be:82:a6
+     config:     0
+     state:      LIVE
+     speed: 0 Mbps now, 0 Mbps max
+ LOCAL(br-exp): addr:52:54:00:ce:0a:01
+     config:     0
+     state:      LIVE
+     speed: 0 Mbps now, 0 Mbps max
+OFPT_GET_CONFIG_REPLY (OF1.3) (xid=0x5): frags=normal miss_send_len=0
+## Tabla de flujos (vacía)
+<sin flujos>
+## Ping Cliente 10.10.0.20 → Víctima 10.10.0.10
+PING 10.10.0.10 (10.10.0.10) 56(84) bytes of data.
+
+--- 10.10.0.10 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2074ms
+
+rc=1
+## Ping Víctima → Cliente
+PING 10.10.0.20 (10.10.0.20) 56(84) bytes of data.
+
+--- 10.10.0.20 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2027ms
+
+rc=1
+## Ping Cliente → Centinela 10.10.0.1
+PING 10.10.0.1 (10.10.0.1) 56(84) bytes of data.
+
+--- 10.10.0.1 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1060ms
+
+rc=1
+## Contadores de puertos (rx crece en expc0/expv0, nada se reenvía)
+OFPST_PORT reply (OF1.3) (xid=0x2): 4 ports
+  port LOCAL: rx pkts=125, bytes=15853, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=115, bytes=8339, drop=0, errs=0, coll=0
+           duration=5062.961s
+  port 10: rx pkts=9159, bytes=2021672, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=0, bytes=0, drop=0, errs=0, coll=0
+           duration=5062.965s
+  port  1: rx pkts=3071, bytes=1082997, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=4328, bytes=709495, drop=0, errs=0, coll=0
+           duration=5062.967s
+  port  2: rx pkts=5785, bytes=1031153, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=2676, bytes=1018095, drop=0, errs=0, coll=0
+           duration=5062.967s
+## Resultado
+  PASA  fail-mode secure
+  PASA  solo OpenFlow13
+  PASA  in-band deshabilitado
+  PASA  ofports fijos (expv0=1, expc0=2, mon0=10)
+  PASA  espejo mon-exp → mon0
+  PASA  br-exp con 10.10.0.1/24
+  PASA  controlador desconectado
+  PASA  tabla de flujos vacía
+  PASA  Cliente NO alcanza Víctima
+  PASA  Víctima NO alcanza Cliente
+  PASA  Cliente NO alcanza Centinela por br-exp
+Total: 11 pasan, 0 fallan
+(centinela-controller restaurado)

@@ -1,0 +1,5 @@
+alertas antes del reinicio=112, tras reiniciar=112, tras un evento nuevo=113
+desplazamiento guardado antes del reinicio: 7368
+Started centinela-alerts.service - CENTINELA - procesador de alertas de Suricata (normalizacion, politicas, cuarentena).
+INFO centinela.alerts: procesador 0.7.0 iniciado; eve=/var/log/suricata/centinela/eve.json; desplazamiento=7368
+INFO centinela.alerts: alerta f3feb45f SID 9100001 10.10.0.20→10.10.0.10 [baja/informativa] registrada: conectividad mantenida

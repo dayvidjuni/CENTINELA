@@ -1,0 +1,20 @@
+# Hallazgo: tramas de las tap libvirt del anfitrión en la red experimental — 2026-12-16T09:58:20-05:00
+## Antes de la mitigación (registro de eventos del controlador)
+2026-12-16T09:50:32-05:00 MAC fe:54:00:ce:01:0a aprendida en puerto expv0 (Víctima)
+2026-12-16T09:51:40-05:00 MAC fe:54:00:ce:02:0a aprendida en puerto expc0 (Cliente)
+2026-12-16T09:51:40-05:00 MAC fe:54:00:ce:01:0a aprendida en puerto expv0 (Víctima)
+2026-12-16T09:54:54-05:00 MAC fe:54:00:ce:02:0a aprendida en puerto expc0 (Cliente)
+2026-12-16T09:54:54-05:00 MAC fe:54:00:ce:01:0a aprendida en puerto expv0 (Víctima)
+## Estado IPv6 de las tap en el anfitrión (bridges sin IP, IPv6 desactivado en el bridge)
+vnet0 mac=fe:54:00:ce:00:0a master=virbr-cmgmt ipv6_disabled=0
+vnet1 mac=fe:54:00:ce:01:0a master=virbr-cexpv ipv6_disabled=0
+vnet2 mac=fe:54:00:ce:02:0a master=virbr-cexpc ipv6_disabled=0
+vnet3 mac=fe:54:00:ce:00:14 master=virbr-cmgmt ipv6_disabled=0
+vnet4 mac=fe:54:00:ce:01:14 master=virbr-cexpv ipv6_disabled=0
+vnet5 mac=fe:54:00:ce:00:1e master=virbr-cmgmt ipv6_disabled=0
+vnet6 mac=fe:54:00:ce:02:1e master=virbr-cexpc ipv6_disabled=0
+virbr-cexpv ipv4= ipv6_disabled=1
+virbr-cexpc ipv4= ipv6_disabled=1
+## Después: regla OpenFlow de descarte (prioridad 90) y tabla MAC limpia
+ cookie=0xce4710, duration=20.579s, table=0, n_packets=14, n_bytes=2754, priority=90,dl_src=fe:54:00:00:00:00/ff:ff:ff:00:00:00 actions=drop
+{"mac_table": {"0000000000000001": {"52:54:00:ce:02:1e": {"port": 2, "seen": "2026-12-16T09:58:08-05:00"}, "52:54:00:ce:01:14": {"port": 1, "seen": "2026-12-16T09:58:08-05:00"}}}}

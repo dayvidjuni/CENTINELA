@@ -1,0 +1,8 @@
+# 2026-12-16T12:32:38-05:00
+-rw-r----- 1 root root 1899578 Dec 16 12:32 /var/log/suricata/centinela/eve.json
+## últimas 50 líneas JSON válidas:
+SÍ
+## alertas locales generadas
+{"timestamp":"2026-12-16T12:32:34.961873-0500","sid":9100001,"msg":"CENTINELA LAB INFO marcador informativo de demostracion","src_ip":"10.10.0.20","src_mac":"52:54:00:ce:02:1e","dest_ip":"10.10.0.10","url":"/centinela-demo/info?n=$RANDOM"}
+{"timestamp":"2026-12-16T12:32:35.513917-0500","sid":9100002,"msg":"CENTINELA LAB ADVERTENCIA marcador de advertencia de demostracion","src_ip":"10.10.0.20","src_mac":"52:54:00:ce:02:1e","dest_ip":"10.10.0.10","url":"/centinela-demo/advertencia?n=$RANDOM"}
+{"timestamp":"2026-12-16T12:32:36.066807-0500","sid":9100003,"msg":"CENTINELA LAB CUARENTENA marcador autorizado de demostracion","src_ip":"10.10.0.20","src_mac":"52:54:00:ce:02:1e","dest_ip":"10.10.0.10","url":"/centinela-demo/cuarentena?n=$RANDOM"}

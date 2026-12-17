@@ -1,0 +1,60 @@
+# /etc/centinela/api.yaml — API y dashboard de CENTINELA (sin secretos)
+listen_host: 127.0.0.1
+listen_port: 8090
+allowed_origins: ["http://127.0.0.1:8090", "http://localhost:8090"]
+database: /var/lib/centinela/api/centinela-api.db
+alerts_db: /var/lib/centinela/alerts/centinela-seguridad.db      # solo lectura
+alerts_status: /var/lib/centinela/alerts/estado.json
+alerts_config: /etc/centinela/alerts.yaml
+controller_api: http://127.0.0.1:8080
+controller_token_file: /etc/centinela/controller-api.token
+agent_token_file: /etc/centinela/agent.token
+users_file: /etc/centinela/dashboard-users.json
+static_dir: /opt/centinela/dashboard
+collect_interval_s: 5
+live_interval_s: 1
+retention_hours: 48           # histórico de métricas (muestras cada 5 s)
+audit_retention_days: 90
+session_idle_minutes: 120
+session_absolute_hours: 12
+# Inventario REAL: 3 máquinas virtuales; los servicios se agrupan dentro de cada una.
+devices:
+  - nombre: lab-centinela
+    titulo: Lab-Centinela
+    funcion: Controlador SDN, sensor, procesador de alertas y plataforma
+    ip_mgmt: 192.168.150.10
+    ip_exp: 10.10.0.1
+    mac_exp: "52:54:00:ce:0a:01"
+    puerto_ovs: LOCAL
+    interfaz_exp: br-exp
+    local: true
+    servicios: [openvswitch-switch, centinela-ovs, centinela-controller, centinela-suricata, centinela-alerts, centinela-api]
+    servicios_topologia:
+      - {id: ovs, titulo: "Open vSwitch br-exp", rol: switch, unidad: openvswitch-switch}
+      - {id: osken, titulo: "Controlador OS-Ken", rol: controlador, unidad: centinela-controller}
+      - {id: suricata, titulo: "Suricata (mon0)", rol: sensor, unidad: centinela-suricata}
+      - {id: alertas, titulo: "Procesador de alertas", rol: procesador, unidad: centinela-alerts}
+  - nombre: lab-victima
+    titulo: Lab-Victima
+    funcion: Servidor del Portal Académico (Nginx, FastAPI, MySQL)
+    ip_mgmt: 192.168.150.20
+    ip_exp: 10.10.0.10
+    mac_exp: "52:54:00:ce:01:14"
+    puerto_ovs: 1
+    interfaz_exp: exp0
+    agente: http://192.168.150.20:9110
+    servicios: [nginx, mysql, portal-academico]
+    servicios_topologia:
+      - {id: portal, titulo: "Portal Académico", rol: aplicacion, unidad: portal-academico}
+      - {id: mysql, titulo: "MySQL", rol: base_datos, unidad: mysql}
+  - nombre: lab-cliente
+    titulo: Lab-Cliente
+    funcion: Cliente del portal y origen de las pruebas benignas
+    ip_mgmt: 192.168.150.30
+    ip_exp: 10.10.0.20
+    mac_exp: "52:54:00:ce:02:1e"
+    puerto_ovs: 2
+    interfaz_exp: exp0
+    agente: http://192.168.150.30:9110
+    servicios: [ssh, centinela-agent]
+    servicios_topologia: []

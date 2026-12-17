@@ -1,0 +1,60 @@
+== Máquinas virtuales
+ 1    Lab-Centinela   running
+ 2    Lab-Victima     running
+ 3    Lab-Cliente     running
+== Red de administración: Red centinela-mgmt: offline
+== Servicios en Lab-Centinela
+  openvswitch-switch     active
+  centinela-ovs          active
+  centinela-controller   active
+== Open vSwitch
+  01068d4e-cc6b-4ec9-a5ee-c41d090ac4a7
+      Bridge br-exp
+          Controller "tcp:127.0.0.1:6653"
+              is_connected: true
+          fail_mode: secure
+          Port expv0
+              Interface expv0
+          Port expc0
+              Interface expc0
+          Port br-exp
+              Interface br-exp
+                  type: internal
+          Port mon0
+              Interface mon0
+                  type: internal
+      ovs_version: "3.3.9"
+  fail_mode=secure  protocols=[OpenFlow13]
+== Controlador (API local 127.0.0.1:8080)
+{
+  "version": "0.4.0",
+  "uptime_s": 41,
+  "policy": "allow_all",
+  "counters": {
+    "packet_in": 5,
+    "flows_installed": 2,
+    "flows_removed": 0,
+    "floods": 3,
+    "drops_policy": 0
+  },
+  "switches": [
+    {
+      "dpid": "0000000000000001",
+      "connected": true,
+      "ofp_version": 4
+    }
+  ],
+  "mac_count": 4,
+  "flow_count": 4
+}
+== Tabla MAC
+  dpid 0000000000000001  fe:54:00:ce:02:0a  puerto 2
+  dpid 0000000000000001  fe:54:00:ce:01:0a  puerto 1
+  dpid 0000000000000001  52:54:00:ce:02:1e  puerto 2
+  dpid 0000000000000001  52:54:00:ce:01:14  puerto 1
+== Flujos OpenFlow 1.3
+  OFPST_FLOW reply (OF1.3) (xid=0x2):
+  cookie=0xce4710, duration=40.296s, table=0, n_packets=0, n_bytes=0, priority=100,in_port=10 actions=drop
+  cookie=0xce4710, duration=9.149s, table=0, n_packets=3, n_bytes=238, idle_timeout=120, send_flow_rem priority=10,in_port=1,dl_src=52:54:00:ce:01:14,dl_dst=52:54:00:ce:02:1e actions=output:2
+  cookie=0xce4710, duration=9.147s, table=0, n_packets=2, n_bytes=140, idle_timeout=120, send_flow_rem priority=10,in_port=2,dl_src=52:54:00:ce:02:1e,dl_dst=52:54:00:ce:01:14 actions=output:1
+  cookie=0xce4710, duration=40.296s, table=0, n_packets=5, n_bytes=880, priority=0 actions=CONTROLLER:65535

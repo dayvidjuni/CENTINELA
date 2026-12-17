@@ -1,0 +1,7 @@
+[10:42:55] Copiando procesador de alertas a lab-centinela
+centinela-alerts: active
+Started centinela-alerts.service - CENTINELA - procesador de alertas de Suricata (normalizacion, politicas, cuarentena).
+INFO centinela.alerts: procesador 0.7.0 iniciado; eve=/var/log/suricata/centinela/eve.json; desplazamiento=0
+INFO centinela.alerts: alerta d49c6835 SID 9100001 10.10.0.20→10.10.0.10 [baja/informativa] registrada: conectividad mantenida
+INFO centinela.alerts: alerta c5dc7fab SID 9100002 10.10.0.20→10.10.0.10 [media/advertencia] en_revision: conectividad mantenida; pendiente de revisión
+INFO centinela.alerts: alerta 8e236dfe SID 9100003 10.10.0.20→10.10.0.10 [alta/cuarentena] omitida: evento antiguo (473s): no se actúa sobre relecturas

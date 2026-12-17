@@ -1,0 +1,21 @@
+# 2026-12-16T12:32:29-05:00
+● centinela-suricata.service - CENTINELA - sensor Suricata pasivo sobre mon0 (espejo de br-exp)
+     Loaded: loaded (/etc/systemd/system/centinela-suricata.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-16 12:29:10 -05; 3min 19s ago
+    Process: 27798 ExecStartPre=/usr/bin/suricata -T -c /etc/suricata/centinela.yaml (code=exited, status=0/SUCCESS)
+   Main PID: 27804 (Suricata-Main)
+      Tasks: 7 (limit: 4652)
+     Memory: 113.8M (high: 900.0M max: 1.1G available: 786.1M peak: 114.1M)
+        CPU: 6.646s
+     CGroup: /system.slice/centinela-suricata.service
+validación -T: OK
+## interfaces capturadas (suricatasc iface-list)
+{"message": {"count": 1, "ifaces": ["mon0"]}, "return": "OK"}
+## línea de órdenes
+/usr/bin/suricata -c /etc/suricata/centinela.yaml --af-packet=mon0 --pidfile /run/suricata-centinela/suricata.pid
+## af-packet en la configuración
+af-packet:
+- interface: mon0
+  cluster-id: 99
+## HOME_NET
+    HOME_NET: '[10.10.0.0/24]'

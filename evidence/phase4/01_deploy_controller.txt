@@ -1,0 +1,7 @@
+[09:49:18] Copiando controlador a lab-centinela
+[09:49:23] Esperando conexión del switch
+active
+target              : "tcp:127.0.0.1:6653"
+is_connected        : true
+LISTEN 0      50         127.0.0.1:6653      0.0.0.0:*          
+LISTEN 0      50         127.0.0.1:8080      0.0.0.0:*          

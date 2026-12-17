@@ -1,0 +1,2 @@
+mysql-client
+apache2-utils

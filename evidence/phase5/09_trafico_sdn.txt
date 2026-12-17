@@ -1,0 +1,3 @@
+# 2026-12-16T12:32:11-05:00
+Flujo OpenFlow Cliente→Víctima n_packets: antes=191 después=211
+Paquetes TCP/80 copiados por el espejo a mon0: 20

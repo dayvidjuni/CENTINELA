@@ -1,0 +1,4 @@
+Flujos de cuarentena borrados a mano: 0 → reinstalados por el controlador: 2
+Flujo huérfano añadido a mano (sin cuarentena activa): 1 (portal 000) → tras reconciliar: 0 (portal 200)
+Flujos de cuarentena de lab-cliente ausentes en el switch: reinstalados
+1 flujos de cuarentena huérfanos eliminados

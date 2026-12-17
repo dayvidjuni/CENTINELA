@@ -1,0 +1,26 @@
+[Unit]
+Description=CENTINELA - procesador de alertas de Suricata (normalizacion, politicas, cuarentena)
+After=centinela-suricata.service centinela-controller.service
+Wants=centinela-suricata.service centinela-controller.service
+
+[Service]
+Type=simple
+Environment=PYTHONPATH=/opt/centinela/alerts PYTHONDONTWRITEBYTECODE=1 CENTINELA_ALERTS_CONFIG=/etc/centinela/alerts.yaml
+ExecStart=/opt/centinela/venv-alerts/bin/python -m centinela_alerts.processor
+Restart=always
+RestartSec=2
+# root SIN capacidades: puede leer eve.json y el token (propiedad de root) pero nada más
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/var/lib/centinela/alerts
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=256M
+# Ficheros 0640 con el grupo del directorio (setgid): la API los lee en modo solo lectura
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

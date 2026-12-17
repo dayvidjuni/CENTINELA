@@ -1,0 +1,11 @@
+# 2026-12-16T12:32:00-05:00
+## Contraseña incorrecta → 401
+{"error":"Usuario o contraseña incorrectos"}
+## Entrada maliciosa (intento de inyección SQL en el usuario) → 422
+{"error":"Datos no válidos","campos":["usuario"]}
+## Sin cabecera anti-CSRF → 403
+{"error":"Solicitud no permitida"}
+## Sin sesión GET /api/courses → 401
+{"error":"Sesión no iniciada"}
+## Credenciales de demostración correctas → 200
+set-cookie: portal_session=<token omitido>; HttpOnly; Max-Age=28800; Path=/; SameSite=strict

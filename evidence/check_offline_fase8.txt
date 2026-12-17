@@ -1,0 +1,47 @@
+
+== 1. Imagen Ubuntu
+  [OK]    SHA256 coincide (ubuntu-24.04-server-cloudimg-amd64.img)
+  [OK]    Firma GPG de SHA256SUMS válida (clave local)
+  [OK]    Imagen original en solo lectura
+  [OK]    Volumen base en pool libvirt 'centinela'
+
+== 2. Paquetes del anfitrión
+  [OK]    Todos los paquetes del anfitrión instalados
+
+== 3. Paquetes de las VMs (repositorio local)
+  [OK]    Repositorio APT local: 176 paquetes, 126M
+  [OK]    [centinela] todos los paquetes del rol instalados (149 .deb guardados)
+  [OK]    [victima] todos los paquetes del rol instalados (105 .deb guardados)
+  [OK]    [cliente] todos los paquetes del rol instalados (88 .deb guardados)
+
+== 4. Dependencias Python (wheelhouse, --no-index)
+  [OK]    wheels/controller resuelve 41 paquetes sin Internet
+  [OK]    wheels/api resuelve 37 paquetes sin Internet
+
+== 5. Dependencias frontend
+  [OK]    Node.js v26.15.0 verificado
+  [OK]    npm ci --offline funciona con la caché local
+  [OK]    Frontend sin CDN ni Google Fonts remotas
+
+== 6. Reglas Suricata
+  [OK]    ET Open 7.0.3: MD5 correcto, 54 ficheros de reglas
+  [OK]    Reglas locales del proyecto: 3
+
+== 7. Máquinas virtuales y redes
+  [OK]    Lab-Centinela: en ejecución, cloud-init terminado
+  [OK]    Lab-Victima: en ejecución, cloud-init terminado
+  [OK]    Lab-Cliente: en ejecución, cloud-init terminado
+  [OK]    centinela-mgmt aislada (sin NAT)
+  [OK]    centinela-exp-v aislada (L2, sin IP en anfitrión)
+  [OK]    centinela-exp-c aislada (L2, sin IP en anfitrión)
+
+== 8. Recursos locales
+  [OK]    Disco libre: 396 GiB
+  [OK]    RAM disponible: 15 GiB
+  Tamaño offline/: 1,1G
+
+== 9. Dependencias pendientes de Internet
+  Ninguna detectada.
+
+Resumen: 24 OK, 0 avisos, 0 fallos
+RESULTADO: preparado para continuar offline

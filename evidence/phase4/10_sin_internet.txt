@@ -1,0 +1,22 @@
+# 2026-12-16T12:31:55-05:00
+## Modo de la red de administración
+Red centinela-mgmt: offline
+## lab-centinela
+acceso a Internet rc=6
+ping 1.1.1.1 rc=1
+## lab-victima
+acceso a Internet rc=6
+ping 1.1.1.1 rc=1
+## lab-cliente
+acceso a Internet rc=6
+ping 1.1.1.1 rc=1
+## Conectividad experimental en esas condiciones
+PING 10.10.0.10 (10.10.0.10) 56(84) bytes of data.
+64 bytes from 10.10.0.10: icmp_seq=1 ttl=64 time=0.912 ms
+64 bytes from 10.10.0.10: icmp_seq=2 ttl=64 time=0.918 ms
+64 bytes from 10.10.0.10: icmp_seq=3 ttl=64 time=1.37 ms
+
+--- 10.10.0.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 405ms
+rtt min/avg/max/mdev = 0.912/1.067/1.372/0.215 ms
+rc=0

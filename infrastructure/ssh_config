@@ -1,0 +1,15 @@
+# Uso: ssh -F infrastructure/ssh_config lab-centinela
+Host lab-centinela
+  HostName 192.168.150.10
+Host lab-victima
+  HostName 192.168.150.20
+Host lab-cliente
+  HostName 192.168.150.30
+Host lab-*
+  User centinela
+  IdentityFile "~/Escritorio/FINAL ADMIN/infrastructure/secrets/id_ed25519"
+  IdentitiesOnly yes
+  StrictHostKeyChecking accept-new
+  UserKnownHostsFile "~/Escritorio/FINAL ADMIN/infrastructure/secrets/known_hosts"
+  ConnectTimeout 5
+  LogLevel ERROR

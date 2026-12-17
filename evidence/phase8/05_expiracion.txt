@@ -1,0 +1,3 @@
+fin={"end_reason":"expirada","ended_utc":"2026-12-16T17:33:40.857+00:00"}
+flujos prioridad 200 restantes: 0
+recuperación efectiva: 1140 ms

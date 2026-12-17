@@ -1,0 +1,11 @@
+# 2026-12-16T12:32:48-05:00
+uptime: 217s
+{"pkts":1125,"invalid-checksums":0,"drop":0,"bypassed":0}
+## último evento de estadísticas
+{"timestamp":"2026-12-16T12:32:42.702638-0500","uptime":212,"kernel_packets":962,"kernel_drops":0,"decoder_pkts":977,"alerts":3}
+## recursos (systemd)
+MemoryCurrent=119582720
+CPUQuotaPerSecUSec=1.500000s
+MemoryMax=1258291200
+Nice=5
+RSS 133 MB, CPU 2.0%, tiempo 03:38

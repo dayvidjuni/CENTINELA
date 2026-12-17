@@ -1,0 +1,13 @@
+[Unit]
+Description=CENTINELA - configuracion de Open vSwitch br-exp (OpenFlow 1.3, fail-mode secure)
+Requires=openvswitch-switch.service
+After=openvswitch-switch.service systemd-networkd.service
+Before=centinela-controller.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/centinela/bin/ovs-setup.sh
+
+[Install]
+WantedBy=multi-user.target

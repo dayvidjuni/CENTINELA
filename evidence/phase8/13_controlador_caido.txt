@@ -1,0 +1,4 @@
+flujos prioridad 200 con el controlador detenido tras el vencimiento: 0 (los retiró el switch por hard_timeout)
+portal tras volver el controlador: 200
+Cuarentena 17af1a799d54 de lab-cliente expiró mientras el controlador estaba detenido (el switch ya la había retirado por hard_timeout)
+{"id":"17af1a799d54","end_reason":"expirada_durante_reinicio"}

@@ -1,0 +1,72 @@
+# 2026-12-16T12:31:38-05:00
+## Se detiene el controlador
+is_connected        : false
+## Flujos tras la desconexión (fail-mode secure los conserva)
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0xce4710, duration=49.209s, table=0, n_packets=0, n_bytes=0, priority=100,in_port=10 actions=drop
+ cookie=0xce4710, duration=49.209s, table=0, n_packets=0, n_bytes=0, priority=90,dl_src=fe:54:00:00:00:00/ff:ff:ff:00:00:00 actions=drop
+ cookie=0xce4710, duration=48.987s, table=0, n_packets=63, n_bytes=17823, idle_timeout=120, send_flow_rem priority=10,in_port=1,dl_src=52:54:00:ce:01:14,dl_dst=52:54:00:ce:02:1e actions=output:2
+ cookie=0xce4710, duration=48.983s, table=0, n_packets=74, n_bytes=11478, idle_timeout=120, send_flow_rem priority=10,in_port=2,dl_src=52:54:00:ce:02:1e,dl_dst=52:54:00:ce:01:14 actions=output:1
+ cookie=0xce4710, duration=40.488s, table=0, n_packets=4, n_bytes=336, idle_timeout=120, send_flow_rem priority=10,in_port=LOCAL,dl_src=52:54:00:ce:0a:01,dl_dst=52:54:00:ce:02:1e actions=output:2
+ cookie=0xce4710, duration=40.486s, table=0, n_packets=7, n_bytes=534, idle_timeout=120, send_flow_rem priority=10,in_port=2,dl_src=52:54:00:ce:02:1e,dl_dst=52:54:00:ce:0a:01 actions=LOCAL
+ cookie=0xce4710, duration=49.209s, table=0, n_packets=9, n_bytes=1907, priority=0 actions=CONTROLLER:65535
+## Tráfico de un par YA instalado (Cliente→Víctima, ARP en caché)
+PING 10.10.0.10 (10.10.0.10) 56(84) bytes of data.
+64 bytes from 10.10.0.10: icmp_seq=1 ttl=64 time=1.01 ms
+64 bytes from 10.10.0.10: icmp_seq=2 ttl=64 time=1.45 ms
+64 bytes from 10.10.0.10: icmp_seq=3 ttl=64 time=1.71 ms
+
+--- 10.10.0.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 402ms
+rtt min/avg/max/mdev = 1.006/1.385/1.705/0.288 ms
+rc=0
+## Tráfico NUEVO sin flujo (Víctima→Centinela 10.10.0.1 con ARP vaciado)
+PING 10.10.0.1 (10.10.0.1) 56(84) bytes of data.
+
+--- 10.10.0.1 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2040ms
+
+rc=1
+## Se arranca de nuevo el controlador
+is_connected        : true
+## Flujos tras reconectar (el controlador limpia y vuelve a aprender)
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0xce4710, duration=1.669s, table=0, n_packets=0, n_bytes=0, priority=100,in_port=10 actions=drop
+ cookie=0xce4710, duration=1.669s, table=0, n_packets=0, n_bytes=0, priority=90,dl_src=fe:54:00:00:00:00/ff:ff:ff:00:00:00 actions=drop
+ cookie=0xce4710, duration=1.656s, table=0, n_packets=2, n_bytes=144, idle_timeout=120, send_flow_rem priority=10,in_port=2,dl_src=52:54:00:ce:02:1e,dl_dst=52:54:00:ce:01:14 actions=output:1
+ cookie=0xce4710, duration=1.652s, table=0, n_packets=6, n_bytes=1720, idle_timeout=120, send_flow_rem priority=10,in_port=1,dl_src=52:54:00:ce:01:14,dl_dst=52:54:00:ce:02:1e actions=output:2
+ cookie=0xce4710, duration=1.669s, table=0, n_packets=2, n_bytes=84, priority=0 actions=CONTROLLER:65535
+## Conectividad tras la recuperación
+PING 10.10.0.1 (10.10.0.1) 56(84) bytes of data.
+64 bytes from 10.10.0.1: icmp_seq=1 ttl=64 time=6.88 ms
+64 bytes from 10.10.0.1: icmp_seq=2 ttl=64 time=1.03 ms
+64 bytes from 10.10.0.1: icmp_seq=3 ttl=64 time=1.12 ms
+
+--- 10.10.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 402ms
+rtt min/avg/max/mdev = 1.032/3.008/6.878/2.736 ms
+rc=0
+PING 10.10.0.10 (10.10.0.10) 56(84) bytes of data.
+64 bytes from 10.10.0.10: icmp_seq=1 ttl=64 time=0.353 ms
+64 bytes from 10.10.0.10: icmp_seq=2 ttl=64 time=0.684 ms
+64 bytes from 10.10.0.10: icmp_seq=3 ttl=64 time=0.446 ms
+64 bytes from 10.10.0.10: icmp_seq=4 ttl=64 time=0.851 ms
+64 bytes from 10.10.0.10: icmp_seq=5 ttl=64 time=0.713 ms
+
+--- 10.10.0.10 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 828ms
+rtt min/avg/max/mdev = 0.353/0.609/0.851/0.182 ms
+rc=0
+## Eventos del controlador
+{"ts":"2026-12-16T12:31:51-05:00","type":"switch_connected","message":"Switch 0000000000000001 conectado"}
+{"ts":"2026-12-16T12:31:51-05:00","type":"flow_removed","message":"Flujo 52:54:00:ce:02:1e→52:54:00:ce:0a:01 eliminado (delete): 7 paquetes, 534 bytes"}
+{"ts":"2026-12-16T12:31:51-05:00","type":"flow_removed","message":"Flujo 52:54:00:ce:0a:01→52:54:00:ce:02:1e eliminado (delete): 4 paquetes, 336 bytes"}
+{"ts":"2026-12-16T12:31:51-05:00","type":"flow_removed","message":"Flujo 52:54:00:ce:01:14→52:54:00:ce:02:1e eliminado (delete): 66 paquetes, 18117 bytes"}
+{"ts":"2026-12-16T12:31:51-05:00","type":"flow_removed","message":"Flujo 52:54:00:ce:02:1e→52:54:00:ce:01:14 eliminado (delete): 82 paquetes, 14437 bytes"}
+{"ts":"2026-12-16T12:31:51-05:00","type":"mac_learned","message":"MAC 52:54:00:ce:01:14 aprendida en puerto expv0 (Víctima)"}
+{"ts":"2026-12-16T12:31:51-05:00","type":"mac_learned","message":"MAC 52:54:00:ce:02:1e aprendida en puerto expc0 (Cliente)"}
+{"ts":"2026-12-16T12:31:51-05:00","type":"flow_installed","message":"Flujo 52:54:00:ce:02:1e→52:54:00:ce:01:14: puerto expc0 (Cliente) → expv0 (Víctima)"}
+{"ts":"2026-12-16T12:31:51-05:00","type":"flow_installed","message":"Flujo 52:54:00:ce:01:14→52:54:00:ce:02:1e: puerto expv0 (Víctima) → expc0 (Cliente)"}
+{"ts":"2026-12-16T12:31:54-05:00","type":"mac_learned","message":"MAC 52:54:00:ce:0a:01 aprendida en puerto LOCAL (Centinela)"}
+{"ts":"2026-12-16T12:31:54-05:00","type":"flow_installed","message":"Flujo 52:54:00:ce:0a:01→52:54:00:ce:01:14: puerto LOCAL (Centinela) → expv0 (Víctima)"}
+{"ts":"2026-12-16T12:31:54-05:00","type":"flow_installed","message":"Flujo 52:54:00:ce:01:14→52:54:00:ce:0a:01: puerto expv0 (Víctima) → LOCAL (Centinela)"}

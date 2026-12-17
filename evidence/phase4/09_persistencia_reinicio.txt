@@ -1,0 +1,48 @@
+# 2026-12-16T11:06:23-05:00
+## Reinicio de Lab-Centinela
+SSH disponible tras el reinicio
+ 11:06:36 up 0 min,  1 user,  load average: 0.00, 0.00, 0.00
+Startup finished in 2.534s (kernel) + 6.704s (userspace) = 9.238s 
+enabled
+enabled
+active
+active
+active
+01068d4e-cc6b-4ec9-a5ee-c41d090ac4a7
+    Bridge br-exp
+        Controller "tcp:127.0.0.1:6653"
+            is_connected: true
+        fail_mode: secure
+        Port expv0
+            Interface expv0
+        Port expc0
+            Interface expc0
+        Port br-exp
+            Interface br-exp
+                type: internal
+        Port mon0
+            Interface mon0
+                type: internal
+    ovs_version: "3.3.9"
+br-exp           UNKNOWN        10.10.0.1/24 
+name                : mon-exp
+select_all          : true
+## Conectividad tras el reinicio
+PING 10.10.0.10 (10.10.0.10) 56(84) bytes of data.
+64 bytes from 10.10.0.10: icmp_seq=1 ttl=64 time=5.08 ms
+64 bytes from 10.10.0.10: icmp_seq=2 ttl=64 time=0.561 ms
+64 bytes from 10.10.0.10: icmp_seq=3 ttl=64 time=0.610 ms
+64 bytes from 10.10.0.10: icmp_seq=4 ttl=64 time=0.550 ms
+64 bytes from 10.10.0.10: icmp_seq=5 ttl=64 time=0.781 ms
+
+--- 10.10.0.10 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 819ms
+rtt min/avg/max/mdev = 0.550/1.516/5.080/1.783 ms
+rc=0
+## Flujos
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0xce4710, duration=3.352s, table=0, n_packets=0, n_bytes=0, priority=100,in_port=10 actions=drop
+ cookie=0xce4710, duration=3.352s, table=0, n_packets=0, n_bytes=0, priority=90,dl_src=fe:54:00:00:00:00/ff:ff:ff:00:00:00 actions=drop
+ cookie=0xce4710, duration=1.042s, table=0, n_packets=5, n_bytes=490, idle_timeout=120, send_flow_rem priority=10,in_port=1,dl_src=52:54:00:ce:01:14,dl_dst=52:54:00:ce:02:1e actions=output:2
+ cookie=0xce4710, duration=1.041s, table=0, n_packets=4, n_bytes=392, idle_timeout=120, send_flow_rem priority=10,in_port=2,dl_src=52:54:00:ce:02:1e,dl_dst=52:54:00:ce:01:14 actions=output:1
+ cookie=0xce4710, duration=3.352s, table=0, n_packets=3, n_bytes=182, priority=0 actions=CONTROLLER:65535

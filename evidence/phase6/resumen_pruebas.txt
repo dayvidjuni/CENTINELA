@@ -1,0 +1,14 @@
+# Resumen pruebas fase 6 (Suricata) — 2026-12-16T12:32:49-05:00
+PASA  | 1 Servicio activo y configuración válida | centinela-suricata activo; suricata -T OK
+PASA  | 2 Solo se monitoriza mon0 | interfaces=["mon0"] (ni mgmt0 ni interfaces físicas)
+PASA  | 3 Recepción de tráfico en mon0 | +63 paquetes tras navegación de Cliente, 0 descartados
+PASA  | 4 eve.json generado y válido | registro EVE JSON presente; últimas 50 líneas parsean
+PASA  | 5 Detección de los tres marcadores | SIDs detectados: "sid":9100001 "sid":9100002 "sid":9100003 
+PASA  | 6 Navegación cotidiana sin cuarentenas | 12 peticiones ordinarias (estáticos, login, 5 vistas, logout; 401 esperado sin sesión) → 0 alertas locales, 0 cuarentenas
+PASA  | 7 Sin contraseñas, cookies ni cuerpos en EVE | 0 apariciones tras un login real
+PASA  | 8 Rotación con logrotate | eve.json.1 creado, Suricata reabre eve.json y sigue escribiendo
+PASA  | 9 Salud y estadísticas del sensor | socket de control responde; estadísticas cada 30 s en EVE
+PASA  | 10 Control de recursos | memoria 114 MB (límite 1200 MB, CPUQuota 150 %, Nice 5)
+OMITIDA | 11 Persistencia tras reinicio | ejecutar con --reboot
+PASA  | 12 Funciona sin Internet | sin salida a Internet; reglas desde copia local
+Total: 11 pasan, 0 fallan

@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pydantic
+SQLAlchemy
+PyMySQL[rsa]
+requests
+httpx
+websockets
+psutil
+PyYAML
+python-dotenv
+pytest

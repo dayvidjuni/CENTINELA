@@ -1,0 +1,31 @@
+# Recursos pesados y descargas offline (se regeneran con scripts/download_assets.sh)
+offline/images/
+offline/deb/
+offline/wheels/
+offline/npm/
+offline/node/
+offline/rules/*.tar.gz
+*.img
+*.qcow2
+*.iso
+*.tar.xz
+
+# Credenciales y artefactos generados
+infrastructure/secrets/
+infrastructure/build/
+.env
+*.pem
+*.key
+
+# Entornos y herramientas locales
+.venv*/
+.tools/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+
+# Ejecución
+*.log
+evidence/raw/

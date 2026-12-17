@@ -1,0 +1,6 @@
+## alertas del marcador repetido
+{"estado":"mitigada","resultado":"aplicada: lab-cliente aislado 60s (cuarentena b6799707535d, OpenFlow en 1.65 ms)","cuarentena_id":"b6799707535d"}
+{"estado":"agrupada","resultado":"cuarentena ya activa: no se prolonga (evento repetido)","cuarentena_id":null}
+cuarentenas activas: 1
+vencimiento: 2026-12-16T17:34:46.152+00:00 → 2026-12-16T17:34:46.152+00:00
+{"aplicadas":44,"restauradas_auto":30,"restauradas_manual":13,"rechazadas":25,"duplicadas":3,"reconciliaciones":4}

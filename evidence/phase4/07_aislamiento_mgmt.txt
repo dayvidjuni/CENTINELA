@@ -1,0 +1,39 @@
+# 2026-12-16T12:31:17-05:00
+## Víctima → Cliente por mgmt (192.168.150.30)
+PING 192.168.150.30 (192.168.150.30) 56(84) bytes of data.
+
+--- 192.168.150.30 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1028ms
+
+rc=1
+## Cliente → Víctima por mgmt (192.168.150.20)
+PING 192.168.150.20 (192.168.150.20) 56(84) bytes of data.
+
+--- 192.168.150.20 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1054ms
+
+rc=1
+## Cliente → OpenFlow de Centinela (mgmt y experimental)
+192.168.150.10:6653 rc=1
+192.168.150.10:8080 rc=1
+10.10.0.1:6653 rc=1
+10.10.0.1:8080 rc=1
+## Anfitrión → OpenFlow/API de Centinela
+192.168.150.10:6653 rc=124
+192.168.150.10:8080 rc=124
+## Puertos en escucha en Centinela
+LISTEN 0      50         127.0.0.1:8080      0.0.0.0:*          
+LISTEN 0      50         127.0.0.1:6653      0.0.0.0:*          
+## Contadores de la tabla nftables centinela_ctl
+table inet centinela_ctl {
+	chain input {
+		type filter hook input priority filter - 10; policy accept;
+		iif "lo" accept
+		tcp dport { 6653, 8080 } counter packets 14 bytes 840 drop comment "controlador solo local"
+	}
+}
+## Rutas experimental ↔ administración: Cliente no tiene ruta a mgmt por exp0
+10.10.0.10 dev exp0 src 10.10.0.20 uid 1000 
+    cache 
+192.168.150.20 dev mgmt0 src 192.168.150.30 uid 1000 
+    cache 

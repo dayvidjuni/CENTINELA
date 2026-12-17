@@ -1,0 +1,30 @@
+# 2026-12-16T12:30:57-05:00
+● centinela-controller.service - CENTINELA - controlador SDN OS-Ken (OpenFlow 1.3)
+     Loaded: loaded (/etc/systemd/system/centinela-controller.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-16 12:30:55 -05; 3s ago
+       Docs: file:///opt/centinela/controller/README
+    Process: 28715 ExecStartPre=/usr/sbin/nft -f /etc/centinela/controller-guard.nft (code=exited, status=0/SUCCESS)
+   Main PID: 28716 (osken-manager)
+      Tasks: 1 (limit: 4652)
+     Memory: 50.1M (peak: 52.0M)
+        CPU: 405ms
+     CGroup: /system.slice/centinela-controller.service
+             └─28716 /opt/centinela/venv-controller/bin/python3 /opt/centinela/venv-controller/bin/osken-manager --ofp-listen-host 127.0.0.1 --ofp-tcp-listen-port 6653 --default-log-level 20 os_ken.controller.ofp_handler centinela_controller.app
+
+target              : "tcp:127.0.0.1:6653"
+is_connected        : true
+role                : other
+status              : {last_error="Connection refused", sec_since_connect="1", sec_since_disconnect="15", state=ACTIVE}
+## API /v1/switches
+{
+  "switches": [
+    {
+      "dpid": "0000000000000001",
+      "address": "127.0.0.1:59026",
+      "connected": true,
+      "connected_at": "2026-12-16T12:30:56-05:00",
+      "n_tables": 254,
+      "ofp_version": 4
+    }
+  ]
+}

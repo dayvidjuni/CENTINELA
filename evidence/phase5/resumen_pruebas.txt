@@ -1,0 +1,25 @@
+# Resumen pruebas fase 5 — 2026-12-16T12:32:27-05:00
+PASA  | 1 Servicios y puertos | 3 servicios activos y habilitados; Nginx solo en 10.10.0.10:80; API y MySQL solo en 127.0.0.1
+PASA  | 2 Portal accesible desde Lab-Cliente | health 200 (BD ok), index/css/js 200
+PASA  | 3 Cabeceras de seguridad | CSP, X-Frame-Options, nosniff, Referrer-Policy (4/4)
+PASA  | 4 Contraseña incorrecta rechazada | HTTP 401, mensaje genérico
+PASA  | 5 Validación de entradas | inyección rechazada con 422 sin reflejar la entrada
+PASA  | 6 Protección CSRF | POST sin X-Requested-With → HTTP 403
+PASA  | 7 Rutas protegidas sin sesión | HTTP 401
+PASA  | 8 Inicio de sesión y cookie segura | HTTP 200, cookie HttpOnly + SameSite=Strict
+PASA  | 9 Perfil | código 2023100142, Ingeniería de Sistemas
+PASA  | 10 Cursos | 5 cursos en 2026-II
+PASA  | 11 Calificaciones | 25 evaluaciones, promedios calculados
+PASA  | 12 Horarios | 10 sesiones semanales
+PASA  | 13 Panel de estudiante | 5/5 endpoints 200; 18 créditos, promedio 13.7
+PASA  | 14 Cierre de sesión | logout 200, sesión invalidada (401)
+PASA  | 15 Limitación de intentos | códigos: 401 401 401 401 401 429 
+PASA  | 16 MySQL con datos reales | 90 calificaciones, 18 matrículas, 16 horarios, 4 estudiantes
+PASA  | 17 Contraseñas con scrypt | 5/5 usuarios con hash scrypt (sin texto plano)
+PASA  | 18 Privilegios mínimos (portal_app) | UPDATE de notas y DROP TABLE denegados
+PASA  | 19 Portal solo por red experimental | mgmt :80 cerrado (anfitrión y Centinela); MySQL/API interna inaccesibles; acceso por 10.10.0.10 OK
+PASA  | 20 Tráfico HTTP por OpenFlow y espejo | flujo +20 paquetes; 20 paquetes HTTP vistos en mon0
+PASA  | 21 Registros sin secretos | 0 apariciones de contraseñas en logs
+PASA  | 22 Persistencia tras reinicio de Lab-Victima | 3 servicios activos, health ok y login correcto tras reinicio
+PASA  | 23 Funciona sin Internet | Lab-Victima sin salida a Internet; red mgmt aislada
+Total: 23 pasan, 0 fallan

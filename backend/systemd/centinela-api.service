@@ -1,0 +1,26 @@
+[Unit]
+Description=CENTINELA - API REST y dashboard (127.0.0.1:8090)
+After=network-online.target centinela-controller.service centinela-alerts.service
+Wants=centinela-controller.service
+
+[Service]
+Type=simple
+User=centinela-api
+Group=centinela-api
+Environment=PYTHONPATH=/opt/centinela/api PYTHONDONTWRITEBYTECODE=1 CENTINELA_API_CONFIG=/etc/centinela/api.yaml CENTINELA_DASHBOARD_DIR=/opt/centinela/dashboard
+ExecStart=/opt/centinela/venv-api/bin/uvicorn centinela_api.main:app --host 127.0.0.1 --port 8090 \
+    --workers 1 --no-server-header --log-level warning
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/var/lib/centinela/api
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=384M
+
+[Install]
+WantedBy=multi-user.target

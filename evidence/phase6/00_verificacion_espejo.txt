@@ -1,0 +1,26 @@
+# Verificación del espejo previa a Suricata — 2026-12-16T10:33:20-05:00
+## Espejo en OVS
+name                : mon-exp
+output_port         : b70e4b49-129a-409f-a518-f917fa741d6e
+select_all          : true
+statistics          : {tx_bytes=153309, tx_packets=670}
+HTTP 200
+HTTP 200
+HTTP 200
+## Paquetes TCP/80 capturados en mon0 (3 peticiones HTTP de Cliente):
+10:33:22.581295 IP 10.10.0.20.53418 > 10.10.0.10.80: Flags [S], seq 2979926110, win 64240, options [mss 1460,sackOK,TS val 2537118310 ecr 0,nop,wscale 7], length 0
+10:33:22.582772 IP 10.10.0.20.53418 > 10.10.0.10.80: Flags [S], seq 2979926110, win 64240, options [mss 1460,sackOK,TS val 2537118310 ecr 0,nop,wscale 7], length 0
+10:33:22.583093 IP 10.10.0.10.80 > 10.10.0.20.53418: Flags [S.], seq 2951919353, ack 2979926111, win 65160, options [mss 1460,sackOK,TS val 531196216 ecr 2537118310,nop,wscale 7], length 0
+10:33:22.583802 IP 10.10.0.10.80 > 10.10.0.20.53418: Flags [S.], seq 2951919353, ack 2979926111, win 65160, options [mss 1460,sackOK,TS val 531196216 ecr 2537118310,nop,wscale 7], length 0
+10:33:22.584139 IP 10.10.0.20.53418 > 10.10.0.10.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 2537118313 ecr 531196216], length 0
+10:33:22.584150 IP 10.10.0.20.53418 > 10.10.0.10.80: Flags [P.], seq 1:84, ack 1, win 502, options [nop,nop,TS val 2537118313 ecr 531196216], length 83: HTTP: GET /api/health HTTP/1.1
+10:33:22.584222 IP 10.10.0.10.80 > 10.10.0.20.53418: Flags [.], ack 84, win 509, options [nop,nop,TS val 531196217 ecr 2537118313], length 0
+10:33:22.584852 IP 10.10.0.10.80 > 10.10.0.20.53418: Flags [.], ack 84, win 509, options [nop,nop,TS val 531196217 ecr 2537118313], length 0
+10:33:22.586927 IP 10.10.0.10.80 > 10.10.0.20.53418: Flags [P.], seq 1:639, ack 84, win 509, options [nop,nop,TS val 531196220 ecr 2537118313], length 638: HTTP: HTTP/1.1 200 OK
+10:33:22.587643 IP 10.10.0.10.80 > 10.10.0.20.53418: Flags [P.], seq 1:639, ack 84, win 509, options [nop,nop,TS val 531196220 ecr 2537118313], length 638: HTTP: HTTP/1.1 200 OK
+10:33:22.587781 IP 10.10.0.20.53418 > 10.10.0.10.80: Flags [.], ack 639, win 498, options [nop,nop,TS val 2537118317 ecr 531196220], length 0
+10:33:22.588028 IP 10.10.0.20.53418 > 10.10.0.10.80: Flags [F.], seq 84, ack 639, win 498, options [nop,nop,TS val 2537118317 ecr 531196220], length 0
+...
+total capturados: 35
+## Contador del espejo: antes=670 después=708 (+38)
+## Ambos sentidos presentes: peticiones 19, respuestas 15

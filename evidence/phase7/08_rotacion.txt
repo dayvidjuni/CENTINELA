@@ -1,0 +1,1 @@
+Alerta tras rotar: {"id":"eb0446c7ee1c4e85af65cf17cd162a04","estado":"registrada","fecha_evento_utc":"2026-12-16T17:33:11.873+00:00"} · rotaciones detectadas: 1

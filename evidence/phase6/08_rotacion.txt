@@ -1,0 +1,20 @@
+# 2026-12-16T12:32:43-05:00
+total 1976
+-rw-r----- 1 root root     552 Dec 16 12:32 eve.json
+-rw-r----- 1 root root 1914180 Dec 16 12:32 eve.json.1
+-rw-r----- 1 root root    4503 Dec 16 11:04 eve.json.2.gz
+-rw-r----- 1 root root   11451 Dec 16 11:03 eve.json.3.gz
+-rw-r----- 1 root root    3218 Dec 16 10:55 eve.json.4.gz
+-rw-r----- 1 root root    3561 Dec 16 10:54 eve.json.5.gz
+-rw-r----- 1 root root    4403 Dec 16 10:54 eve.json.6.gz
+-rw-r--r-- 1 root root   16011 Dec 16 10:53 eve.json.7.gz
+-rw-r----- 1 root root       0 Dec 16 12:32 suricata.log
+-rw-r----- 1 root root   24190 Dec 16 12:32 suricata.log.1
+-rw-r----- 1 root root     804 Dec 16 11:04 suricata.log.2.gz
+-rw-r----- 1 root root    1162 Dec 16 11:03 suricata.log.3.gz
+-rw-r----- 1 root root     807 Dec 16 10:53 suricata.log.4.gz
+-rw-r--r-- 1 root root    1401 Dec 16 10:53 suricata.log.5.gz
+marcador info → HTTP 200 (0.001546s)
+## servicio tras rotar: active
+## alerta escrita en el NUEVO eve.json:
+1

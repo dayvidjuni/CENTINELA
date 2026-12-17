@@ -1,0 +1,6 @@
+## anfitrión
+.......................                                                  [100%]
+23 passed in 0.34s
+## dentro de Lab-Centinela (mismo Python 3.12 de producción)
+.......................                                                  [100%]
+23 passed in 0.64s

@@ -1,0 +1,13 @@
+# Resumen pruebas fase 11 (métricas) — 2026-12-16T12:42:20-05:00
+PASA  | 1 Intervalos 5 min, 15 min, 1 h y 24 h | respuestas en 20.6 / 63.3 / 58.8 / 57.5 ms
+PASA  | 2 Series reales registradas | 22 series con datos (puertos, CPU/RAM/tráfico de 3 VMs, Suricata, packet-in)
+PASA  | 3 Sin tasas negativas (también tras reiniciar contadores) | 10966 tasas en 24 h, 0 negativas; la serie de Suricata continúa tras su reinicio
+PASA  | 4 CPU y RAM de las tres VMs | {"h.lab-centinela.cpu":0.7,"h.lab-centinela.mem":18.9,"h.lab-victima.cpu":0.5,"h.lab-victima.mem":36.8,"h.lab-cliente.cpu":0.0,"h.lab-cliente.mem":14.4}
+PASA  | 5 Disponibilidad de servicios | 16 servicios/equipos con % de disponibilidad medido
+PASA  | 6 Alertas por severidad coherentes | {"alta":24,"baja":17,"media":11} = 52 alertas en /alertas
+PASA  | 7 Tiempos de respuesta y recuperación medidos | respuesta n=22, recuperación n=11 ([441,291,785,530,611,560,546,776,765,436,558] ms)
+PASA  | 8 Medido vs. no disponible diferenciados | 11 cuarentenas con recuperación medida; 39 anteriores al monitor se muestran «no medida» (sin inventar)
+PASA  | 9 Retención (48 h) aplicada | 23709 muestras; la más antigua dentro de 48 h; tamaño 2.1M
+PASA  | 10 Rendimiento de la API | p95 máximo 53.0 ms (vía túnel SSH); API 118 MB de RAM; {"/estado":47.1,"/topologia":1.9,"/dispositivos":1.4,"/alertas?por_pagina=25":3.8,"/cuarentenas":49.7}
+PASA  | 11 Sin Internet | métricas calculadas en el laboratorio
+Total: 11 pasan, 0 fallan

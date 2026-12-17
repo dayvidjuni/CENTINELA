@@ -1,0 +1,103 @@
+╔══════════════════════════════════════════════════════════════════╗
+║   CENTINELA · Demostración de detección y respuesta automática    ║
+╚══════════════════════════════════════════════════════════════════╝
+   Laboratorio aislado, sin Internet. Solo tráfico HTTP inocuo con marcadores de laboratorio.
+   Sincronizando relojes de las VMs con el anfitrión (agente QEMU, sin red):
+   lab-centinela  desfase   -0.005 s →  -0.007 s tras sincronizar (RTT 6.624 ms)
+   lab-victima    desfase   -0.003 s →  -0.006 s tras sincronizar (RTT 6.768 ms)
+   lab-cliente    desfase   -0.004 s →  -0.005 s tras sincronizar (RTT 7.251 ms)
+   Duración de la cuarentena: 30s
+
+━━ Paso 1. Estado inicial de los servicios
+   ✔ OVS, controlador, Suricata y procesador activos
+   ✔ sin cuarentenas activas
+
+━━ Paso 2. El portal académico responde desde Lab-Cliente (red experimental)
+   ✔ portal disponible (HTTP 200)
+
+━━ Paso 3. Evento INFORMATIVO benigno
+   ✔ alerta SID 9100001 · severidad baja · estado registrada · conectividad mantenida
+
+━━ Paso 4. El portal sigue disponible
+   ✔ portal disponible (HTTP 200): un evento informativo no aísla
+
+━━ Paso 5. Evento de ADVERTENCIA benigno
+   ✔ alerta SID 9100002 · severidad media · estado en_revision · revisión=1
+
+━━ Paso 6. El portal sigue disponible
+   ✔ portal disponible (HTTP 200): una advertencia solo se marca para revisión
+
+━━ Paso 7. Marcador AUTORIZADO de cuarentena desde Lab-Cliente
+   monitor independiente de conectividad iniciado en Lab-Cliente (sondeo cada 0,1 s)
+   marcador enviado (reloj de Lab-Cliente: 11:51:29)
+   (los pasos 8-12 se verifican ahora mismo y se presentan a continuación)
+
+━━ Paso 8. Alerta real de Suricata
+   ✔ Suricata detectó SID 9100003 «CENTINELA LAB CUARENTENA marcador autorizado de demostracion»
+   origen 10.10.0.20 (52:54:00:ce:02:1e) → 10.10.0.10:80  ruta /centinela-demo/cuarentena
+
+━━ Paso 9. Procesamiento de la alerta
+   ✔ estado «mitigada» · acción cuarentena 30s · procesada en 3.686 ms
+   aplicada: lab-cliente aislado 30s (cuarentena 893868e7af36, OpenFlow en 1.5 ms)
+
+━━ Paso 10. Política OpenFlow aplicada en br-exp
+   ✔ 2 flujos DROP de prioridad 200 (por encima del reenvío normal, prioridad 10):
+      cookie=0xce4711 hard_timeout=30 priority=200,in_port=2 → drop
+      cookie=0xce4711 hard_timeout=30 priority=200,dl_dst=52:54:00:ce:02:1e → drop
+
+━━ Paso 11. El portal deja de responder desde Lab-Cliente
+   ✔ portal inaccesible desde Lab-Cliente (código 000, tiempo agotado)
+
+━━ Paso 12. La administración sigue disponible
+   ✔ SSH de administración a Lab-Cliente operativo (red 192.168.150.0/24, fuera de la SDN)
+   ✔ Lab-Cliente alcanza a Lab-Centinela por la red de gestión
+   ✔ el portal sigue sirviendo al resto de la red (Centinela → Víctima: HTTP 200)
+
+━━ Paso 13. Cuenta regresiva de la cuarentena
+
+   ⏳ cuarentena vencida en el controlador (16:51:59.986 UTC)              
+   (venció mientras la presentación estaba en pausa; las métricas no se ven afectadas)
+
+━━ Paso 14. Recuperación automática
+   ✔ monitor independiente: conectividad recuperada a las 11:52:00 (100 sondeos)
+   ✔ conectividad restaurada automáticamente sin intervención
+   fin de la cuarentena: expirada · flujos de prioridad 200 restantes: 0
+
+━━ Paso 15. Nuevo acceso al portal desde Lab-Cliente
+   ✔ portal disponible otra vez (HTTP 200)
+
+━━ Paso 16. Resumen de tiempos y resultados
+   Detección y respuesta
+   Detección (paquete → alerta ingerida por el procesador): 68.065 ms
+   Procesamiento de la alerta:                             3.686 ms
+   Aplicación OpenFlow en el controlador (con barrera):   1.5 ms
+   Detección → política aplicada:                      69.827 ms
+   Envío del marcador → política aplicada (relojes VM): 73 ms
+   Duración y recuperación (independientes de las pausas)
+   Duración configurada:                                  30 s
+   Duración efectiva de la política (aplicada → finalizada): 30480 ms
+   Interrupción efectiva de conectividad (monitor en Cliente): 30657 ms
+   Recuperación efectiva (fin de la política → portal OK): 203 ms
+   Interacción del expositor (informativo, no es una métrica)
+   Comprobación manual del portal (paso 14):              11:52:56, 55904 ms después del fin
+   Duración total de la presentación desde el marcador:  86455 ms
+
+   ✔ OVS, controlador, Suricata y procesador activos
+   ✔ sin cuarentenas activas
+   ✔ portal disponible (HTTP 200)
+   ✔ alerta SID 9100001 · severidad baja · estado registrada · conectividad mantenida
+   ✔ portal disponible (HTTP 200): un evento informativo no aísla
+   ✔ alerta SID 9100002 · severidad media · estado en_revision · revisión=1
+   ✔ portal disponible (HTTP 200): una advertencia solo se marca para revisión
+   ✔ Suricata detectó SID 9100003 «CENTINELA LAB CUARENTENA marcador autorizado de demostracion»
+   ✔ estado «mitigada» · acción cuarentena 30s · procesada en 3.686 ms
+   ✔ 2 flujos DROP de prioridad 200 (por encima del reenvío normal, prioridad 10):
+   ✔ portal inaccesible desde Lab-Cliente (código 000, tiempo agotado)
+   ✔ SSH de administración a Lab-Cliente operativo (red 192.168.150.0/24, fuera de la SDN)
+   ✔ Lab-Cliente alcanza a Lab-Centinela por la red de gestión
+   ✔ el portal sigue sirviendo al resto de la red (Centinela → Víctima: HTTP 200)
+   ✔ monitor independiente: conectividad recuperada a las 11:52:00 (100 sondeos)
+   ✔ conectividad restaurada automáticamente sin intervención
+   ✔ portal disponible otra vez (HTTP 200)
+
+   RESULTADO: demostración completada con éxito (17 comprobaciones).

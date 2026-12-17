@@ -1,0 +1,16 @@
+lab-victima      → {"error": "lab-victima está protegido: nunca se aísla", "code": "protegido"} 403
+lab-centinela    → {"error": "lab-centinela está protegido: nunca se aísla", "code": "protegido"} 403
+10.10.0.10       → {"error": "lab-victima está protegido: nunca se aísla", "code": "protegido"} 403
+10.10.0.1        → {"error": "lab-centinela está protegido: nunca se aísla", "code": "protegido"} 403
+192.168.150.30   → {"error": "'192.168.150.30' no pertenece al inventario del laboratorio", "code": "desconocido"} 403
+192.168.150.1    → {"error": "'192.168.150.1' no pertenece al inventario del laboratorio", "code": "desconocido"} 403
+192.168.150.10   → {"error": "'192.168.150.10' no pertenece al inventario del laboratorio", "code": "desconocido"} 403
+anfitrion        → {"error": "'anfitrion' no pertenece al inventario del laboratorio", "code": "desconocido"} 403
+token falso      → {"error": "token inválido"} 401
+duración 45     → {"error": "Duración 45s no permitida; use [15, 30, 60, 120]", "code": "duracion"} 400
+duración 600    → {"error": "Duración 600s no permitida; use [15, 30, 60, 120]", "code": "duracion"} 400
+duración 0      → {"error": "Duración 0s no permitida; use [15, 30, 60, 120]", "code": "duracion"} 400
+MAC suplantada   → {"error": "MAC observada 52:54:00:aa:bb:cc ≠ inventario 52:54:00:ce:02:1e", "code": "identidad"} 422
+## marcador de cuarentena enviado DESDE Lab-Victima (no aislable)
+{"ip_origen":"10.10.0.10","estado":"rechazada","resultado":"origen 10.10.0.10 fuera del inventario aislable"}
+## cuarentenas activas: 0

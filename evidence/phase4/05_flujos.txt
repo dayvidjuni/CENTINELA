@@ -1,0 +1,130 @@
+# 2026-12-16T12:31:06-05:00
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0xce4710, duration=10.375s, table=0, n_packets=0, n_bytes=0, priority=100,in_port=10 actions=drop
+ cookie=0xce4710, duration=10.375s, table=0, n_packets=0, n_bytes=0, priority=90,dl_src=fe:54:00:00:00:00/ff:ff:ff:00:00:00 actions=drop
+ cookie=0xce4710, duration=10.153s, table=0, n_packets=32, n_bytes=9937, idle_timeout=120, send_flow_rem priority=10,in_port=1,dl_src=52:54:00:ce:01:14,dl_dst=52:54:00:ce:02:1e actions=output:2
+ cookie=0xce4710, duration=10.149s, table=0, n_packets=35, n_bytes=4432, idle_timeout=120, send_flow_rem priority=10,in_port=2,dl_src=52:54:00:ce:02:1e,dl_dst=52:54:00:ce:01:14 actions=output:1
+ cookie=0xce4710, duration=1.654s, table=0, n_packets=3, n_bytes=294, idle_timeout=120, send_flow_rem priority=10,in_port=LOCAL,dl_src=52:54:00:ce:0a:01,dl_dst=52:54:00:ce:02:1e actions=output:2
+ cookie=0xce4710, duration=1.652s, table=0, n_packets=2, n_bytes=196, idle_timeout=120, send_flow_rem priority=10,in_port=2,dl_src=52:54:00:ce:02:1e,dl_dst=52:54:00:ce:0a:01 actions=LOCAL
+ cookie=0xce4710, duration=10.375s, table=0, n_packets=9, n_bytes=1907, priority=0 actions=CONTROLLER:65535
+## API /v1/flows
+{
+  "flows": {
+    "0000000000000001": [
+      {
+        "table_id": 0,
+        "priority": 100,
+        "cookie": "0xce4710",
+        "match": {
+          "in_port": 10
+        },
+        "actions": [
+          "drop"
+        ],
+        "packets": 0,
+        "bytes": 0,
+        "duration_s": 8,
+        "idle_timeout": 0
+      },
+      {
+        "table_id": 0,
+        "priority": 90,
+        "cookie": "0xce4710",
+        "match": {
+          "eth_src": [
+            "fe:54:00:00:00:00",
+            "ff:ff:ff:00:00:00"
+          ]
+        },
+        "actions": [
+          "drop"
+        ],
+        "packets": 0,
+        "bytes": 0,
+        "duration_s": 8,
+        "idle_timeout": 0
+      },
+      {
+        "table_id": 0,
+        "priority": 10,
+        "cookie": "0xce4710",
+        "match": {
+          "in_port": 1,
+          "eth_src": "52:54:00:ce:01:14",
+          "eth_dst": "52:54:00:ce:02:1e"
+        },
+        "actions": [
+          "output:2"
+        ],
+        "packets": 27,
+        "bytes": 5600,
+        "duration_s": 8,
+        "idle_timeout": 120
+      },
+      {
+        "table_id": 0,
+        "priority": 10,
+        "cookie": "0xce4710",
+        "match": {
+          "in_port": 2,
+          "eth_src": "52:54:00:ce:02:1e",
+          "eth_dst": "52:54:00:ce:01:14"
+        },
+        "actions": [
+          "output:1"
+        ],
+        "packets": 28,
+        "bytes": 3889,
+        "duration_s": 8,
+        "idle_timeout": 120
+      },
+      {
+        "table_id": 0,
+        "priority": 10,
+        "cookie": "0xce4710",
+        "match": {
+          "in_port": 4294967294,
+          "eth_src": "52:54:00:ce:0a:01",
+          "eth_dst": "52:54:00:ce:02:1e"
+        },
+        "actions": [
+          "output:2"
+        ],
+        "packets": 1,
+        "bytes": 98,
+        "duration_s": 0,
+        "idle_timeout": 120
+      },
+      {
+        "table_id": 0,
+        "priority": 10,
+        "cookie": "0xce4710",
+        "match": {
+          "in_port": 2,
+          "eth_src": "52:54:00:ce:02:1e",
+          "eth_dst": "52:54:00:ce:0a:01"
+        },
+        "actions": [
+          "output:4294967294"
+        ],
+        "packets": 0,
+        "bytes": 0,
+        "duration_s": 0,
+        "idle_timeout": 120
+      },
+      {
+        "table_id": 0,
+        "priority": 0,
+        "cookie": "0xce4710",
+        "match": {},
+        "actions": [
+          "CONTROLLER"
+        ],
+        "packets": 9,
+        "bytes": 1907,
+        "duration_s": 8,
+        "idle_timeout": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+# CENTINELA — reglas locales de DEMOSTRACIÓN (marcadores HTTP inocuos)
+#
+# Solo se activan con una ruta dedicada (/centinela-demo/...) Y una cabecera explícita
+# (X-Centinela-Demo). La navegación ordinaria del portal nunca las cumple.
+# No inspeccionan cuerpos, cookies ni credenciales.
+#
+# SID      Categoría (política CENTINELA)          Efecto configurado en /etc/centinela/alerts.yaml
+# 9100001  Evento informativo de laboratorio      registrar, mantener conectividad
+# 9100002  Evento de advertencia de laboratorio   registrar, marcar para revisión
+# 9100003  Demostración de cuarentena             única regla autorizada para cuarentena (solo Lab-Cliente)
+
+alert http $HOME_NET any -> $HOME_NET any (msg:"CENTINELA LAB INFO marcador informativo de demostracion"; flow:established,to_server; http.uri; content:"/centinela-demo/info"; startswith; http.header; content:"X-Centinela-Demo|3a 20|info"; nocase; classtype:misc-activity; priority:3; metadata:centinela_categoria informativa, centinela_origen laboratorio; sid:9100001; rev:1;)
+
+alert http $HOME_NET any -> $HOME_NET any (msg:"CENTINELA LAB ADVERTENCIA marcador de advertencia de demostracion"; flow:established,to_server; http.uri; content:"/centinela-demo/advertencia"; startswith; http.header; content:"X-Centinela-Demo|3a 20|advertencia"; nocase; classtype:policy-violation; priority:2; metadata:centinela_categoria advertencia, centinela_origen laboratorio; sid:9100002; rev:1;)
+
+alert http $HOME_NET any -> $HOME_NET any (msg:"CENTINELA LAB CUARENTENA marcador autorizado de demostracion"; flow:established,to_server; http.uri; content:"/centinela-demo/cuarentena"; startswith; http.header; content:"X-Centinela-Demo|3a 20|cuarentena"; nocase; classtype:policy-violation; priority:1; metadata:centinela_categoria cuarentena, centinela_origen laboratorio; sid:9100003; rev:1;)

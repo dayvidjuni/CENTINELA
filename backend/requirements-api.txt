@@ -1,0 +1,11 @@
+# Dependencias de la API de CENTINELA (subconjunto verificado de backend/requirements.lock)
+fastapi==0.168.1
+starlette==1.10.0
+uvicorn==0.57.0
+httptools==0.9.0
+uvloop==0.24.0
+websockets==17.4
+httpx==0.29.0
+pydantic==2.14.4
+PyYAML==6.0.5
+psutil==7.2.2

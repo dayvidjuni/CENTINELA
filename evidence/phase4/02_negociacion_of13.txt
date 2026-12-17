@@ -1,0 +1,17 @@
+# 2026-12-16T12:30:59-05:00
+[OpenFlow13]
+OFPT_FEATURES_REPLY (OF1.3) (xid=0x2): dpid:0000000000000001
+n_tables:254, n_buffers:0
+capabilities: FLOW_STATS TABLE_STATS PORT_STATS GROUP_STATS QUEUE_STATS
+## Intento con OpenFlow 1.0 (debe ser rechazado: el bridge solo admite 1.3)
+2026-12-16T17:30:59Z|00001|vconn|WARN|unix:/var/run/openvswitch/br-exp.mgmt: version negotiation failed (we support version 0x01, peer supports version 0x04)
+ovs-ofctl: br-exp: failed to connect to socket (Broken pipe)
+## Registro del controlador
+switch_features: Switch 0000000000000001 negoció OpenFlow 0x04 (1.3), 254 tablas; table-miss instalado
+switch_features: Switch 0000000000000001 negoció OpenFlow 0x04 (1.3), 254 tablas; table-miss instalado
+switch_features: Switch 0000000000000001 negoció OpenFlow 0x04 (1.3), 254 tablas; table-miss instalado
+{
+  "dpid": "0000000000000001",
+  "ofp_version": 4,
+  "n_tables": 254
+}

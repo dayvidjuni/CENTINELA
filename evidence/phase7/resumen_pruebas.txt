@@ -1,0 +1,13 @@
+# Resumen pruebas fase 7 (procesador de alertas) — 2026-12-16T12:33:19-05:00
+PASA  | 1 Pruebas unitarias del procesador | 23/23 en el anfitrión y 23/23 en Lab-Centinela
+PASA  | 2 Servicio activo y BD separada | SQLite propia en Lab-Centinela; la BD académica sigue en MySQL de Lab-Victima
+PASA  | 3 Alerta normalizada con todos los campos | 14/14 campos (id, UTC, IPs, protocolo, SID, categoría, severidad, estado, acción, resultado, tiempos)
+PASA  | 4 Clasificación de severidad y política | SID 9100001 → baja/informativa/registrada
+PASA  | 5 Advertencia marcada para revisión | SID 9100002 → media/en_revision, revisión=1
+PASA  | 6 Reinicio del procesador sin duplicados | 112 → 112 tras reiniciar (sin reprocesar) → 113 con un evento nuevo
+PASA  | 7 Prevención de duplicados | relectura forzada: 2 duplicadas descartadas, 0 registros nuevos
+PASA  | 8 Rotación del registro | el procesador sigue al nuevo eve.json (rotaciones=1) y procesa la alerta siguiente
+PASA  | 9 Métricas medidas y no disponibles diferenciadas | estado.json actualizado hace 2s; total=114; valores no medibles marcados explícitamente
+PASA  | 10 UTC almacenado, hora de Perú mostrada | UTC 17:33 → Perú 12:33:11 (UTC−5)
+PASA  | 11 Funciona sin Internet | red de gestión aislada; todo local
+Total: 11 pasan, 0 fallan

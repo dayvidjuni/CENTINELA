@@ -1,0 +1,21 @@
+# 2026-12-16T12:32:11-05:00
+Apariciones de la contraseña de demostración en journal y logs de Nginx: 0
+## Muestra del journal del portal
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1018]
+portal-academico.service: Deactivated successfully.
+Stopped portal-academico.service - Portal Academico (FastAPI) - Universidad de Pinoalto.
+portal-academico.service: Consumed 15.944s CPU time, 98.5M memory peak, 0B memory swap peak.
+Started portal-academico.service - Portal Academico (FastAPI) - Universidad de Pinoalto.
+INFO:     Started server process [7070]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+## Muestra del access log de Nginx
+10.10.0.1 - - [16/Dec/2026:12:32:08 -0500] "GET /api/health HTTP/1.1" 200 154 "-" "curl/8.5.0"
+10.10.0.20 - - [16/Dec/2026:12:32:09 -0500] "GET /api/health HTTP/1.1" 200 154 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0"
+10.10.0.20 - - [16/Dec/2026:12:32:10 -0500] "GET /api/health HTTP/1.1" 200 154 "-" "curl/8.5.0"
+10.10.0.20 - - [16/Dec/2026:12:32:10 -0500] "GET /api/health HTTP/1.1" 200 154 "-" "curl/8.5.0"
+10.10.0.20 - - [16/Dec/2026:12:32:10 -0500] "GET /api/health HTTP/1.1" 200 154 "-" "curl/8.5.0"

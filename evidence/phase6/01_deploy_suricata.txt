@@ -1,0 +1,12 @@
+[10:34:45] Copiando configuración de Suricata a lab-centinela
+tar: suricata/systemd/centinela-suricata.service: time stamp 2026-12-16 10:34:45 is 0.065017128 s in the future
+tar: suricata/systemd: time stamp 2026-12-16 10:34:45 is 0.064967601 s in the future
+tar: suricata/deploy/vm-install.sh: time stamp 2026-12-16 10:34:45 is 0.064907998 s in the future
+tar: suricata/deploy: time stamp 2026-12-16 10:34:45 is 0.064884899 s in the future
+[10:34:45] Instalando y validando (puede tardar ~1 min en cargar las reglas)
+configuración escrita en /etc/suricata/centinela.yaml
+Validación de configuración: OK
+logrotate: sintaxis OK
+centinela-suricata: active
+{"message": 0, "return": "OK"}
+reglas cargadas: 3 locales + 3957 ET Open (observación)

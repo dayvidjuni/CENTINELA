@@ -1,0 +1,18 @@
+== Servicios (Lab-Centinela)
+  openvswitch-switch     active   enabled
+  centinela-ovs          active   enabled
+  centinela-controller   active   enabled
+  centinela-suricata     active   enabled
+  centinela-alerts       active   enabled
+== Salud del sensor Suricata
+  uptime: 80s     mon0: 528 paquetes, 0 descartados, 0 checksums inválidos
+  eve.json: 83759 bytes, última escritura hace 1s
+  memoria del servicio: 132 MB (máx. 1200 MB)
+== Procesador de alertas y métricas
+  generado: 2026-12-16T16:07:57+00:00 UTC · uptime 80s · líneas 49 · alertas nuevas 3 · duplicadas 0 · JSON inválido 0
+  eventos totales: 64 · por severidad: {"alta":28,"baja":23,"media":13} · en revisión: 13
+  por política: {"advertencia":13,"cuarentena":28,"informativa":23}
+  cuarentenas: activas 0, contadores {"aplicadas":25,"restauradas_auto":13,"restauradas_manual":12,"rechazadas":25,"duplicadas":2,"reconciliaciones":4}
+  tiempo evento→política aplicada (ms): {"n":24,"media":148.17,"mediana":133.47,"min":33.38,"max":258.09}
+  sensor: {"fecha_utc":"2026-12-16T16:07:38.352198+00:00","uptime_s":63,"paquetes_capturados":498,"paquetes_descartados_kernel":0,"paquetes_decodificados":498,"bytes_decodificados":104908,"alertas_motor":3,"flujos_tcp":46}
+  recursos: suricata 132.9 MB · controlador 67.8 MB · procesador 28.3 MB · RAM VM 622/3915 MB · carga 0.09

@@ -1,0 +1,43 @@
+# Verificación previa de interfaces (2026-12-16T09:44:25-05:00)
+## libvirt Lab-Centinela
+ Interface   Type      Source            Model    MAC
+---------------------------------------------------------------------
+ vnet0       network   centinela-mgmt    virtio   52:54:00:ce:00:0a
+ vnet1       network   centinela-exp-v   virtio   52:54:00:ce:01:0a
+ vnet2       network   centinela-exp-c   virtio   52:54:00:ce:02:0a
+
+## libvirt Lab-Victima
+ Interface   Type      Source            Model    MAC
+---------------------------------------------------------------------
+ vnet3       network   centinela-mgmt    virtio   52:54:00:ce:00:14
+ vnet4       network   centinela-exp-v   virtio   52:54:00:ce:01:14
+
+## libvirt Lab-Cliente
+ Interface   Type      Source            Model    MAC
+---------------------------------------------------------------------
+ vnet5       network   centinela-mgmt    virtio   52:54:00:ce:00:1e
+ vnet6       network   centinela-exp-c   virtio   52:54:00:ce:02:1e
+
+## lab-centinela (dentro de la VM)
+mgmt0            UP             52:54:00:ce:00:0a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+expv0            UP             52:54:00:ce:01:0a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+expc0            UP             52:54:00:ce:02:0a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+mgmt0            UP             192.168.150.10/24 
+default via 192.168.150.1 dev mgmt0 proto static 
+192.168.150.0/24 dev mgmt0 proto kernel scope link src 192.168.150.10 
+## lab-victima (dentro de la VM)
+mgmt0            UP             52:54:00:ce:00:14 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+exp0             UP             52:54:00:ce:01:14 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+mgmt0            UP             192.168.150.20/24 
+exp0             UP             10.10.0.10/24 
+default via 192.168.150.1 dev mgmt0 proto static 
+10.10.0.0/24 dev exp0 proto kernel scope link src 10.10.0.10 
+192.168.150.0/24 dev mgmt0 proto kernel scope link src 192.168.150.20 
+## lab-cliente (dentro de la VM)
+mgmt0            UP             52:54:00:ce:00:1e <BROADCAST,MULTICAST,UP,LOWER_UP> 
+exp0             UP             52:54:00:ce:02:1e <BROADCAST,MULTICAST,UP,LOWER_UP> 
+mgmt0            UP             192.168.150.30/24 
+exp0             UP             10.10.0.20/24 
+default via 192.168.150.1 dev mgmt0 proto static 
+10.10.0.0/24 dev exp0 proto kernel scope link src 10.10.0.20 
+192.168.150.0/24 dev mgmt0 proto kernel scope link src 192.168.150.30 

@@ -1,0 +1,4 @@
+23709|1797440312|1797442936
+11
+7
+2.1M	/var/lib/centinela/api/centinela-api.db

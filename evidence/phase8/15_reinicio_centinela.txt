@@ -1,0 +1,9 @@
+## tras el reinicio
+centinela-ovs: active
+centinela-controller: active
+centinela-suricata: active
+centinela-alerts: active
+alertas en la BD antes=125 después=126
+{"id":"3575c968ea04","remaining_s":100.1}
+flujos prioridad 200: 2
+portal: 000

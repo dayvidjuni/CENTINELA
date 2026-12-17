@@ -1,0 +1,13 @@
+#!/usr/sbin/nft -f
+# Defensa en profundidad: el controlador ya escucha solo en 127.0.0.1, pero además se
+# descarta cualquier intento de llegar a OpenFlow (6653) o a la API de estado (8080)
+# desde una interfaz que no sea loopback. Tabla propia: no interfiere con otras reglas.
+table inet centinela_ctl
+delete table inet centinela_ctl
+table inet centinela_ctl {
+  chain input {
+    type filter hook input priority -10; policy accept;
+    iif "lo" accept
+    tcp dport { 6653, 8080 } counter drop comment "controlador solo local"
+  }
+}

@@ -1,0 +1,10 @@
+[10:04:18] Copiando Portal Académico a lab-victima
+[10:04:18] Instalando (offline) y configurando servicios
+Datos ya presentes: no se vuelven a cargar (use --reset para regenerarlos)
+usuarios        5
+estudiantes     4
+cursos          8
+matriculas      18
+calificaciones  90
+horarios        16
+Servicios: mysql=active portal=active nginx=active

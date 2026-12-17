@@ -1,0 +1,20 @@
+[09:45:10] Copiando configuración OVS a lab-centinela
+active
+[09:45:12] Estado:
+01068d4e-cc6b-4ec9-a5ee-c41d090ac4a7
+    Bridge br-exp
+        Controller "tcp:127.0.0.1:6653"
+        fail_mode: secure
+        Port expv0
+            Interface expv0
+        Port expc0
+            Interface expc0
+        Port br-exp
+            Interface br-exp
+                type: internal
+        Port mon0
+            Interface mon0
+                type: internal
+    ovs_version: "3.3.9"
+br-exp           UNKNOWN        10.10.0.1/24 
+mon0             UNKNOWN        da:2b:60:be:82:a6 <BROADCAST,MULTICAST,UP,LOWER_UP> 
