@@ -38,6 +38,8 @@ OS-Ken decide los flujos y Suricata lo inspecciona. La red experimental no tiene
 
 Guía para el día de la exposición: [`docs/GUIA_EXPOSICION.md`](docs/GUIA_EXPOSICION.md).
 
+**Informe académico final (APA 7):** [`ENTREGA_FINAL/Informe_CENTINELA.pdf`](ENTREGA_FINAL/Informe_CENTINELA.pdf) y su versión editable `Informe_CENTINELA.docx`. Se regenera sin Internet con `/usr/bin/python3.12 docs/informe/generar_informe.py` (imágenes: `docs/informe/preparar_imagenes.py`).
+
 ## Inicio rápido (construcción desde cero)
 
 ```bash

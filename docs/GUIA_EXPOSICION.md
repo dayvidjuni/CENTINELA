@@ -97,7 +97,7 @@ Las cifras no se inventan: todas salen de la demostración que acabas de hacer. 
 ### Volver a la versión anterior a las mejoras visuales
 
 Todo lo anterior sigue intacto:
-- en Git: rama `main` y etiqueta `estable-fase11`;
+- en Git: etiqueta `estable-fase11`;
 - en `~/Escritorio/centinela-respaldos/`: copias del código y del dashboard compilado.
 
 ```bash

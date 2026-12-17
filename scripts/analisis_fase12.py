@@ -227,6 +227,8 @@ def main():
         svg_serie("04_cpu_centinela", "CPU de Lab-Centinela durante cada ejecución", "% CPU",
                   [("CPU media", "#242622", val("centinela_cpu_media_pct")), ("CPU máxima", "#C4581C", val("centinela_cpu_max_pct"))]),
     ]
+    svgs.append(svg_serie("06_ram_centinela", "Memoria RAM usada en Lab-Centinela durante cada ejecución", "MiB",
+                          [("RAM media", "#27815B", val("centinela_ram_media_mib"))], ymin0=False))
     cajas = [(n, [f[k] for f in exito if f.get(k) is not None]) for n, k in
              (("Detección", "deteccion_ms"), ("Procesamiento", "procesamiento_ms"), ("Aplicación OpenFlow", "aplicacion_openflow_ms"),
               ("Respuesta total", "respuesta_total_ms"), ("Recuperación", "recuperacion_ms"))]

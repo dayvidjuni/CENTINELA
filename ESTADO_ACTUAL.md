@@ -1,7 +1,7 @@
 # ESTADO ACTUAL — 2026-12-16
 
 **Fases completadas y verificadas:** 0 a 13 (12: experimento 20/20 + navegación 20/20; 13: `centinela.sh` validado 10/10).
-**Siguiente:** fase 14 (documentación final / informe académico) — solo con orden del usuario.
+**Fase 14:** informe académico APA 7 generado en `ENTREGA_FINAL/` (DOCX + PDF, 41 páginas). Repositorio: https://github.com/dayvidjuni/CENTINELA.
 **Modo de red:** administración **aislada** (sin Internet, sin NAT). El usuario trabaja con datos móviles.
 **Preparado para offline:** sí (`scripts/check_offline.sh`: 24 OK, 0 avisos, 0 fallos).
 
@@ -14,7 +14,7 @@
 Guía de exposición: `docs/GUIA_EXPOSICION.md`.
 
 **Rama actual:** `mejoras-visuales` (topología isométrica, modo exposición, `centinela.sh`).
-**Versiones estables:** etiqueta `estable-fase13` (actual, rama `mejoras-visuales`) y `estable-fase11` (rama `main`,
+**Versiones estables:** etiqueta `estable-fase13` (actual; ramas `main` y `mejoras-visuales`) y `estable-fase11` (
 antes de las mejoras visuales); respaldos en `~/Escritorio/centinela-respaldos/`.
 
 | Equipo | Servicios (todos activos y habilitados) |

@@ -127,3 +127,13 @@ medidos, disponibilidad de servicios; p95 de la API 55 ms.
   idempotencia, dashboard, portal, demo 17/17, recuperación, sin Internet).
 - **Visual**: etiquetas mayores en el modo exposición, avisos sin tapar indicadores, servidores visibles en cuarentena.
 - Regresión F9 20/20 · F10 15/15 · F11 11/11. Duración restaurada a 30 s.
+
+## 2026-12-17 — Fase 14: informe académico final ✅
+
+- `ENTREGA_FINAL/Informe_CENTINELA.docx` y `.pdf` (41 páginas, APA 7: Times New Roman 12, interlineado doble, márgenes 2,54 cm,
+  índice automático + índices de figuras y tablas, 20 figuras, 10 tablas, 12 referencias verificadas por DOI/URL).
+- Portada según el formato institucional de referencia; curso Administración de Sistemas de Comunicación de Datos;
+  docente Ing. Ubaldo Allca Mamani.
+- Cifras experimentales leídas directamente de `evidence/phase12/`; diagramas propios de arquitectura y flujo (SVG → PNG).
+- Generado solo con herramientas locales (OOXML propio + LibreOffice/UNO para índices y PDF); DOCX y PDF verificados
+  como idénticos (re-conversión independiente: 41 páginas, texto idéntico).

@@ -1,7 +1,7 @@
 # CLAUDE.md — Contexto permanente del proyecto CENTINELA
 
 Responder siempre en español. Directorio del proyecto: `~/Escritorio/FINAL ADMIN`.
-Antes de trabajar, leer `ESTADO_ACTUAL.md` y `PROGRESO.md`. Fases 0-13 completadas (2026-12-16). Siguiente: fase 14 (documentación/informe), solo con orden del usuario.
+Antes de trabajar, leer `ESTADO_ACTUAL.md` y `PROGRESO.md`. Fases 0-14 completadas (2026-12-17). Informe final en `ENTREGA_FINAL/` (generador `docs/informe/generar_informe.py`).
 
 ## 1. Objetivo
 
@@ -140,7 +140,7 @@ Git excluye imágenes, discos, cachés, credenciales, venvs y archivos pesados (
 - Demostraciones del dashboard en el servidor (`demo.py`), con monitor independiente: las pausas no afectan
   a las mediciones. Monitor de recuperación de la API para todas las cuarentenas.
 
-## 8d. Mejoras visuales (rama `mejoras-visuales`, estable en `main`/tag `estable-fase11`)
+## 8d. Mejoras visuales (estable: tag `estable-fase13`; versión previa: tag `estable-fase11`)
 
 - `./centinela.sh iniciar|estado|abrir|demo|detener|credenciales` (control central idempotente).
 - Topología isométrica `frontend/src/topology/Isometrica.tsx` (por defecto) + selector `VistaTopologia.tsx`;

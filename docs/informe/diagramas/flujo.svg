@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="DejaVu Sans, Liberation Sans, sans-serif">
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+  <text x="800" y="48" font-size="26" font-weight="bold" text-anchor="middle" fill="#111">Detección y respuesta ante el marcador benigno de cuarentena (SID 9100003)</text>
+  <text x="800" y="80" font-size="18" text-anchor="middle" fill="#555">Valores medios de la fase 12 (20 ejecuciones, cuarentena de 15 s)</text>
+
+  <!-- fila 1 -->
+  <g font-size="18">
+    <rect x="40" y="120" width="330" height="190" rx="12" fill="#F4F4F1" stroke="#222" stroke-width="2"/>
+    <circle cx="76" cy="156" r="20" fill="#222"/><text x="76" y="163" fill="#FFF" text-anchor="middle" font-weight="bold">1</text>
+    <text x="108" y="163" font-weight="bold">Evento de prueba</text>
+    <text x="60" y="204">Lab-Cliente envía</text>
+    <text x="60" y="230">GET /centinela-demo/cuarentena</text>
+    <text x="60" y="256">con la cabecera X-Centinela-Demo</text>
+    <text x="60" y="290" fill="#555" font-size="16">Petición inocua y autorizada</text>
+
+    <rect x="420" y="120" width="330" height="190" rx="12" fill="#F4F4F1" stroke="#222" stroke-width="2"/>
+    <circle cx="456" cy="156" r="20" fill="#222"/><text x="456" y="163" fill="#FFF" text-anchor="middle" font-weight="bold">2</text>
+    <text x="488" y="163" font-weight="bold">Plano de datos</text>
+    <text x="440" y="204">br-exp reenvía el paquete</text>
+    <text x="440" y="230">a Lab-Victima y lo copia</text>
+    <text x="440" y="256">al puerto espejo mon0</text>
+    <text x="440" y="290" fill="#555" font-size="16">El portal responde HTTP 200</text>
+
+    <rect x="800" y="120" width="330" height="190" rx="12" fill="#F4F4F1" stroke="#222" stroke-width="2"/>
+    <circle cx="836" cy="156" r="20" fill="#222"/><text x="836" y="163" fill="#FFF" text-anchor="middle" font-weight="bold">3</text>
+    <text x="868" y="163" font-weight="bold">Detección</text>
+    <text x="820" y="204">Suricata coincide con la</text>
+    <text x="820" y="230">regla local 9100003 y escribe</text>
+    <text x="820" y="256">el evento en eve.json</text>
+    <text x="820" y="290" fill="#8A3A10" font-size="17" font-weight="bold">detección: 117,5 ms</text>
+
+    <rect x="1180" y="120" width="380" height="190" rx="12" fill="#F4F4F1" stroke="#222" stroke-width="2"/>
+    <circle cx="1216" cy="156" r="20" fill="#222"/><text x="1216" y="163" fill="#FFF" text-anchor="middle" font-weight="bold">4</text>
+    <text x="1248" y="163" font-weight="bold">Análisis</text>
+    <text x="1200" y="204">El procesador valida IP, MAC</text>
+    <text x="1200" y="230">y puerto con el inventario y</text>
+    <text x="1200" y="256">elige la política de cuarentena</text>
+    <text x="1200" y="290" fill="#8A3A10" font-size="17" font-weight="bold">procesamiento: 9,8 ms</text>
+  </g>
+  <line x1="372" y1="215" x2="416" y2="215" stroke="#333" stroke-width="3" marker-end="url(#fl)"/>
+  <line x1="752" y1="215" x2="796" y2="215" stroke="#333" stroke-width="3" marker-end="url(#fl)"/>
+  <line x1="1132" y1="215" x2="1176" y2="215" stroke="#333" stroke-width="3" marker-end="url(#fl)"/>
+  <path d="M1370 312 L1370 352 L1450 352 L1450 384" stroke="#333" stroke-width="3" fill="none" marker-end="url(#fl)"/>
+
+  <!-- fila 2 (derecha a izquierda) -->
+  <g font-size="18">
+    <rect x="1180" y="390" width="380" height="190" rx="12" fill="#FBF3EC" stroke="#B4501A" stroke-width="2.5"/>
+    <circle cx="1216" cy="426" r="20" fill="#B4501A"/><text x="1216" y="433" fill="#FFF" text-anchor="middle" font-weight="bold">5</text>
+    <text x="1248" y="433" font-weight="bold">Respuesta SDN</text>
+    <text x="1200" y="474">OS-Ken instala 2 flujos DROP</text>
+    <text x="1200" y="500">de prioridad 200 con</text>
+    <text x="1200" y="526">hard_timeout y barrera OpenFlow</text>
+    <text x="1200" y="560" fill="#8A3A10" font-size="17" font-weight="bold">OpenFlow: 4,5 ms</text>
+
+    <rect x="800" y="390" width="330" height="190" rx="12" fill="#FBEDED" stroke="#C73E3E" stroke-width="2.5"/>
+    <circle cx="836" cy="426" r="20" fill="#C73E3E"/><text x="836" y="433" fill="#FFF" text-anchor="middle" font-weight="bold">6</text>
+    <text x="868" y="433" font-weight="bold">Cuarentena</text>
+    <text x="820" y="474">Se bloquea solo el tráfico</text>
+    <text x="820" y="500">experimental de Lab-Cliente;</text>
+    <text x="820" y="526">la gestión sigue disponible</text>
+    <text x="820" y="560" fill="#A33" font-size="17" font-weight="bold">duración efectiva: 15,62 s</text>
+
+    <rect x="420" y="390" width="330" height="190" rx="12" fill="#EDF6F1" stroke="#27815B" stroke-width="2.5"/>
+    <circle cx="456" cy="426" r="20" fill="#27815B"/><text x="456" y="433" fill="#FFF" text-anchor="middle" font-weight="bold">7</text>
+    <text x="488" y="433" font-weight="bold">Expiración</text>
+    <text x="440" y="474">El switch retira los flujos</text>
+    <text x="440" y="500">al vencer el hard_timeout;</text>
+    <text x="440" y="526">el controlador lo registra</text>
+    <text x="440" y="560" fill="#555" font-size="16">Sin intervención manual</text>
+
+    <rect x="40" y="390" width="330" height="190" rx="12" fill="#EDF6F1" stroke="#27815B" stroke-width="2.5"/>
+    <circle cx="76" cy="426" r="20" fill="#27815B"/><text x="76" y="433" fill="#FFF" text-anchor="middle" font-weight="bold">8</text>
+    <text x="108" y="433" font-weight="bold">Recuperación</text>
+    <text x="60" y="474">El monitor independiente</text>
+    <text x="60" y="500">vuelve a obtener HTTP 200</text>
+    <text x="60" y="526">desde Lab-Cliente</text>
+    <text x="60" y="560" fill="#1E5E42" font-size="17" font-weight="bold">recuperación: 185,8 ms</text>
+  </g>
+  <line x1="1176" y1="485" x2="1134" y2="485" stroke="#333" stroke-width="3" marker-end="url(#fl)"/>
+  <line x1="796" y1="485" x2="754" y2="485" stroke="#333" stroke-width="3" marker-end="url(#fl)"/>
+  <line x1="416" y1="485" x2="374" y2="485" stroke="#333" stroke-width="3" marker-end="url(#fl)"/>
+
+  <!-- resumen de tiempos -->
+  <rect x="40" y="630" width="1520" height="230" rx="12" fill="#FFFFFF" stroke="#999" stroke-width="1.5"/>
+  <text x="70" y="670" font-size="20" font-weight="bold">Tramos consecutivos de la respuesta total (media 135,7 ms)</text>
+  <g font-size="16">
+    <rect x="70" y="700" width="133" height="48" fill="#CFCFCB"/>
+    <rect x="203" y="700" width="1263" height="48" fill="#E8B18F"/>
+    <rect x="1466" y="700" width="63" height="48" fill="#B4501A"/>
+    <text x="136" y="730" text-anchor="middle">12,4</text>
+    <text x="834" y="730" text-anchor="middle" font-size="18">detección: paquete en Suricata → alerta leída 117,5 ms</text>
+    <text x="1497" y="730" text-anchor="middle" fill="#FFF">5,8</text>
+    <text x="70" y="785">12,4 ms: orden de la API → el marcador llega a Suricata. 5,8 ms: validación y llamada al controlador, que incluye la</text>
+    <text x="70" y="810">aplicación OpenFlow (4,5 ms). El procesamiento total de la alerta (9,8 ms) añade además su registro final en la base de datos.</text>
+    <text x="70" y="842" fill="#555">El tramo de detección incluye la espera del lector de eve.json, que consulta el fichero cada 0,25 s.</text>
+  </g>
+</svg>

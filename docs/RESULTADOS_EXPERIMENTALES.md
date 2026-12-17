@@ -95,7 +95,7 @@ Se generaron con Python estándar (SVG propio) y se convirtieron a PNG con Firef
 ## 5. Interpretación
 
 - La **respuesta total**, del envío del marcador al cliente aislado, es de 136 ms de media y 251 ms en el P95. Casi todo es **detección**: Suricata y su escritura del registro EVE, con 117 ms de media. La decisión de la política (~10 ms) y la programación del switch (~4,5 ms) son marginales.
-- La variabilidad de la detección (24–250 ms) se debe al momento en que Suricata vuelca el registro EVE y el procesador lo lee, no a la red.
+- La variabilidad de la detección (24–250 ms) se debe sobre todo a que el procesador lee `eve.json` por sondeo cada 0,25 s: la espera hasta la siguiente lectura (0–250 ms) domina el intervalo, no la red.
 - La **duración efectiva** siempre está entre 0 y 1 s por encima de los 15 s configurados. La causa es de diseño:
   - Open vSwitch retira los flujos con `hard_timeout`, revisando las caducidades con una granularidad de unos 1 s;
   - el controlador revisa las cuarentenas vencidas cada 1 s (`hub.sleep(1)`).
