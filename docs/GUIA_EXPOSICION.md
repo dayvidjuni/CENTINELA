@@ -88,7 +88,13 @@ Las cifras no se inventan: todas salen de la demostración que acabas de hacer. 
 | La vista isométrica da problemas | Cambia a **Clásica** con el selector de la topología. |
 | Quieres ver los registros de un servicio | Ejecuta `scripts/logs.sh` o `scripts/security_status.sh`. |
 
-## 6. Volver a la versión estable (antes de las mejoras visuales)
+## 6. Versiones estables y cómo volver
+
+- **`estable-fase13`** (versión actual, verificada con el experimento de la fase 12): copias
+  `centinela-estable-fase13.bundle`, `centinela-estable-fase13-*.tar.gz` y `dashboard-estable-fase13-dist.tar.gz`.
+- **`estable-fase11`**: versión anterior a las mejoras visuales (instrucciones abajo).
+
+### Volver a la versión anterior a las mejoras visuales
 
 Todo lo anterior sigue intacto:
 - en Git: rama `main` y etiqueta `estable-fase11`;
